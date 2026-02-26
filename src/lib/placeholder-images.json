@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Indian development and technology landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1571214453696-8852eeb35bce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxJbmRpYSUyMGRldmVsb3BtZW50fGVufDB8fHx8MTc3MjA5NjUwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "India development"
+    },
+    {
+      "id": "contributor-1",
+      "description": "Portrait of a scientist",
+      "imageUrl": "https://images.unsplash.com/photo-1758685847747-597ce085906e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2NpZW50aXN0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcyMDk2NTA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scientist portrait"
+    },
+    {
+      "id": "contributor-2",
+      "description": "Portrait of a female astronaut or engineer",
+      "imageUrl": "https://images.unsplash.com/photo-1659188269611-a360680474f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlbmdpbmVlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MjA5NjUwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "engineer portrait"
+    },
+    {
+      "id": "contributor-3",
+      "description": "Portrait of a progressive farmer",
+      "imageUrl": "https://images.unsplash.com/photo-1666452165223-a369d541ff0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYXJtZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzIwOTY1MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmer portrait"
+    },
+    {
+      "id": "contributor-4",
+      "description": "Portrait of a creative artist",
+      "imageUrl": "https://images.unsplash.com/photo-1746309820773-7bd3498c36fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcnRpc3QlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzIwMjEzMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artist portrait"
+    }
+  ]
 }
