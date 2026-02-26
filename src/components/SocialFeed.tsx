@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Youtube, Twitter, Facebook, PlayCircle } from 'lucide-react';
+import { Youtube, Twitter, Facebook, PlayCircle, Activity } from 'lucide-react';
 
 const ACTIVITIES = [
   {
@@ -28,31 +28,31 @@ const ACTIVITIES = [
 
 export function SocialFeed() {
   return (
-    <Card className="h-full border-2">
-      <CardHeader className="pb-3 border-b">
-        <CardTitle className="text-lg font-headline flex items-center gap-2">
-          <span className="text-primary text-xl">📸</span> सोशल मीडिया एक्टिविटी फीड
+    <Card className="h-full border border-white/5 bg-white/5 rounded-[2.5rem] shadow-2xl overflow-hidden">
+      <CardHeader className="pb-5 border-b border-white/5 bg-white/5">
+        <CardTitle className="text-xl font-headline flex items-center gap-3 text-white">
+          <Activity className="text-primary active-icon w-6 h-6" /> सोशल मीडिया एक्टिविटी
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
-        <div className="divide-y">
+        <div className="divide-y divide-white/5">
           {ACTIVITIES.map((activity, idx) => (
-            <div key={idx} className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
-              <div className="flex items-center gap-3">
-                <Avatar className="h-10 w-10 border">
+            <div key={idx} className="p-6 flex items-center justify-between hover:bg-white/5 transition-all group">
+              <div className="flex items-center gap-4">
+                <Avatar className="h-12 w-12 border-2 border-white/10 group-hover:border-primary transition-all">
                   <AvatarImage src={activity.avatar} alt={activity.user} />
-                  <AvatarFallback>{activity.user[1].toUpperCase()}</AvatarFallback>
+                  <AvatarFallback className="bg-secondary">{activity.user[1].toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-sm font-bold text-navy">{activity.user}</p>
-                  <p className="text-xs text-muted-foreground">{activity.action}</p>
+                  <p className="text-base font-bold text-white group-hover:text-primary transition-colors">{activity.user}</p>
+                  <p className="text-xs text-white/40 font-medium">{activity.action}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-muted-foreground">{activity.time}</span>
-                {activity.type === 'youtube' && <PlayCircle className="text-red-600 h-4 w-4" />}
-                {activity.type === 'twitter' && <Twitter className="text-sky-500 h-4 w-4" />}
-                {activity.type === 'facebook' && <Facebook className="text-blue-700 h-4 w-4" />}
+              <div className="flex flex-col items-end gap-2">
+                <span className="text-[10px] text-white/30 uppercase tracking-tighter">{activity.time}</span>
+                {activity.type === 'youtube' && <PlayCircle className="text-red-500 h-5 w-5 active-icon" />}
+                {activity.type === 'twitter' && <Twitter className="text-cyan-400 h-5 w-5 active-icon" />}
+                {activity.type === 'facebook' && <Facebook className="text-blue-500 h-5 w-5 active-icon" />}
               </div>
             </div>
           ))}

@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --background: 20 25% 96%; /* #F8F1EE - Soft Peach */
-    --foreground: 20 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 10% 3.9%;
-    --primary: 36 100% 60%; /* #FFA333 - Saffron */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 154 84% 28%; /* #138808 - Green */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 20 20% 92%;
-    --muted-foreground: 20 10% 45.1%;
-    --accent: 2 76% 41%; /* #B81E17 - Crimson */
-    --accent-foreground: 0 0% 98%;
+    --background: 0 0% 3%; /* #070707 - Deep Black */
+    --foreground: 0 0% 100%; /* #FFFFFF - Pure White */
+    --card: 210 18% 9%; /* #14181B - Dark Slate */
+    --card-foreground: 0 0% 100%;
+    --popover: 210 18% 7%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 173 94% 49%; /* #07F1D6 - Cyan */
+    --primary-foreground: 210 18% 7%;
+    --secondary: 206 19% 11%; /* #161C21 - Dark Navy */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 15% 15%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 358 94% 55%; /* #F71F26 - Vivid Red/Coral */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 20 20% 88%;
-    --input: 20 20% 88%;
-    --ring: 36 100% 60%;
-    --radius: 0.75rem;
-    --navy: 240 100% 25%; /* #000080 - Navy Blue */
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 15% 20%;
+    --input: 215 15% 20%;
+    --ring: 173 94% 49%;
+    --radius: 1rem;
+    --navy: 210 18% 7%;
   }
 }
 
@@ -33,6 +33,23 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: radial-gradient(circle at 50% 50%, rgba(7, 241, 214, 0.05) 0%, transparent 50%);
   }
+}
+
+.glass-card {
+  @apply bg-card/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(7, 241, 214, 0.4);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(7, 241, 214, 0.2);
+}
+
+.active-icon {
+  @apply text-primary filter drop-shadow-[0_0_5px_rgba(7,241,214,0.8)] transition-all duration-300;
 }
