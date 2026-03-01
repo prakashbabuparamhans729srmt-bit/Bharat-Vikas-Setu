@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ContributorCard } from '@/components/ContributorCard';
 import { SocialFeed } from '@/components/SocialFeed';
 import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, BookOpen, Share2 } from 'lucide-react';
@@ -47,57 +47,53 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-0 pb-12 bg-background">
       {/* 30% Hero Section + Search */}
-      <section className="relative w-full overflow-hidden pt-12 pb-24 border-b border-accent/5">
-        <div className="absolute top-0 left-0 w-full h-2 bg-primary"></div>
-        <div className="absolute top-2 left-0 w-full h-2 bg-white"></div>
-        <div className="absolute top-4 left-0 w-full h-2 bg-secondary"></div>
-        
+      <section className="relative w-full overflow-hidden pt-12 pb-24 border-b border-white/5">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center pt-10">
           <div className="z-10 text-center lg:text-left space-y-8">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-black tracking-widest uppercase">
-              <Sparkles className="h-3 w-3 mr-2 active-icon" /> सबका साथ, सबका विकास, सबका विश्वास
+            <div className="inline-flex items-center px-6 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-black tracking-widest uppercase shadow-[0_0_15px_rgba(7,241,214,0.2)]">
+              <Sparkles className="h-4 w-4 mr-2 active-icon" /> सबका साथ, सबका विकास, सबका विश्वास 🇮🇳
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter text-accent leading-tight">
+            <h1 className="text-5xl md:text-8xl font-bold font-headline tracking-tighter text-white leading-none glow-text">
               भारत विकास सेतु <br />
-              <span className="text-primary">राष्ट्र निर्माण में आपकी भागीदारी</span>
+              <span className="text-primary italic">राष्ट्र निर्माण की कड़ी</span>
             </h1>
-            <p className="text-xl text-accent/60 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-              खोजें और जुड़ें उन असाधारण भारतीयों से जो विज्ञान, कला, कृषि और प्रौद्योगिकी के माध्यम से देश को नई ऊंचाइयों पर ले जा रहे हैं।
+            <p className="text-2xl text-white/50 max-w-xl mx-auto lg:mx-0 leading-relaxed font-semibold italic">
+              "समर्थ भारत, सशक्त भारत" - खोजें उन नायकों को जो भारत की तस्वीर बदल रहे हैं।
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-4 top-4 h-5 w-5 text-accent active-icon" />
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
+              <div className="relative flex-1 max-w-md group">
+                <Search className="absolute left-4 top-4 h-6 w-6 text-primary active-icon" />
                 <input 
                   type="text" 
-                  placeholder="खोजें योगदानकर्ता..." 
-                  className="w-full h-14 pl-12 pr-4 rounded-2xl border border-accent/10 bg-white shadow-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all text-accent placeholder:text-accent/30"
+                  placeholder="खोजें योगदानकर्ता (जैसे: वैज्ञानिक, किसान)..." 
+                  className="w-full h-16 pl-14 pr-4 rounded-3xl border border-white/10 bg-[#161C21] shadow-2xl focus:border-primary focus:ring-4 focus:ring-primary/10 focus:outline-none transition-all text-white placeholder:text-white/20 text-lg font-bold"
                 />
               </div>
-              <Button size="lg" className="rounded-2xl bg-accent text-white hover:bg-accent/90 font-bold h-14 px-10 shadow-lg">
-                <Filter className="mr-2 h-5 w-5" /> फिल्टर
+              <Button size="lg" className="rounded-3xl bg-primary text-black hover:bg-white font-black h-16 px-12 shadow-[0_0_30px_rgba(7,241,214,0.3)] flex items-center gap-3">
+                <Filter className="h-6 w-6 active-icon text-black" /> फिल्टर क्षेत्र
               </Button>
             </div>
           </div>
-          <div className="relative hidden lg:block h-[500px]">
-             <div className="relative h-full w-full overflow-hidden rounded-[3rem] border-4 border-white shadow-2xl">
+          <div className="relative hidden lg:block h-[550px]">
+             <div className="relative h-full w-full overflow-hidden rounded-[4rem] border border-white/10 shadow-[0_0_60px_rgba(7,241,214,0.1)] group">
                 <Image 
-                    src="https://picsum.photos/seed/india-hero/1200/800"
-                    alt="Digital India"
+                    src="https://picsum.photos/seed/india-development/1200/800"
+                    alt="Bharat Vikas"
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-110"
                     priority
                     data-ai-hint="India development"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-accent/40 via-transparent to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent"></div>
              </div>
              
-             <div className="absolute -bottom-8 -left-8 bg-white p-6 rounded-3xl shadow-2xl flex items-center gap-5 border-l-8 border-primary animate-bounce-slow">
-                <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
-                  <TrendingUp className="text-primary active-icon w-8 h-8" />
+             <div className="absolute -bottom-10 -left-10 glass-card p-10 rounded-[3rem] shadow-[0_0_40px_rgba(7,241,214,0.2)] flex items-center gap-6 border-l-[12px] border-primary animate-float">
+                <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center neon-border-primary">
+                  <TrendingUp className="text-primary active-icon w-10 h-10" />
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-accent">12,890+</div>
-                  <div className="text-xs text-accent/50 font-bold uppercase">सफल डिजिटल योगदान</div>
+                  <div className="text-4xl font-black text-white tracking-tighter">12,890+</div>
+                  <div className="text-xs text-primary font-black uppercase tracking-[0.2em]">सफल डिजिटल योगदान</div>
                 </div>
              </div>
           </div>
@@ -105,45 +101,48 @@ export default function Home() {
       </section>
 
       {/* 25% Featured Contributors */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center mb-16 space-y-4">
-          <div className="flex items-center justify-center gap-2 text-primary font-black">
-            <Award className="h-8 w-8 active-icon" />
-            <span className="uppercase tracking-[0.3em] text-sm">प्रगतिशील भारत</span>
+      <section className="container mx-auto px-4 py-24">
+        <div className="text-center mb-20 space-y-6">
+          <div className="flex items-center justify-center gap-3 text-primary font-black">
+            <Award className="h-10 w-10 active-icon" />
+            <span className="uppercase tracking-[0.5em] text-sm md:text-base">✨ प्रगतिशील भारत के रत्न ✨</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold font-headline text-accent tracking-tight">✨ आज के प्रमुख योगदानकर्ता ✨</h2>
-          <div className="w-24 h-1 bg-muted mx-auto rounded-full"></div>
+          <h2 className="text-5xl md:text-7xl font-bold font-headline text-white tracking-tight glow-text uppercase">आज के प्रमुख योगदानकर्ता</h2>
+          <div className="w-32 h-1 bg-primary/30 mx-auto rounded-full"></div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {FEATURED.map((item) => (
             <ContributorCard key={item.id} {...item} featured />
           ))}
         </div>
       </section>
 
-      {/* 15% Category Filters */}
-      <section className="bg-accent/5 py-20 border-y border-accent/10">
+      {/* 15% Category Wise Filter & Grid */}
+      <section className="bg-white/5 py-24 border-y border-white/5">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
-             <h2 className="text-3xl font-bold font-headline text-accent flex items-center gap-3">
-               <Filter className="h-7 w-7 text-primary active-icon" /> श्रेणियाँ:
-             </h2>
-             <Tabs defaultValue="all" className="w-full max-w-4xl">
-                <TabsList className="flex flex-wrap h-auto bg-white p-2 gap-2 rounded-2xl border border-accent/5 shadow-sm">
+          <div className="flex flex-col lg:flex-row items-center justify-between mb-16 gap-10">
+             <div className="space-y-2 text-center lg:text-left">
+                <h2 className="text-4xl font-bold font-headline text-white flex items-center justify-center lg:justify-start gap-4">
+                  <Filter className="h-10 w-10 text-primary active-icon" /> श्रेणियाँ एवं फिल्टर
+                </h2>
+                <p className="text-white/40 font-bold ml-0 lg:ml-14 uppercase tracking-widest text-xs">अपने पसंदीदा क्षेत्र के विशेषज्ञों को चुनें</p>
+             </div>
+             <Tabs defaultValue="all" className="w-full max-w-5xl">
+                <TabsList className="flex flex-wrap h-auto bg-[#161C21] p-3 gap-3 rounded-3xl border border-white/5 shadow-inner">
                   {["all", "science", "tech", "art", "sports", "agriculture", "education"].map((cat) => (
                     <TabsTrigger 
                       key={cat} 
                       value={cat}
-                      className="rounded-xl px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-white transition-all capitalize font-bold text-accent/60 hover:text-accent"
+                      className="rounded-2xl px-8 py-4 data-[state=active]:bg-primary data-[state=active]:text-black transition-all capitalize font-black text-white/40 hover:text-primary shadow-sm text-sm"
                     >
-                      {cat === 'all' ? 'सभी' : cat === 'science' ? 'विज्ञान' : cat === 'tech' ? 'प्रौद्योगिकी' : cat === 'art' ? 'कला' : cat === 'sports' ? 'खेल' : cat === 'agriculture' ? 'कृषि' : 'शिक्षा'}
+                      {cat === 'all' ? 'सभी क्षेत्र' : cat === 'science' ? 'विज्ञान' : cat === 'tech' ? 'प्रौद्योगिकी' : cat === 'art' ? 'कला' : cat === 'sports' ? 'खेल' : cat === 'agriculture' ? 'कृषि' : 'शिक्षा'}
                     </TabsTrigger>
                   ))}
                 </TabsList>
              </Tabs>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {GRID_CONTRIBUTORS.map((item) => (
               <ContributorCard key={item.id} {...item} />
             ))}
@@ -151,100 +150,98 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 20% Social Feed / Activity */}
-      <section className="container mx-auto px-4 py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-        <div className="lg:col-span-8 space-y-10">
-          <div className="flex items-center justify-between border-b-4 border-secondary pb-4">
-             <h2 className="text-4xl font-bold font-headline text-accent flex items-center gap-4">
-               <Share2 className="h-10 w-10 text-secondary active-icon" /> 📸 सोशल मीडिया एक्टिविटी फीड
+      {/* 20% Social Feed / Activity + Add Contribution Form */}
+      <section className="container mx-auto px-4 py-28 grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+        <div className="lg:col-span-7 space-y-12">
+          <div className="flex flex-col sm:flex-row items-center justify-between border-b border-white/5 pb-8 gap-6">
+             <h2 className="text-5xl font-bold font-headline text-white flex items-center gap-5 glow-text">
+               <Share2 className="h-12 w-12 text-primary active-icon" /> 📸 लाइव फीड
              </h2>
-             <Link href="#" className="text-secondary font-black hover:underline flex items-center gap-1">
-               सब देखें <Globe className="h-4 w-4" />
+             <Link href="#" className="bg-primary/10 text-primary px-6 py-2 rounded-xl font-black hover:bg-primary hover:text-black transition-all flex items-center gap-2 text-sm uppercase tracking-widest border border-primary/20">
+               पूरी एक्टिविटी <Globe className="h-4 w-4" />
              </Link>
           </div>
           <SocialFeed />
         </div>
         
-        <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-10">
-          <Card className="border-4 border-primary/20 bg-white rounded-[2.5rem] shadow-2xl overflow-hidden">
-             <div className="h-3 tiranga-gradient"></div>
-             <CardHeader className="p-8">
-                <CardTitle className="text-2xl font-headline text-accent flex items-center gap-3">
-                  <UserCheck className="h-6 w-6 text-primary" /> अपना योगदान जोड़ें
+        <aside className="lg:col-span-5 lg:sticky lg:top-28 space-y-12">
+          <Card className="border border-primary/20 bg-[#161C21] rounded-[4rem] shadow-2xl overflow-hidden neon-border-primary">
+             <div className="h-2 tiranga-gradient opacity-50"></div>
+             <CardHeader className="p-10">
+                <CardTitle className="text-3xl font-headline text-white flex items-center gap-4 glow-text">
+                  <UserCheck className="h-8 w-8 text-primary active-icon" /> अपना योगदान जोड़ें
                 </CardTitle>
-                <CardDescription className="text-accent/50">भारत के विकास में भागीदार बनें</CardDescription>
+                <CardDescription className="text-white/40 font-bold text-lg mt-2 italic">भारत के गौरव बनें, अपनी विशेषज्ञता साझा करें।</CardDescription>
              </CardHeader>
-             <CardContent className="p-8 pt-0 space-y-6">
-                <div className="space-y-3">
-                  <Label className="font-bold text-accent">आपका नाम</Label>
-                  <Input placeholder="जैसे: डॉ. राजेश कुमार" className="rounded-xl bg-accent/5 border-none h-12" />
+             <CardContent className="p-10 pt-0 space-y-8">
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="space-y-3">
+                    <Label className="font-black text-white/70 flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> आपका नाम</Label>
+                    <Input placeholder="जैसे: डॉ. राजेश कुमार" className="rounded-2xl bg-white/5 border-white/10 h-16 text-lg font-bold text-white" />
+                  </div>
+                  <div className="space-y-3">
+                    <Label className="font-black text-white/70 flex items-center gap-2"><Filter className="h-4 w-4 text-primary" /> क्षेत्र / श्रेणी</Label>
+                    <Input placeholder="जैसे: कृषि, विज्ञान" className="rounded-2xl bg-white/5 border-white/10 h-16 text-lg font-bold text-white" />
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  <Label className="font-bold text-accent">क्षेत्र / श्रेणी</Label>
-                  <Input placeholder="जैसे: विज्ञान" className="rounded-xl bg-accent/5 border-none h-12" />
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="text-xs font-black uppercase text-white/30">यूट्यूब लिंक</Label>
+                    <Input placeholder="URL" className="rounded-xl bg-white/5 border-white/10 h-12 text-sm text-white" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs font-black uppercase text-white/30">फेसबुक लिंक</Label>
+                    <Input placeholder="URL" className="rounded-xl bg-white/5 border-white/10 h-12 text-sm text-white" />
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Input placeholder="यूट्यूब लिंक" className="rounded-xl bg-accent/5 border-none h-10 text-xs" />
-                  <Input placeholder="फेसबुक लिंक" className="rounded-xl bg-accent/5 border-none h-10 text-xs" />
+                <div className="pt-4">
+                  <Button className="w-full h-20 rounded-[2rem] bg-primary text-black font-black text-2xl gap-4 shadow-[0_0_30px_rgba(7,241,214,0.3)] hover:scale-105 transition-all">
+                     <Send className="h-8 w-8 fill-current" /> ✅ अभी सबमिट करें
+                  </Button>
                 </div>
-                <Button className="w-full h-14 rounded-xl bg-secondary text-white font-black text-lg gap-2 shadow-xl hover:bg-secondary/90">
-                   <Send className="h-5 w-5" /> ✅ सबमिट करें
-                </Button>
-                <p className="text-[10px] text-center text-accent/40 italic">
-                  * सबमिट करने पर आप हमारी नीतियों से सहमत होते हैं।
-                </p>
              </CardContent>
           </Card>
 
-          <div className="bg-accent p-10 rounded-[3rem] border border-white/10 relative overflow-hidden group shadow-2xl shadow-accent/30">
-             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/40 transition-all"></div>
-             <h3 className="text-2xl font-bold font-headline mb-5 text-white relative z-10 leading-tight">क्या आप भी देश के विकास में योगदान देना चाहते हैं?</h3>
-             <p className="text-white/60 text-sm mb-8 leading-relaxed relative z-10">
-               अपनी विशेषज्ञता साझा करें और भारत के विकास में भागीदार बनें। आज ही अपनी प्रोफाइल बनाएं।
+          <div className="bg-primary p-12 rounded-[4rem] border-4 border-white/10 relative overflow-hidden group shadow-2xl">
+             <div className="absolute top-0 right-0 w-48 h-48 bg-white/20 rounded-full -mr-24 -mt-24 blur-3xl group-hover:bg-white/40 transition-all"></div>
+             <h3 className="text-3xl font-bold font-headline mb-6 text-black relative z-10 leading-tight">'वर्किंग ब्लॉग' शुरू करें</h3>
+             <p className="text-black/70 text-lg mb-10 leading-relaxed relative z-10 font-bold italic">
+               अपने दैनिक शोध और विकास कार्यों को लाइव साझा करें और लाखों लोगों को प्रेरित करें।
              </p>
-             <Button variant="default" className="w-full h-14 rounded-2xl font-black bg-primary text-white hover:bg-white hover:text-accent transition-all shadow-xl" asChild>
-                <Link href="/join" className="flex items-center justify-center gap-2">
-                  <Sparkles className="h-5 w-5 active-icon text-white group-hover:text-accent" /> अभी शुरू करें
+             <Button variant="default" className="w-full h-16 rounded-2xl font-black bg-black text-primary hover:bg-white transition-all shadow-xl group/btn flex items-center justify-center gap-3" asChild>
+                <Link href="/join">
+                  <BookOpen className="h-6 w-6 text-primary group-hover/btn:text-black transition-colors" /> अभी साइन-अप करें
                 </Link>
              </Button>
           </div>
         </aside>
       </section>
 
-      {/* 10% Stats / Teaser Section */}
-      <section className="relative py-24 bg-white border-y border-accent/5 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 tiranga-gradient"></div>
+      {/* 10% Stats Banner & Quick Summary */}
+      <section className="relative py-28 bg-transparent overflow-hidden border-t border-white/5">
         <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="flex justify-center mb-10">
-            <div className="p-6 bg-accent/5 rounded-[2.5rem] border border-accent/10 animate-pulse">
-              <Users className="h-16 w-16 text-accent active-icon" />
+          <div className="flex justify-center mb-12">
+            <div className="p-8 bg-primary/10 rounded-[3rem] border border-primary/20 neon-border-primary">
+              <Users className="h-20 w-20 text-primary active-icon" />
             </div>
           </div>
-          <h2 className="text-5xl font-bold font-headline text-accent mb-6">हमारी कम्युनिटी का हिस्सा बनें</h2>
-          <p className="text-accent/50 max-w-2xl mx-auto mb-12 text-xl font-medium leading-relaxed">
-            5,234 से अधिक योगदानकर्ता पहले से ही इस मंच का लाभ उठा रहे हैं। अपने कार्य को दुनिया के सामने लाने के लिए तैयार हैं?
+          <h2 className="text-6xl font-bold font-headline text-white mb-8 glow-text tracking-tighter uppercase">हमारी विशाल कम्युनिटी का हिस्सा बनें</h2>
+          <p className="text-white/40 max-w-3xl mx-auto mb-16 text-2xl font-semibold leading-relaxed">
+            5,234 से अधिक उत्साही भारतीय पहले से ही इस सेतु का उपयोग कर रहे हैं। <br /> क्या आप अगला नाम होंगे?
           </p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Button size="lg" className="bg-primary text-white hover:bg-primary/90 px-12 h-16 rounded-2xl font-black text-lg shadow-xl" asChild>
-              <Link href="/join">योगदान जोड़ें</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="border-accent/20 text-accent hover:bg-accent/5 px-12 h-16 rounded-2xl font-black text-lg">
-              गाइडलाइन्स पढ़ें
-            </Button>
-          </div>
           
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-             <div className="p-8 bg-accent/5 rounded-3xl border border-accent/10">
-                <div className="text-4xl font-black text-primary mb-1">5,234</div>
-                <div className="text-xs text-accent/50 font-bold uppercase tracking-widest">योगदानकर्ता</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-6xl mx-auto mt-20">
+             <div className="p-12 glass-card rounded-[3rem] border-b-8 border-primary group hover:-translate-y-4 transition-all shadow-2xl">
+                <div className="text-6xl font-black text-primary mb-3 group-hover:scale-110 transition-transform">5,234</div>
+                <div className="text-xs text-white/40 font-black uppercase tracking-[0.3em]">प्रमाणित योगदानकर्ता</div>
              </div>
-             <div className="p-8 bg-accent/5 rounded-3xl border border-accent/10">
-                <div className="text-4xl font-black text-secondary mb-1">12,890</div>
-                <div className="text-xs text-accent/50 font-bold uppercase tracking-widest">वीडियो</div>
+             <div className="p-12 glass-card rounded-[3rem] border-b-8 border-primary group hover:-translate-y-4 transition-all shadow-2xl">
+                <div className="text-6xl font-black text-primary mb-3 group-hover:scale-110 transition-transform">12,890</div>
+                <div className="text-xs text-white/40 font-black uppercase tracking-[0.3em]">वर्किंग ब्लॉग वीडियो</div>
              </div>
-             <div className="p-8 bg-accent/5 rounded-3xl border border-accent/10">
-                <div className="text-4xl font-black text-accent mb-1">45</div>
-                <div className="text-xs text-accent/50 font-bold uppercase tracking-widest">क्षेत्र / श्रेणियाँ</div>
+             <div className="p-12 glass-card rounded-[3rem] border-b-8 border-primary group hover:-translate-y-4 transition-all shadow-2xl">
+                <div className="text-6xl font-black text-primary mb-3 group-hover:scale-110 transition-transform">45</div>
+                <div className="text-xs text-white/40 font-black uppercase tracking-[0.3em]">विकास के मुख्य क्षेत्र</div>
              </div>
           </div>
         </div>

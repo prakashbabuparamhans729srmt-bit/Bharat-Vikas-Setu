@@ -1,66 +1,93 @@
+'use client';
+
+import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
-import { Youtube, Twitter, Facebook, PlayCircle, Activity, ExternalLink, Heart, MessageSquare } from 'lucide-react';
+import { Youtube, Twitter, Facebook, PlayCircle, Heart, MessageSquare, Share2 } from 'lucide-react';
 
 const ACTIVITIES = [
   {
     user: "@kisan_bhai",
-    action: "ने नई फसल तकनीक वीडियो डाला",
-    time: "2h ago",
+    action: "ने नई फसल तकनीक पर एक एडवांस वीडियो साझा किया।",
+    time: "अभी-अभी",
     type: "youtube",
-    avatar: "https://picsum.photos/seed/kb/40/40",
-    engagement: "1.2k likes • 45 comments"
+    avatar: "https://picsum.photos/seed/kb/80/80",
+    engagement: "12.5k लाइक्स • 450 कमेंट्स",
+    postImg: "https://picsum.photos/seed/post1/600/300"
   },
   {
     user: "@scientist_rajesh",
-    action: "का नया शोध वायरल",
-    time: "5h ago",
+    action: "का नया सौर ऊर्जा अनुसंधान पत्र राष्ट्रीय स्तर पर चर्चा में है।",
+    time: "5 घंटे पहले",
     type: "twitter",
-    avatar: "https://picsum.photos/seed/sr/40/40",
-    engagement: "5.4k retweets • 890 likes"
+    avatar: "https://picsum.photos/seed/sr/80/80",
+    engagement: "5.4k रिट्वीट्स • 2.1k लाइक्स",
+    postImg: "https://picsum.photos/seed/post2/600/300"
   },
   {
     user: "@artist_priya",
-    action: "की प्रदर्शनी लाइव",
-    time: "8h ago",
+    action: "की 'मिट्टी की महक' कला प्रदर्शनी अब लाइव है।",
+    time: "8 घंटे पहले",
     type: "facebook",
-    avatar: "https://picsum.photos/seed/ap/40/40",
-    engagement: "230 shares • 156 likes"
+    avatar: "https://picsum.photos/seed/ap/80/80",
+    engagement: "1.2k शेयर्स • 890 लाइक्स",
+    postImg: "https://picsum.photos/seed/post3/600/300"
   }
 ];
 
 export function SocialFeed() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {ACTIVITIES.map((activity, idx) => (
-        <Card key={idx} className="group overflow-hidden border-accent/5 bg-white hover:border-primary/40 transition-all duration-300 shadow-lg rounded-3xl">
-          <CardContent className="p-8 flex items-center justify-between gap-6">
-            <div className="flex items-center gap-6">
-              <Avatar className="h-16 w-16 border-4 border-accent/5 group-hover:border-primary transition-all shadow-md">
-                <AvatarImage src={activity.avatar} alt={activity.user} />
-                <AvatarFallback className="bg-accent text-white">{activity.user[1].toUpperCase()}</AvatarFallback>
-              </Avatar>
-              <div className="space-y-1">
-                <p className="text-xl font-black text-accent group-hover:text-primary transition-colors flex items-center gap-2">
-                  {activity.user}
-                  <span className="text-xs font-bold text-accent/30 bg-accent/5 px-2 py-0.5 rounded-full uppercase tracking-tighter">{activity.time}</span>
-                </p>
-                <p className="text-base text-accent/60 font-medium leading-relaxed">{activity.action}</p>
-                <div className="flex items-center gap-4 pt-2 text-xs font-bold text-accent/40">
-                  <span className="flex items-center gap-1"><Heart className="h-3 w-3" /> {activity.engagement.split('•')[0]}</span>
-                  <span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" /> {activity.engagement.split('•')[1]}</span>
+        <Card key={idx} className="group overflow-hidden border border-white/5 bg-[#161C21] hover:border-primary/40 transition-all duration-500 shadow-2xl rounded-[3rem]">
+          <CardContent className="p-0">
+            <div className="p-8 flex items-center justify-between gap-6 border-b border-white/5">
+              <div className="flex items-center gap-6">
+                <Avatar className="h-20 w-20 border-4 border-white/5 shadow-xl group-hover:scale-110 transition-all">
+                  <AvatarImage src={activity.avatar} alt={activity.user} />
+                  <AvatarFallback className="bg-primary text-black font-black">{activity.user[1].toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-3">
+                    <p className="text-2xl font-black text-white group-hover:text-primary transition-colors leading-none">
+                      {activity.user}
+                    </p>
+                    <span className="text-[10px] font-black text-black bg-primary px-3 py-1 rounded-full uppercase tracking-tighter shadow-lg animate-pulse">LIVE</span>
+                  </div>
+                  <p className="text-xs font-bold text-white/40 flex items-center gap-1 uppercase tracking-widest">{activity.time}</p>
                 </div>
               </div>
-            </div>
-            <div className="flex flex-col items-center gap-4">
-              <div className="p-4 bg-accent/5 rounded-2xl group-hover:bg-primary/10 transition-all">
-                {activity.type === 'youtube' && <Youtube className="text-red-600 h-8 w-8 active-icon" />}
-                {activity.type === 'twitter' && <Twitter className="text-sky-500 h-8 w-8 active-icon" />}
-                {activity.type === 'facebook' && <Facebook className="text-blue-700 h-8 w-8 active-icon" />}
+              <div className="p-4 bg-white/5 rounded-[1.5rem] group-hover:bg-primary/10 transition-all">
+                {activity.type === 'youtube' && <Youtube className="text-red-500 h-10 w-10 active-icon" />}
+                {activity.type === 'twitter' && <Twitter className="text-sky-400 h-10 w-10 active-icon" />}
+                {activity.type === 'facebook' && <Facebook className="text-blue-500 h-10 w-10 active-icon" />}
               </div>
-              <button className="text-accent/30 hover:text-accent transition-all">
-                <ExternalLink className="h-5 w-5" />
-              </button>
+            </div>
+            
+            <div className="p-8 space-y-6">
+              <p className="text-xl text-white/80 font-semibold leading-relaxed italic">"{activity.action}"</p>
+              
+              <div className="relative h-64 w-full rounded-[2.5rem] overflow-hidden border border-white/5 group/img">
+                <Image 
+                  src={activity.postImg} 
+                  alt="Activity Post" 
+                  fill 
+                  className="object-cover transition-transform duration-700 group-hover/img:scale-105" 
+                />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                   <PlayCircle className="h-20 w-20 text-primary active-icon" />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                <div className="flex items-center gap-6 text-sm font-black text-white/40">
+                  <span className="flex items-center gap-2 hover:text-red-500 transition-colors cursor-pointer"><Heart className="h-5 w-5 fill-current active-icon" /> {activity.engagement.split('•')[0]}</span>
+                  <span className="flex items-center gap-2 hover:text-primary transition-colors cursor-pointer"><MessageSquare className="h-5 w-5 active-icon" /> {activity.engagement.split('•')[1]}</span>
+                </div>
+                <button className="flex items-center gap-2 text-white/30 hover:text-primary transition-all font-black uppercase text-xs tracking-widest">
+                  शेयर करें <Share2 className="h-4 w-4 active-icon" />
+                </button>
+              </div>
             </div>
           </CardContent>
         </Card>
