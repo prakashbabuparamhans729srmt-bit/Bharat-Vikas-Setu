@@ -34,6 +34,8 @@ export const translations: Record<string, Record<string, string>> = {
     feedback_desc: "हम आपके विचारों का स्वागत करते हैं।",
     feedback_btn: "फीडबैक दें",
     language: "भाषा",
+    e_learning: "शिक्षा",
+    certificates: "सर्टिफिकेट",
   },
   bn: {
     title: "ভারত বিকাশ সেতু",
@@ -69,6 +71,7 @@ export const translations: Record<string, Record<string, string>> = {
     feedback_desc: "আমরা আপনার মতামতের অপেক্ষায় আছি।",
     feedback_btn: "ফিডব্যাক দিন",
     language: "ভাষা",
+    e_learning: "শিক্ষা",
+    certificates: "শংসাপত্র",
   },
-  // Additional languages placeholder... (Keeping hi and bn for logic validation)
 };

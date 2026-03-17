@@ -20,7 +20,8 @@ import {
   Map as MapIcon,
   BookMarked,
   Video,
-  Award
+  Award,
+  GraduationCap
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -60,20 +61,20 @@ export function Header() {
             <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <MapIcon className="w-3 h-3 text-primary active-icon" /> मैप
             </Link>
+            <Link href="/e-learning" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <GraduationCap className="w-3 h-3 text-primary active-icon" /> शिक्षा
+            </Link>
+            <Link href="/certificates" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Award className="w-3 h-3 text-primary active-icon" /> सर्टिफिकेट
+            </Link>
             <Link href="/consultation" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <Video className="w-3 h-3 text-primary active-icon" /> परामर्श
-            </Link>
-            <Link href="/success-stories" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
-              <Award className="w-3 h-3 text-primary active-icon" /> कहानियाँ
             </Link>
             <Link href="/contributors" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <Users className="w-3 h-3 text-primary active-icon" /> रत्न
             </Link>
             <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <BarChart3 className="w-3 h-3 text-primary active-icon" /> डेटा
-            </Link>
-            <Link href="/forum" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
-              <MessageSquare className="w-3 h-3 text-primary active-icon" /> फोरम
             </Link>
             <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <LayoutDashboard className="w-3 h-3 text-primary active-icon" /> डैशबोर्ड
