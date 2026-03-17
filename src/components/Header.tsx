@@ -21,7 +21,9 @@ import {
   BookMarked,
   Video,
   Award,
-  GraduationCap
+  GraduationCap,
+  Briefcase,
+  Box
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -51,7 +53,7 @@ export function Header() {
               </span>
             </div>
           </Link>
-          <nav className="hidden xl:flex items-center space-x-6 ml-6 text-[10px] font-black uppercase tracking-widest">
+          <nav className="hidden xl:flex items-center space-x-4 ml-4 text-[9px] font-black uppercase tracking-widest">
             <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               होम
             </Link>
@@ -63,6 +65,12 @@ export function Header() {
             </Link>
             <Link href="/e-learning" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <GraduationCap className="w-3 h-3 text-primary active-icon" /> शिक्षा
+            </Link>
+            <Link href="/opportunities" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Briefcase className="w-3 h-3 text-primary active-icon" /> अवसर
+            </Link>
+            <Link href="/inventory" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Box className="w-3 h-3 text-primary active-icon" /> स्टॉक
             </Link>
             <Link href="/certificates" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <Award className="w-3 h-3 text-primary active-icon" /> सर्टिफिकेट
