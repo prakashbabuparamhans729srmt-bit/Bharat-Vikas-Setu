@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Search, Zap, Menu, Bell, Globe, Check, Settings, Image as ImageIcon, Users } from 'lucide-react';
+import { Search, Zap, Menu, Bell, Globe, Check, Settings, Image as ImageIcon, Users, LayoutDashboard, FilePlus } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
   DropdownMenu,
@@ -32,21 +32,22 @@ export function Header() {
               </span>
             </div>
           </Link>
-          <nav className="hidden xl:flex items-center space-x-10 ml-16 text-base font-black uppercase tracking-widest">
+          <nav className="hidden xl:flex items-center space-x-8 ml-12 text-sm font-black uppercase tracking-widest">
             <Link href="/home" className="text-white/60 hover:text-primary transition-all relative group/nav">
               होम
               <span className="absolute -bottom-1 left-0 w-0 h-1 bg-primary transition-all group-hover/nav:w-full"></span>
             </Link>
             <Link href="/gallery" className="text-white/60 hover:text-primary transition-all relative group/nav flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-primary" /> गैलरी
-              <span className="absolute -bottom-1 left-0 w-0 h-1 bg-white transition-all group-hover/nav:w-full"></span>
+              <ImageIcon className="w-4 h-4 text-primary active-icon" /> गैलरी
             </Link>
             <Link href="/contributors" className="text-white/60 hover:text-primary transition-all relative group/nav flex items-center gap-2">
-              <Users className="w-4 h-4 text-primary" /> योगदानकर्ता
-              <span className="absolute -bottom-1 left-0 w-0 h-1 bg-secondary transition-all group-hover/nav:w-full"></span>
+              <Users className="w-4 h-4 text-primary active-icon" /> योगदानकर्ता
+            </Link>
+            <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all relative group/nav flex items-center gap-2">
+              <LayoutDashboard className="w-4 h-4 text-primary active-icon" /> डैशबोर्ड
             </Link>
             <Link href="/settings" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <Settings className="h-4 w-4 text-primary" /> सेटिंग्स
+              <Settings className="h-4 w-4 text-primary active-icon" /> सेटिंग्स
             </Link>
           </nav>
         </div>
@@ -78,7 +79,7 @@ export function Header() {
             <input
               type="search"
               placeholder="सर्च करें..."
-              className="pl-12 h-14 w-72 rounded-2xl border-2 border-white/5 bg-white/5 px-3 py-1 text-sm font-bold ring-offset-background transition-all focus:w-96 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10 text-white"
+              className="pl-12 h-14 w-60 rounded-2xl border-2 border-white/5 bg-white/5 px-3 py-1 text-sm font-bold ring-offset-background transition-all focus:w-80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10 text-white"
             />
           </div>
           <div className="relative">
@@ -86,8 +87,8 @@ export function Header() {
              <span className="absolute -top-1 -right-1 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-bounce"></span>
           </div>
           <Button asChild variant="default" className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-14 rounded-2xl shadow-[0_10px_30px_rgba(7,241,214,0.3)] hover:scale-105 transition-all">
-            <Link href="/join" className="flex items-center gap-3">
-              <Zap className="h-6 w-6 fill-current text-black active-icon" /> अभी जुड़ें
+            <Link href="/blog/create" className="flex items-center gap-3">
+              <FilePlus className="h-6 w-6 fill-current text-black active-icon" /> पोस्ट लिखें
             </Link>
           </Button>
           <Button variant="ghost" size="icon" className="xl:hidden text-primary">
