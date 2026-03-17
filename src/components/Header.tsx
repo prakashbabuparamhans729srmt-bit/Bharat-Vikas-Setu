@@ -16,7 +16,9 @@ import {
   LayoutDashboard, 
   FilePlus,
   BarChart3,
-  MessageSquare
+  MessageSquare,
+  Map as MapIcon,
+  BookMarked
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -47,17 +49,23 @@ export function Header() {
             </div>
           </Link>
           <nav className="hidden xl:flex items-center space-x-6 ml-10 text-xs font-black uppercase tracking-widest">
-            <Link href="/home" className="text-white/60 hover:text-primary transition-all relative group/nav flex items-center gap-2">
+            <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
               होम
+            </Link>
+            <Link href="/schemes" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
+              <BookMarked className="w-4 h-4 text-primary active-icon" /> योजनाएं
+            </Link>
+            <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
+              <MapIcon className="w-4 h-4 text-primary active-icon" /> मैप
             </Link>
             <Link href="/gallery" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
               <ImageIcon className="w-4 h-4 text-primary active-icon" /> गैलरी
             </Link>
             <Link href="/contributors" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <Users className="w-4 h-4 text-primary active-icon" /> योगदानकर्ता
+              <Users className="w-4 h-4 text-primary active-icon" /> रत्न
             </Link>
             <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-primary active-icon" /> एनालिटिक्स
+              <BarChart3 className="w-4 h-4 text-primary active-icon" /> डेटा
             </Link>
             <Link href="/forum" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-primary active-icon" /> फोरम
