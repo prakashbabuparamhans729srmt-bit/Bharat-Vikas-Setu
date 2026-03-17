@@ -25,7 +25,10 @@ import {
   Briefcase,
   Box,
   Calendar,
-  HandHeart
+  HandHeart,
+  TrendingUp,
+  ShieldCheck,
+  Lock
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -55,45 +58,48 @@ export function Header() {
               </span>
             </div>
           </Link>
-          <nav className="hidden xl:flex items-center space-x-4 ml-4 text-[9px] font-black uppercase tracking-widest">
-            <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+          <nav className="hidden xl:flex items-center space-x-3 ml-2 text-[8px] font-black uppercase tracking-widest overflow-x-auto pb-2 scrollbar-hide">
+            <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               होम
             </Link>
-            <Link href="/schemes" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/schemes" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <BookMarked className="w-3 h-3 text-primary active-icon" /> योजनाएं
             </Link>
-            <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <MapIcon className="w-3 h-3 text-primary active-icon" /> मैप
             </Link>
-            <Link href="/e-learning" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/e-learning" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <GraduationCap className="w-3 h-3 text-primary active-icon" /> शिक्षा
             </Link>
-            <Link href="/opportunities" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/opportunities" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <Briefcase className="w-3 h-3 text-primary active-icon" /> अवसर
             </Link>
-            <Link href="/inventory" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/inventory" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <Box className="w-3 h-3 text-primary active-icon" /> स्टॉक
             </Link>
-            <Link href="/events" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/events" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <Calendar className="w-3 h-3 text-primary active-icon" /> इवेंट्स
             </Link>
-            <Link href="/funding" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/funding" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <HandHeart className="w-3 h-3 text-primary active-icon" /> फंडिंग
             </Link>
-            <Link href="/certificates" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/impact" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
+              <TrendingUp className="w-3 h-3 text-primary active-icon" /> इम्पैक्ट
+            </Link>
+            <Link href="/certificates" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <Award className="w-3 h-3 text-primary active-icon" /> सर्टिफिकेट
             </Link>
-            <Link href="/consultation" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/consultation" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <Video className="w-3 h-3 text-primary active-icon" /> परामर्श
             </Link>
-            <Link href="/contributors" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
-              <Users className="w-3 h-3 text-primary active-icon" /> रत्न
-            </Link>
-            <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+            <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
               <BarChart3 className="w-3 h-3 text-primary active-icon" /> डेटा
             </Link>
-            <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
-              <LayoutDashboard className="w-3 h-3 text-primary active-icon" /> डैशबोर्ड
+            <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
+              <LayoutDashboard className="w-3 h-3 text-primary active-icon" /> प्रोफाइल
+            </Link>
+            <Link href="/admin" className="text-white/60 hover:text-primary transition-all flex items-center gap-1 shrink-0">
+              <Lock className="w-3 h-3 text-red-500 active-icon" /> एडमिन
             </Link>
           </nav>
         </div>

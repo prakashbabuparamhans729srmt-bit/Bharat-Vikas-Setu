@@ -36,6 +36,8 @@ export const translations: Record<string, Record<string, string>> = {
     language: "भाषा",
     e_learning: "शिक्षा",
     certificates: "सर्टिफिकेट",
+    impact: "इम्पैक्ट",
+    admin: "एडमिन",
   },
   bn: {
     title: "ভারত বিকাশ সেতু",
@@ -73,5 +75,7 @@ export const translations: Record<string, Record<string, string>> = {
     language: "ভাষা",
     e_learning: "শিক্ষা",
     certificates: "শংসাপত্র",
+    impact: "প্রভাব",
+    admin: "অ্যাডমিন",
   },
 };
