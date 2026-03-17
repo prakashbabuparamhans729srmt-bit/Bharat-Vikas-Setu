@@ -23,7 +23,9 @@ import {
   Award,
   GraduationCap,
   Briefcase,
-  Box
+  Box,
+  Calendar,
+  HandHeart
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -71,6 +73,12 @@ export function Header() {
             </Link>
             <Link href="/inventory" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <Box className="w-3 h-3 text-primary active-icon" /> स्टॉक
+            </Link>
+            <Link href="/events" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Calendar className="w-3 h-3 text-primary active-icon" /> इवेंट्स
+            </Link>
+            <Link href="/funding" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <HandHeart className="w-3 h-3 text-primary active-icon" /> फंडिंग
             </Link>
             <Link href="/certificates" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               <Award className="w-3 h-3 text-primary active-icon" /> सर्टिफिकेट
