@@ -18,7 +18,9 @@ import {
   BarChart3,
   MessageSquare,
   Map as MapIcon,
-  BookMarked
+  BookMarked,
+  Video,
+  Award
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -48,30 +50,33 @@ export function Header() {
               </span>
             </div>
           </Link>
-          <nav className="hidden xl:flex items-center space-x-6 ml-10 text-xs font-black uppercase tracking-widest">
-            <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
+          <nav className="hidden xl:flex items-center space-x-6 ml-6 text-[10px] font-black uppercase tracking-widest">
+            <Link href="/home" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
               होम
             </Link>
-            <Link href="/schemes" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <BookMarked className="w-4 h-4 text-primary active-icon" /> योजनाएं
+            <Link href="/schemes" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <BookMarked className="w-3 h-3 text-primary active-icon" /> योजनाएं
             </Link>
-            <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <MapIcon className="w-4 h-4 text-primary active-icon" /> मैप
+            <Link href="/map" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <MapIcon className="w-3 h-3 text-primary active-icon" /> मैप
             </Link>
-            <Link href="/gallery" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-primary active-icon" /> गैलरी
+            <Link href="/consultation" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Video className="w-3 h-3 text-primary active-icon" /> परामर्श
             </Link>
-            <Link href="/contributors" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <Users className="w-4 h-4 text-primary active-icon" /> रत्न
+            <Link href="/success-stories" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Award className="w-3 h-3 text-primary active-icon" /> कहानियाँ
             </Link>
-            <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-primary active-icon" /> डेटा
+            <Link href="/contributors" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <Users className="w-3 h-3 text-primary active-icon" /> रत्न
             </Link>
-            <Link href="/forum" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-primary active-icon" /> फोरम
+            <Link href="/analytics" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <BarChart3 className="w-3 h-3 text-primary active-icon" /> डेटा
             </Link>
-            <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all flex items-center gap-2">
-              <LayoutDashboard className="w-4 h-4 text-primary active-icon" /> डैशबोर्ड
+            <Link href="/forum" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <MessageSquare className="w-3 h-3 text-primary active-icon" /> फोरम
+            </Link>
+            <Link href="/dashboard" className="text-white/60 hover:text-primary transition-all flex items-center gap-1">
+              <LayoutDashboard className="w-3 h-3 text-primary active-icon" /> डैशबोर्ड
             </Link>
           </nav>
         </div>
