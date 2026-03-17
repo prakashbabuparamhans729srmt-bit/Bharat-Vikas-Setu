@@ -1,22 +1,23 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 98%; /* Light Gray Gradient Base */
+    --background: 0 0% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 32 100% 60%; /* #FF9933 Saffron */
+    --primary: 32 100% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 115 94% 28%; /* #138808 Green */
+    --secondary: 115 94% 28%;
     --secondary-foreground: 0 0% 100%;
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
-    --accent: 240 100% 25%; /* #000080 Navy Blue */
+    --accent: 240 100% 25%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -25,6 +26,28 @@
     --ring: 32 100% 60%;
     --radius: 1.5rem;
   }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 32 100% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 115 94% 28%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 32 100% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 32 100% 60%;
+  }
 }
 
 @layer base {
@@ -32,15 +55,12 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-primary;
-    background-image: 
-      radial-gradient(at 0% 0%, rgba(255, 153, 51, 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(19, 136, 8, 0.05) 0px, transparent 50%);
+    @apply bg-background text-foreground font-body antialiased transition-colors duration-300;
   }
 }
 
 .glass-card {
-  @apply bg-white/80 backdrop-blur-xl border border-white shadow-2xl;
+  @apply bg-white/10 dark:bg-black/40 backdrop-blur-xl border border-white/20 shadow-2xl;
 }
 
 .glow-text {
@@ -60,11 +80,6 @@
   @apply border-primary/20;
 }
 
-.neon-border-secondary {
-  box-shadow: 0 0 20px rgba(19, 136, 8, 0.2);
-  @apply border-secondary/20;
-}
-
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -76,9 +91,4 @@
 
 .animate-bounce-slow {
   animation: bounce 3s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
-  50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
 }
