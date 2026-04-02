@@ -19,11 +19,11 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Simulation of persistent session
+  // Simulation of persistent session check
   useEffect(() => {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
-      // In a real app, we might auto-redirect, but for now we keep the user at login unless they action it.
+      // For MVP, we let user stay or manual click, but routing is ready
     }
   }, []);
 
@@ -31,7 +31,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     
-    // Auth Simulation Flow
+    // Auth Simulation Flow: Connects to Home Hub
     setTimeout(() => {
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('userRole', isLogin ? 'Expert' : 'New Contributor');
@@ -41,7 +41,7 @@ export default function LoginPage() {
         description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
       });
       setLoading(false);
-      // Redirect to Home Hub
+      // Main Flow Redirection
       router.push('/home');
     }, 1500);
   };
