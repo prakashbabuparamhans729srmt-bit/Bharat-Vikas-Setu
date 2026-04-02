@@ -24,6 +24,10 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creation';
 
+/**
+ * Publishing Flow: CreateBlogPage
+ * After publishing, redirect to dashboard to complete the flow.
+ */
 export default function CreateBlogPage() {
   const { toast } = useToast();
   const router = useRouter();
@@ -64,9 +68,10 @@ export default function CreateBlogPage() {
     setTimeout(() => {
       toast({ 
         title: "ब्लॉग पब्लिश हुआ!", 
-        description: "आपका वर्किंग ब्लॉग अब लाइव है और राष्ट्र के लोग इसे देख सकते हैं।" 
+        description: "आपका वर्किंग ब्लॉग अब लाइव है। आप इसे अपने डैशबोर्ड पर देख सकते हैं।" 
       });
       setPublishing(false);
+      // Flow Connection: Go to Dashboard after success
       router.push('/dashboard');
     }, 2000);
   };

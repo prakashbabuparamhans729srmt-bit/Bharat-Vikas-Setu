@@ -1,8 +1,14 @@
 
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Globe, Heart, Phone, Mail, MapPin, Award, ShieldCheck, HelpCircle } from 'lucide-react';
 
+/**
+ * Universal Connectivity: Footer
+ * Ensures constant A to Z links for navigation support.
+ */
 export function Footer() {
   return (
     <footer className="bg-white text-accent border-t-8 border-primary/10 relative overflow-hidden mt-0">

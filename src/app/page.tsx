@@ -9,25 +9,29 @@ import { Sparkles, Mail, Lock, LogIn, UserPlus, UserCircle, ArrowRight, ShieldCh
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
+/**
+ * Entry Point: LoginPage
+ * This is the A to Z starting point. It handles the initial authentication flow.
+ */
 export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Auto-redirect if already logged in (simulated)
+  // Simulation of persistent session
   useEffect(() => {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
-      // router.push('/home'); // Uncomment for production flow
+      // In a real app, we might auto-redirect, but for now we keep the user at login unless they action it.
     }
-  }, [router]);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
-    // Advanced Authentication Simulation
+    // Auth Simulation Flow
     setTimeout(() => {
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('userRole', isLogin ? 'Expert' : 'New Contributor');
@@ -37,6 +41,7 @@ export default function LoginPage() {
         description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
       });
       setLoading(false);
+      // Redirect to Home Hub
       router.push('/home');
     }, 1500);
   };
@@ -46,18 +51,17 @@ export default function LoginPage() {
     localStorage.setItem('userRole', 'Guest');
     toast({
       title: "गेस्ट मोड सक्रिय",
-      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं। कुछ फीचर्स सीमित हो सकते हैं।",
+      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं।",
     });
     router.push('/home');
   };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative selection:bg-primary selection:text-black">
-      {/* Dynamic Background Effects */}
+      {/* Background Neon Effects */}
       <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64 animate-pulse"></div>
 
-      {/* Branding Section */}
       <div className="lg:w-1/2 p-12 flex flex-col justify-center items-center lg:items-start z-10">
         <div className="bg-white/5 p-8 rounded-[3.5rem] border-2 border-primary/30 shadow-[0_0_50px_rgba(7,241,214,0.2)] mb-12 animate-float">
           <span className="text-9xl drop-shadow-2xl">🇮🇳</span>
@@ -82,7 +86,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Auth Form Section */}
       <div className="lg:w-1/2 p-6 lg:p-24 flex items-center justify-center z-10">
         <Card className="w-full max-w-xl border-white/10 bg-white/5 backdrop-blur-3xl rounded-[4rem] shadow-[0_80px_150px_rgba(0,0,0,0.7)] overflow-hidden border-t-primary/20">
           <div className="h-3 tiranga-gradient w-full"></div>

@@ -28,8 +28,8 @@ import {
   TrendingUp,
   Lock,
   MoreHorizontal,
-  Sparkles,
-  LogOut
+  LogOut,
+  Sparkles
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -41,6 +41,10 @@ import {
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useRouter } from 'next/navigation';
 
+/**
+ * Universal Navigation: Header
+ * This ensures A to Z connectivity across all 21+ pages.
+ */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
   const router = useRouter();

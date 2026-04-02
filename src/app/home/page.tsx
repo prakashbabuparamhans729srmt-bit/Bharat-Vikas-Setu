@@ -29,6 +29,10 @@ const GRID_CONTRIBUTORS = [
   { id: "7", name: "प्रिया सेन", role: "लोक कलाकार", category: "art", imageUrl: "https://picsum.photos/seed/7/400/400", socials: { instagram: "#", youtube: "#" } },
 ];
 
+/**
+ * Home Hub: Centralized Flow Connector
+ * This page links all major services of Bharat Vikas Setu.
+ */
 export default function Home() {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -129,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* National Pulse Stats - Fully Connected */}
+      {/* National Pulse Stats - Flow Connectivity */}
       <section className="bg-[#070707] py-16 border-b-2 border-white/5">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
