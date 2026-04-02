@@ -14,6 +14,10 @@ import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creati
 import { Sparkles, Loader2, Save, Send, UserCircle, Share2, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+/**
+ * Contributor Flow: JoinPage
+ * Connected: Redirects to /dashboard upon success.
+ */
 export default function JoinPage() {
   const { toast } = useToast();
   const router = useRouter();
@@ -67,7 +71,7 @@ export default function JoinPage() {
     e.preventDefault();
     setSubmitting(true);
     
-    // Simulate API registration flow
+    // Auth Simulation Flow: Connected to Dashboard
     setTimeout(() => {
       toast({
         title: "सफलता!",
@@ -80,7 +84,7 @@ export default function JoinPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-[#070707] relative overflow-hidden text-white">
       <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-primary/5 rounded-full blur-[150px]"></div>
       <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-accent/5 rounded-full blur-[120px]"></div>
 
@@ -90,8 +94,8 @@ export default function JoinPage() {
             <Sparkles className="h-4 w-4 mr-2 active-icon" /> राष्ट्र निर्माण अभियान
           </div>
           <h1 className="text-5xl md:text-7xl font-bold font-headline text-white glow-text">योगदानकर्ता के रूप में जुड़ें</h1>
-          <p className="text-white/50 max-w-3xl mx-auto text-xl leading-relaxed">
-            अपनी विशेषज्ञता और अनुभवों को साझा करें। हमारी उन्नत AI प्रणाली आपकी प्रोफाइल को प्रभावशाली बनाने में मदद करेगी ताकि आप लाखों लोगों को प्रेरित कर सकें।
+          <p className="text-white/50 max-w-3xl mx-auto text-xl leading-relaxed font-bold italic">
+            "अपनी विशेषज्ञता और अनुभवों को साझा करें। हमारी उन्नत AI प्रणाली आपकी प्रोफाइल को प्रभावशाली बनाने में मदद करेगी।"
           </p>
         </div>
 
@@ -123,7 +127,7 @@ export default function JoinPage() {
                       <SelectTrigger className="h-14 bg-white/5 border-white/10 rounded-2xl text-white">
                         <SelectValue placeholder="श्रेणी चुनें" />
                       </SelectTrigger>
-                      <SelectContent className="bg-navy border-white/10 text-white">
+                      <SelectContent className="bg-[#161C21] border-primary/20 text-white rounded-xl">
                         <SelectItem value="science">विज्ञान</SelectItem>
                         <SelectItem value="tech">प्रौद्योगिकी</SelectItem>
                         <SelectItem value="art">कला</SelectItem>
@@ -143,7 +147,7 @@ export default function JoinPage() {
                       size="sm" 
                       onClick={handleAiAssist}
                       disabled={loading}
-                      className="border-primary/40 text-primary hover:bg-primary hover:text-black rounded-xl gap-2 font-bold px-4 transition-all"
+                      className="border-primary/40 text-primary hover:bg-primary hover:text-black rounded-xl gap-2 font-bold px-4 transition-all animate-pulse"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 active-icon" />}
                       AI से प्रीमियम बनाएं
@@ -159,7 +163,7 @@ export default function JoinPage() {
                     required
                   />
                   <p className="text-xs text-white/30 italic flex items-center gap-2">
-                    <Info className="h-3 w-3 text-primary active-icon" /> AI तकनीक आपके बायो को और अधिक पेशेवर और प्रभावशाली बनाने में सक्षम है।
+                    <Info className="h-3 w-3 text-primary active-icon" /> AI तकनीक आपके बायो को और अधिक पेशेवर बनाने में सक्षम है।
                   </p>
                 </div>
               </CardContent>

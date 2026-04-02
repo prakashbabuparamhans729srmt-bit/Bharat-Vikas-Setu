@@ -44,6 +44,7 @@ import { useRouter } from 'next/navigation';
 /**
  * Universal Navigation: Header
  * This ensures A to Z connectivity across all 21+ pages.
+ * Connectivity: Links all modules seamlessly.
  */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
@@ -51,6 +52,7 @@ export function Header() {
 
   const handleLogout = () => {
     localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('userRole');
     router.push('/');
   };
 
@@ -119,7 +121,7 @@ export function Header() {
                     <ScrollArea className="h-[450px]">
                       <div className="space-y-2 p-2">
                         {moreLinks.map((link) => (
-                          <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl cursor-pointer p-0">
+                          <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl cursor-pointer p-0 focus:bg-primary/10">
                             <Link href={link.href} className="flex items-center gap-4 w-full p-4 font-black uppercase text-[11px] tracking-widest">
                               {link.icon} {link.label}
                             </Link>

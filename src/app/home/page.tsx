@@ -32,6 +32,7 @@ const GRID_CONTRIBUTORS = [
 /**
  * Home Hub: Centralized Flow Connector
  * This page links all major services of Bharat Vikas Setu.
+ * Connectivity: Interconnects all modules (Map, Analytics, Join, Gallery).
  */
 export default function Home() {
   const { t } = useLanguage();
@@ -62,6 +63,7 @@ export default function Home() {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
+      // Connects to Contributors search
       router.push(`/contributors?q=${encodeURIComponent(searchQuery)}`);
     }
   };

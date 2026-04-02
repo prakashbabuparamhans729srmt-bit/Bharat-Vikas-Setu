@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 /**
  * Entry Point: LoginPage
  * This is the A to Z starting point. It handles the initial authentication flow.
+ * Connectivity: Leads to /home
  */
 export default function LoginPage() {
   const { toast } = useToast();
@@ -19,13 +20,13 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Simulation of persistent session check
   useEffect(() => {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
-      // For MVP, we let user stay or manual click, but routing is ready
+      // Auto-redirect if already logged in for smooth flow
+      router.push('/home');
     }
-  }, []);
+  }, [router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +42,7 @@ export default function LoginPage() {
         description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
       });
       setLoading(false);
-      // Main Flow Redirection
+      // Main Flow Redirection: Connected to Home
       router.push('/home');
     }, 1500);
   };
