@@ -81,7 +81,7 @@ export default function Home() {
               {t('hero_title')} <br />
               <span className="text-primary italic">{t('hero_subtitle')}</span>
             </h1>
-            <p className="text-3xl text-white/50 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold italic border-l-8 border-secondary pl-8 mb-16 leading-relaxed">
+            <p className="text-3xl text-white/50 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold italic border-l-8 border-secondary pl-8 mb-16">
               {t('hero_desc')}
             </p>
             <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start pt-8">
@@ -107,7 +107,7 @@ export default function Home() {
           <div className="relative hidden lg:block h-[650px]">
              <div className="relative h-full w-full overflow-hidden rounded-[5rem] border-[12px] border-white/5 shadow-[0_0_100px_rgba(7,241,214,0.2)] group cursor-crosshair">
                 <Image 
-                    src="https://picsum.photos/seed/india-digital/1200/800"
+                    src="https://images.unsplash.com/photo-1571214453696-8852eeb35bce?q=80&w=1200"
                     alt="Bharat Vikas"
                     fill
                     className="object-cover transition-transform duration-[2000ms] group-hover:scale-125"

@@ -16,7 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 
 /**
  * Contributor Flow: JoinPage
- * Connected: Redirects to /dashboard upon success.
+ * Connected: Redirects to /dashboard upon success to complete the contributor registration flow.
  */
 export default function JoinPage() {
   const { toast } = useToast();
@@ -71,7 +71,7 @@ export default function JoinPage() {
     e.preventDefault();
     setSubmitting(true);
     
-    // Auth Simulation Flow: Connected to Dashboard
+    // Contributor Success Flow: Connected directly to Dashboard
     setTimeout(() => {
       toast({
         title: "सफलता!",

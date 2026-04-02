@@ -44,7 +44,7 @@ import { useRouter } from 'next/navigation';
 /**
  * Universal Navigation: Header
  * This ensures A to Z connectivity across all 21+ pages.
- * Connectivity: Links all modules seamlessly.
+ * Connectivity: Links all modules seamlessly and handles secure Logout.
  */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
@@ -57,14 +57,14 @@ export function Header() {
   };
 
   const primaryLinks = [
-    { href: "/home", label: t('home'), icon: <Zap className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/schemes", label: t('schemes'), icon: <BookMarked className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/map", label: t('map'), icon: <MapIcon className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/e-learning", label: t('e_learning'), icon: <GraduationCap className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/opportunities", label: t('opportunities'), icon: <Briefcase className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/inventory", label: t('inventory'), icon: <Box className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/events", label: t('events'), icon: <Calendar className="w-3 h-3 text-primary active-icon" /> },
-    { href: "/funding", label: t('funding'), icon: <HandHeart className="w-3 h-3 text-primary active-icon" /> },
+    { href: "/home", label: t('home'), icon: <Zap className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/schemes", label: t('schemes'), icon: <BookMarked className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/map", label: t('map'), icon: <MapIcon className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/e-learning", label: t('e_learning'), icon: <GraduationCap className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/opportunities", label: t('opportunities'), icon: <Briefcase className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/inventory", label: t('inventory'), icon: <Box className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/events", label: t('events'), icon: <Calendar className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/funding", label: t('funding'), icon: <HandHeart className="w-4 h-4 text-primary active-icon" /> },
   ];
 
   const moreLinks = [

@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 /**
  * Entry Point: LoginPage
  * This is the A to Z starting point. It handles the initial authentication flow.
- * Connectivity: Leads to /home
+ * Connectivity: Leads directly to /home (Home Hub)
  */
 export default function LoginPage() {
   const { toast } = useToast();
@@ -21,7 +21,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Persistent Login Check
+    // Persistent Login Check: Redirect if already logged in
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
       router.push('/home');

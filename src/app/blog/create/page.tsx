@@ -26,7 +26,7 @@ import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creati
 
 /**
  * Publishing Flow: CreateBlogPage
- * After publishing, redirect to dashboard to complete the flow.
+ * Connectivity: After publishing, redirect to dashboard to view the live activity.
  */
 export default function CreateBlogPage() {
   const { toast } = useToast();
@@ -71,7 +71,7 @@ export default function CreateBlogPage() {
         description: "आपका वर्किंग ब्लॉग अब लाइव है। आप इसे अपने डैशबोर्ड पर देख सकते हैं।" 
       });
       setPublishing(false);
-      // Flow Connection: Go to Dashboard after success
+      // Flow Connection: Go to Dashboard after success to see the results
       router.push('/dashboard');
     }, 2000);
   };
