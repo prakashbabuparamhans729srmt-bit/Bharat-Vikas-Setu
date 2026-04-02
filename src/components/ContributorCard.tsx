@@ -23,6 +23,10 @@ interface ContributorCardProps {
   };
 }
 
+/**
+ * ContributorCard: Flow Bridge
+ * Connects the contributor list directly to their profile and active blog section.
+ */
 export function ContributorCard({ id, name, role, category, imageUrl, socials, featured }: ContributorCardProps) {
   return (
     <Card className={`group overflow-hidden border-[6px] transition-all duration-700 rounded-[4rem] shadow-2xl hover:shadow-[0_60px_120px_rgba(0,0,0,0.4)] ${featured ? 'border-primary/20 bg-[#161C21]/50 backdrop-blur-xl hover:border-primary' : 'border-white/5 bg-[#161C21]/30 backdrop-blur-md hover:border-secondary'}`}>
