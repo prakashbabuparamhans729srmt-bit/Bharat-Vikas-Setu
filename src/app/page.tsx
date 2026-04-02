@@ -23,7 +23,6 @@ export default function LoginPage() {
   useEffect(() => {
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
-      // Auto-redirect if already logged in for smooth flow
       router.push('/home');
     }
   }, [router]);
@@ -42,7 +41,6 @@ export default function LoginPage() {
         description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
       });
       setLoading(false);
-      // Main Flow Redirection: Connected to Home
       router.push('/home');
     }, 1500);
   };

@@ -63,7 +63,6 @@ export default function Home() {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      // Connects to Contributors search
       router.push(`/contributors?q=${encodeURIComponent(searchQuery)}`);
     }
   };
