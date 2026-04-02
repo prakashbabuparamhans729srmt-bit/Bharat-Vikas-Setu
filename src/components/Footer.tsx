@@ -84,7 +84,7 @@ export function Footer() {
         
         <div className="border-t border-accent/5 pt-12 flex flex-col md:flex-row items-center justify-between gap-10 text-accent/30 text-sm font-black uppercase tracking-widest">
           <p>© {new Date().getFullYear()} भारत विकास सेतु. सर्वाधिकार सुरक्षित।</p>
-          <p className="flex items-center gap-3 font-black text-accent/40 bg-accent/5 px-8 py-3 rounded-2xl border border-accent/5">
+          <p className="flex items-center gap-3 font-black text-accent/40 bg-accent/5 px-8 py-3 rounded-2xl border border-border">
             डिजिटल इंडिया के लिए <Heart className="h-5 w-5 text-primary fill-current animate-pulse" /> के साथ निर्मित
           </p>
         </div>
