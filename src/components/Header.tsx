@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { 
-  Search, 
   Zap, 
   Menu, 
   Bell, 
@@ -27,9 +26,7 @@ import {
   Calendar,
   HandHeart,
   TrendingUp,
-  ShieldCheck,
   Lock,
-  ChevronRight,
   MoreHorizontal,
   Sparkles
 } from 'lucide-react';
@@ -39,7 +36,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
@@ -71,31 +67,31 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-xl shadow-md transition-colors">
+    <header className="sticky top-0 z-[100] w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-2xl shadow-2xl transition-all">
       <div className="container mx-auto px-4 flex h-24 items-center justify-between">
-        <div className="flex items-center gap-6 overflow-hidden">
-          <Link href="/home" className="flex items-center space-x-3 group shrink-0">
-            <div className="bg-primary/5 p-3 rounded-2xl group-hover:bg-primary/20 transition-all border-2 border-primary/20 shadow-lg">
-              <span className="text-4xl filter drop-shadow-md">🇮🇳</span>
+        <div className="flex items-center gap-8 overflow-hidden">
+          <Link href="/home" className="flex items-center space-x-4 group shrink-0">
+            <div className="bg-primary/5 p-4 rounded-[1.5rem] group-hover:bg-primary/20 transition-all border-2 border-primary/20 shadow-[0_0_30px_rgba(7,241,214,0.1)]">
+              <span className="text-4xl filter drop-shadow-lg scale-110">🇮🇳</span>
             </div>
             <div className="flex flex-col hidden sm:flex">
-              <span className="text-2xl font-black font-headline tracking-tighter text-white leading-none glow-text uppercase">
+              <span className="text-3xl font-black font-headline tracking-tighter text-white leading-none glow-text uppercase">
                 भारत विकास सेतु
               </span>
-              <span className="text-[9px] font-black text-secondary uppercase tracking-[0.3em] mt-1 italic">
+              <span className="text-[10px] font-black text-secondary uppercase tracking-[0.4em] mt-1 italic">
                 SABKA SAATH, SABKA VIKAS
               </span>
             </div>
           </Link>
 
-          <nav className="hidden xl:flex items-center space-x-1 ml-4 h-12">
+          <nav className="hidden xl:flex items-center space-x-2 ml-6 h-12 bg-white/5 px-4 rounded-2xl border border-white/5">
             <ScrollArea className="w-full whitespace-nowrap">
-              <div className="flex w-max space-x-4 p-2">
+              <div className="flex w-max space-x-6 py-2">
                 {primaryLinks.map((link) => (
                   <Link 
                     key={link.href} 
                     href={link.href} 
-                    className="text-white/60 hover:text-primary transition-all flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3 py-2 rounded-xl hover:bg-white/5"
+                    className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5"
                   >
                     {link.icon} {link.label}
                   </Link>
@@ -103,19 +99,21 @@ export function Header() {
                 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="text-white/60 hover:text-primary transition-all flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3 py-2 rounded-xl hover:bg-white/5">
-                      <MoreHorizontal className="w-3 h-3 text-primary" /> और देखें
+                    <button className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5">
+                      <MoreHorizontal className="w-4 h-4 text-primary" /> और खोजें
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-64 rounded-2xl shadow-2xl p-2">
-                    <ScrollArea className="h-[400px]">
-                      {moreLinks.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl m-1 cursor-pointer">
-                          <Link href={link.href} className="flex items-center gap-3 w-full p-2 font-black uppercase text-[10px] tracking-widest">
-                            {link.icon} {link.label}
-                          </Link>
-                        </DropdownMenuItem>
-                      ))}
+                  <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-72 rounded-[2rem] shadow-[0_30px_100px_rgba(0,0,0,0.8)] p-4">
+                    <ScrollArea className="h-[450px]">
+                      <div className="space-y-2 p-2">
+                        {moreLinks.map((link) => (
+                          <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl cursor-pointer p-0">
+                            <Link href={link.href} className="flex items-center gap-4 w-full p-4 font-black uppercase text-[11px] tracking-widest">
+                              {link.icon} {link.label}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </div>
                     </ScrollArea>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -125,46 +123,51 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="hidden lg:flex items-center gap-4 mr-4">
-             <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all">
-                <LayoutDashboard className="h-6 w-6 active-icon" />
+        <div className="flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
+             <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
+                <LayoutDashboard className="h-7 w-7 active-icon" />
+             </Link>
+             <Link href="/settings" title="Settings" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
+                <Settings className="h-7 w-7 active-icon" />
              </Link>
           </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <div className="relative cursor-pointer group">
+              <div className="relative cursor-pointer group p-2 hover:bg-white/5 rounded-xl transition-all">
                 <Globe className="h-8 w-8 text-primary active-icon" />
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white max-h-[400px] overflow-y-auto w-56 rounded-2xl shadow-2xl p-2">
-              {languages.map((lang) => (
-                <DropdownMenuItem 
-                  key={lang.code} 
-                  onClick={() => setLanguage(lang.code as any)}
-                  className="flex items-center justify-between p-4 hover:bg-primary/10 focus:bg-primary/10 cursor-pointer rounded-xl m-1 transition-all"
-                >
-                  <span className="font-bold">{lang.native}</span>
-                  {language === lang.code && <Check className="h-4 w-4 text-primary" />}
-                </DropdownMenuItem>
-              ))}
+            <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white max-h-[500px] overflow-y-auto w-64 rounded-[2rem] shadow-2xl p-4">
+              <div className="grid grid-cols-1 gap-2">
+                {languages.map((lang) => (
+                  <DropdownMenuItem 
+                    key={lang.code} 
+                    onClick={() => setLanguage(lang.code as any)}
+                    className="flex items-center justify-between p-4 hover:bg-primary/10 focus:bg-primary/10 cursor-pointer rounded-2xl transition-all"
+                  >
+                    <span className="font-black text-sm">{lang.native}</span>
+                    {language === lang.code && <Check className="h-5 w-5 text-primary animate-bounce-slow" />}
+                  </DropdownMenuItem>
+                ))}
+              </div>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="relative cursor-pointer hover:scale-110 transition-all">
-             <Bell className="h-8 w-8 text-primary active-icon" />
-             <span className="absolute -top-1 -right-1 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
+          <div className="relative cursor-pointer hover:scale-110 transition-all p-2 rounded-xl hover:bg-white/5 group">
+             <Bell className="h-8 w-8 text-primary active-icon group-hover:rotate-12" />
+             <span className="absolute top-2 right-2 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
           </div>
 
-          <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-6 h-14 rounded-2xl shadow-[0_10px_30px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex">
-            <Link href="/blog/create" className="flex items-center gap-2">
-              <FilePlus className="h-5 w-5 active-icon text-black" /> पोस्ट
+          <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-16 rounded-[1.5rem] shadow-[0_15px_40px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex active:scale-95">
+            <Link href="/blog/create" className="flex items-center gap-3">
+              <FilePlus className="h-6 w-6 active-icon text-black" /> पोस्ट करें
             </Link>
           </Button>
 
-          <Button variant="ghost" size="icon" className="xl:hidden text-primary">
-            <Menu className="h-8 w-8" />
+          <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">
+            <Menu className="h-10 w-10" />
           </Button>
         </div>
       </div>

@@ -18,12 +18,12 @@ export default function LoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate authentication
+    // Simulation of secure authentication flow
     setTimeout(() => {
       localStorage.setItem('isLoggedIn', 'true');
       toast({
         title: isLogin ? "स्वागत है!" : "खाता बनाया गया!",
-        description: "भारत विकास सेतु में आपका स्वागत है।",
+        description: "भारत विकास सेतु में आपका सफलतापूर्वक प्रवेश हो चुका है।",
       });
       router.push('/home');
     }, 1500);
@@ -32,100 +32,100 @@ export default function LoginPage() {
   const handleGuestMode = () => {
     toast({
       title: "गेस्ट मोड चालू",
-      description: "आप सीमित फीचर्स के साथ आगे बढ़ रहे हैं।",
+      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं।",
     });
     router.push('/home');
   };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative">
-      {/* Decorative Gradients */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -ml-64 -mt-64"></div>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] -mr-64 -mb-64"></div>
+      {/* Dynamic Background Effects */}
+      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64"></div>
+      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64"></div>
 
-      {/* Left: Branding */}
+      {/* Branding Section */}
       <div className="lg:w-1/2 p-12 flex flex-col justify-center items-center lg:items-start z-10">
-        <div className="bg-white/5 p-6 rounded-[3rem] border-2 border-primary/20 shadow-2xl mb-10 animate-float">
-          <span className="text-8xl">🇮🇳</span>
+        <div className="bg-white/5 p-8 rounded-[3.5rem] border-2 border-primary/30 shadow-[0_0_50px_rgba(7,241,214,0.2)] mb-12 animate-float">
+          <span className="text-9xl drop-shadow-2xl">🇮🇳</span>
         </div>
-        <h1 className="text-6xl lg:text-8xl font-black font-headline text-white tracking-tighter leading-tight glow-text mb-6">
+        <h1 className="text-7xl lg:text-9xl font-black font-headline text-white tracking-tighter leading-none glow-text mb-8 text-center lg:text-left">
           भारत विकास <br />
           <span className="text-primary italic">सेतु</span>
         </h1>
-        <p className="text-2xl text-white/50 max-w-md italic font-bold border-l-4 border-secondary pl-6 mb-12">
-          "एक राष्ट्र, एक डिजिटल मंच - जो देश के नायकों और विकास को जोड़ता है।"
+        <p className="text-2xl text-white/50 max-w-xl italic font-bold border-l-8 border-secondary pl-8 mb-16 leading-relaxed">
+          "एक राष्ट्र, एक डिजिटल मंच - जो देश के नायकों और विकास की यात्रा को आपस में जोड़ता है।"
         </p>
         
-        <div className="grid grid-cols-2 gap-6 w-full max-w-md">
-          <div className="p-6 bg-white/5 rounded-3xl border border-white/10 text-center">
-            <div className="text-3xl font-black text-primary">5,234+</div>
-            <div className="text-xs uppercase text-white/30 font-bold">कंट्रीब्यूटर्स</div>
+        <div className="grid grid-cols-2 gap-10 w-full max-w-lg">
+          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-primary/40 transition-all">
+            <div className="text-5xl font-black text-primary mb-2 group-hover:scale-110 transition-transform">5,234+</div>
+            <div className="text-xs uppercase text-white/30 font-black tracking-widest">प्रमाणित कंट्रीब्यूटर्स</div>
           </div>
-          <div className="p-6 bg-white/5 rounded-3xl border border-white/10 text-center">
-            <div className="text-3xl font-black text-secondary">12,890+</div>
-            <div className="text-xs uppercase text-white/30 font-bold">प्रोजेक्ट्स</div>
+          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-secondary/40 transition-all">
+            <div className="text-5xl font-black text-secondary mb-2 group-hover:scale-110 transition-transform">12,890+</div>
+            <div className="text-xs uppercase text-white/30 font-black tracking-widest">सफल प्रोजेक्ट्स</div>
           </div>
         </div>
       </div>
 
-      {/* Right: Auth Form */}
+      {/* Auth Form Section */}
       <div className="lg:w-1/2 p-6 lg:p-24 flex items-center justify-center z-10">
-        <Card className="w-full max-w-lg border-white/10 bg-white/5 backdrop-blur-2xl rounded-[3rem] shadow-[0_50px_100px_rgba(0,0,0,0.5)] overflow-hidden">
-          <div className="h-2 tiranga-gradient"></div>
-          <CardHeader className="p-10 space-y-2">
-            <CardTitle className="text-4xl font-headline text-white flex items-center gap-4">
-              {isLogin ? <LogIn className="text-primary active-icon" /> : <UserPlus className="text-primary active-icon" />}
-              {isLogin ? "लॉगिन करें" : "नया खाता"}
+        <Card className="w-full max-w-xl border-white/10 bg-white/5 backdrop-blur-3xl rounded-[4rem] shadow-[0_80px_150px_rgba(0,0,0,0.7)] overflow-hidden border-t-primary/20">
+          <div className="h-3 tiranga-gradient w-full"></div>
+          <CardHeader className="p-12 space-y-4">
+            <CardTitle className="text-5xl font-headline text-white flex items-center gap-6">
+              {isLogin ? <LogIn className="text-primary active-icon w-12 h-12" /> : <UserPlus className="text-primary active-icon w-12 h-12" />}
+              {isLogin ? "लॉगिन" : "नया खाता"}
             </CardTitle>
-            <CardDescription className="text-white/40 text-lg italic">
-              {isLogin ? "अपनी यात्रा जारी रखने के लिए लॉगिन करें।" : "राष्ट्र निर्माण अभियान का हिस्सा बनें।"}
+            <CardDescription className="text-white/40 text-xl font-bold italic">
+              {isLogin ? "अपनी राष्ट्र निर्माण यात्रा जारी रखने के लिए प्रवेश करें।" : "भारत विकास सेतु के गौरवशाली अभियान का हिस्सा बनें।"}
             </CardDescription>
           </CardHeader>
-          <CardContent className="p-10 pt-0 space-y-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <CardContent className="p-12 pt-0 space-y-10">
+            <form onSubmit={handleSubmit} className="space-y-8">
               {!isLogin && (
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/60 ml-2">पूरा नाम</label>
-                  <div className="relative">
-                    <UserCircle className="absolute left-4 top-4 h-6 w-6 text-white/20" />
-                    <Input placeholder="आपका नाम" className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white focus:ring-primary transition-all" required />
+                <div className="space-y-3">
+                  <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">आपका पूरा नाम</label>
+                  <div className="relative group">
+                    <UserCircle className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
+                    <Input placeholder="जैसे: डॉ. राजेश कुमार" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
                   </div>
                 </div>
               )}
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-white/60 ml-2">ईमेल आईडी</label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-4 h-6 w-6 text-white/20" />
-                  <Input type="email" placeholder="example@gmail.com" className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white focus:ring-primary transition-all" required />
+              <div className="space-y-3">
+                <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">ईमेल आईडी</label>
+                <div className="relative group">
+                  <Mail className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
+                  <Input type="email" placeholder="example@vikassetu.in" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
                 </div>
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-white/60 ml-2">पासवर्ड</label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-4 h-6 w-6 text-white/20" />
-                  <Input type="password" placeholder="••••••••" className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white focus:ring-primary transition-all" required />
+              <div className="space-y-3">
+                <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">पासवर्ड</label>
+                <div className="relative group">
+                  <Lock className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
+                  <Input type="password" placeholder="••••••••" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
                 </div>
               </div>
               
-              <Button type="submit" disabled={loading} className="w-full h-16 bg-primary text-black hover:bg-primary/90 rounded-2xl font-black text-xl gap-3 shadow-2xl transition-all hover:scale-[1.02]">
+              <Button type="submit" disabled={loading} className="w-full h-20 bg-primary text-black hover:bg-primary/90 rounded-[2rem] font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(7,241,214,0.3)] transition-all hover:scale-[1.02] active:scale-95">
                 {loading ? "प्रोसेसिंग..." : (isLogin ? "प्रवेश करें" : "खाता बनाएं")}
-                {!loading && <ArrowRight />}
+                {!loading && <ArrowRight className="w-8 h-8" />}
               </Button>
             </form>
 
-            <div className="flex flex-col gap-4">
-              <Button variant="ghost" onClick={() => setIsLogin(!isLogin)} className="text-white/40 hover:text-white font-bold">
-                {isLogin ? "नया खाता बनाना चाहते हैं? साइन-अप" : "पहले से खाता है? लॉगिन करें"}
-              </Button>
+            <div className="flex flex-col gap-6">
+              <button onClick={() => setIsLogin(!isLogin)} className="text-white/40 hover:text-white font-black uppercase text-xs tracking-[0.2em] transition-colors">
+                {isLogin ? "नया खाता बनाना चाहते हैं? यहाँ क्लिक करें" : "पहले से खाता है? लॉगिन करें"}
+              </button>
               
-              <div className="relative flex items-center py-2">
-                <div className="flex-grow border-t border-white/5"></div>
-                <span className="flex-shrink mx-4 text-white/20 text-xs font-bold uppercase">अथवा</span>
-                <div className="flex-grow border-t border-white/5"></div>
+              <div className="relative flex items-center py-4">
+                <div className="flex-grow border-t-2 border-white/5"></div>
+                <span className="flex-shrink mx-6 text-white/20 text-sm font-black uppercase tracking-[0.3em]">अथवा</span>
+                <div className="flex-grow border-t-2 border-white/5"></div>
               </div>
 
-              <Button variant="outline" onClick={handleGuestMode} className="w-full h-14 border-white/10 bg-white/5 text-white/60 hover:bg-white/10 rounded-2xl font-bold flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-primary" /> गेस्ट मोड में देखें
+              <Button variant="outline" onClick={handleGuestMode} className="w-full h-16 border-white/10 bg-white/5 text-white/60 hover:bg-white/10 rounded-[1.5rem] font-black text-lg flex items-center justify-center gap-4 group transition-all">
+                <Sparkles className="h-6 w-6 text-primary active-icon group-hover:rotate-12" /> गेस्ट मोड में खोजें
               </Button>
             </div>
           </CardContent>

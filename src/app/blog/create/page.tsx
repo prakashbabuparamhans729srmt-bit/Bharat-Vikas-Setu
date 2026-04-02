@@ -2,11 +2,12 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { 
   FilePlus, 
   Sparkles, 
@@ -17,14 +18,17 @@ import {
   Eye, 
   Info,
   Youtube,
-  Type
+  Type,
+  Loader2
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creation';
 
 export default function CreateBlogPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     category: '',
@@ -55,65 +59,74 @@ export default function CreateBlogPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "ब्लॉग पब्लिश हुआ!", description: "आपका वर्किंग ब्लॉग अब लाइव है और राष्ट्र के लोग इसे देख सकते हैं।" });
+    setPublishing(true);
+    // Simulate API call and flow completion
+    setTimeout(() => {
+      toast({ 
+        title: "ब्लॉग पब्लिश हुआ!", 
+        description: "आपका वर्किंग ब्लॉग अब लाइव है और राष्ट्र के लोग इसे देख सकते हैं।" 
+      });
+      setPublishing(false);
+      router.push('/dashboard');
+    }, 2000);
   };
 
   return (
-    <div className="min-h-screen bg-[#070707] text-white pb-24">
-      <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>
+    <div className="min-h-screen bg-[#070707] text-white pb-24 selection:bg-primary selection:text-black">
+      <div className="h-3 tiranga-gradient w-full sticky top-0 z-[60]"></div>
       
-      <div className="container mx-auto px-4 py-16 max-w-5xl">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-16 gap-8 text-center md:text-left">
-          <div className="space-y-4">
-            <h1 className="text-5xl md:text-7xl font-black font-headline tracking-tighter glow-text">
-              नया <span className="text-primary italic">वर्किंग ब्लॉग</span> लिखें
+      <div className="container mx-auto px-4 py-20 max-w-6xl">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-20 gap-10 text-center md:text-left">
+          <div className="space-y-6">
+            <h1 className="text-6xl md:text-8xl font-black font-headline tracking-tighter glow-text leading-none">
+              नया <span className="text-primary italic">वर्किंग ब्लॉग</span>
             </h1>
-            <p className="text-white/40 text-xl italic font-bold">
-              "अपना दैनिक अनुसंधान और विकास कार्य साझा करें।"
+            <p className="text-white/40 text-2xl italic font-black border-l-8 border-secondary pl-8">
+              "अपना दैनिक अनुसंधान और राष्ट्र निर्माण का कार्य साझा करें।"
             </p>
           </div>
-          <div className="flex gap-4">
-            <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-14 px-8 font-black gap-2 hover:bg-white/10">
-              <Eye className="w-5 h-5 active-icon" /> प्रीव्यू
+          <div className="flex gap-6">
+            <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-16 px-10 font-black gap-3 hover:bg-white/10 text-lg group">
+              <Eye className="w-6 h-6 active-icon group-hover:scale-110" /> प्रीव्यू
             </Button>
-            <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-14 px-8 font-black gap-2 hover:bg-white/10">
-              <Save className="w-5 h-5 active-icon" /> ड्राफ्ट
+            <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-16 px-10 font-black gap-3 hover:bg-white/10 text-lg group">
+              <Save className="w-6 h-6 active-icon group-hover:scale-110" /> ड्राफ्ट
             </Button>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-8 space-y-10">
-            <Card className="glass-card border-white/10 rounded-[3rem] p-10">
-              <div className="space-y-10">
-                <div className="space-y-4">
-                  <Label className="text-lg font-black flex items-center gap-3"><Type className="text-primary w-5 h-5" /> शीर्षक (Title)</Label>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          <div className="lg:col-span-8 space-y-12">
+            <Card className="glass-card border-white/10 rounded-[4rem] p-12 shadow-2xl">
+              <div className="space-y-12">
+                <div className="space-y-6">
+                  <Label className="text-xl font-black flex items-center gap-4 uppercase tracking-widest"><Type className="text-primary w-6 h-6 active-icon" /> शीर्षक (Title)</Label>
                   <Input 
                     placeholder="जैसे: आधुनिक कृषि तकनीक में मेरा शोध"
-                    className="h-16 bg-white/5 border-none rounded-2xl text-xl font-bold placeholder:text-white/10 focus:ring-4 focus:ring-primary/10 transition-all"
+                    className="h-20 bg-white/5 border-none rounded-[1.5rem] text-2xl font-black placeholder:text-white/10 focus:ring-8 focus:ring-primary/5 transition-all px-8"
                     value={formData.title}
                     onChange={(e) => setFormData({...formData, title: e.target.value})}
                     required
                   />
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-6">
                   <div className="flex items-center justify-between">
-                    <Label className="text-lg font-black flex items-center gap-3"><FilePlus className="text-primary w-5 h-5" /> ब्लॉग कंटेंट</Label>
+                    <Label className="text-xl font-black flex items-center gap-4 uppercase tracking-widest"><FilePlus className="text-primary w-6 h-6 active-icon" /> ब्लॉग कंटेंट</Label>
                     <Button 
                       type="button" 
                       onClick={handleAiRefine}
                       disabled={loading}
                       variant="ghost" 
-                      className="text-primary font-black flex items-center gap-2 hover:bg-primary/10 rounded-xl"
+                      className="text-primary font-black flex items-center gap-3 hover:bg-primary/10 rounded-[1.5rem] px-6 h-12 text-lg animate-pulse"
                     >
-                      {loading ? "AI सोच रहा है..." : <><Sparkles className="w-4 h-4 active-icon" /> AI से रिफाइन करें</>}
+                      {loading ? <Loader2 className="animate-spin w-5 h-5" /> : <><Sparkles className="w-5 h-5 active-icon" /> AI से रिफाइन करें</>}
                     </Button>
                   </div>
                   <Textarea 
-                    rows={15}
-                    placeholder="यहाँ विस्तार से लिखें..."
-                    className="bg-white/5 border-none rounded-3xl p-8 text-lg leading-relaxed focus:ring-4 focus:ring-primary/10 transition-all"
+                    rows={18}
+                    placeholder="यहाँ विस्तार से लिखें... अपना अनुभव, चुनौतियां और समाधान साझा करें।"
+                    className="bg-white/5 border-none rounded-[2.5rem] p-10 text-xl leading-relaxed focus:ring-8 focus:ring-primary/5 transition-all scrollbar-hide font-medium italic"
                     value={formData.content}
                     onChange={(e) => setFormData({...formData, content: e.target.value})}
                     required
@@ -123,40 +136,46 @@ export default function CreateBlogPage() {
             </Card>
           </div>
 
-          <div className="lg:col-span-4 space-y-10">
-            <Card className="glass-card border-white/10 rounded-[3rem] p-10 space-y-8">
-              <h2 className="text-2xl font-black font-headline flex items-center gap-3">
-                <Video className="text-primary active-icon w-8 h-8" /> वीडियो एवं मीडिया
+          <div className="lg:col-span-4 space-y-12">
+            <Card className="glass-card border-white/10 rounded-[4rem] p-12 space-y-10 shadow-2xl">
+              <h2 className="text-3xl font-black font-headline flex items-center gap-4 glow-text">
+                <Video className="text-primary active-icon w-10 h-10" /> मीडिया और लिंक
               </h2>
-              <div className="space-y-6">
-                <div className="space-y-3">
-                  <Label className="text-sm font-bold text-white/40 uppercase tracking-widest">यूट्यूब लिंक (Optional)</Label>
-                  <div className="relative">
-                    <Youtube className="absolute left-4 top-4 h-6 w-6 text-red-600" />
+              <div className="space-y-8">
+                <div className="space-y-4">
+                  <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em]">यूट्यूब वीडियो लिंक (Optional)</Label>
+                  <div className="relative group">
+                    <Youtube className="absolute left-5 top-5 h-8 w-8 text-red-600 active-icon" />
                     <Input 
                       placeholder="URL यहाँ डालें" 
-                      className="h-14 pl-12 bg-white/5 border-none rounded-2xl"
+                      className="h-16 pl-16 bg-white/5 border-none rounded-2xl text-lg font-bold"
                       value={formData.videoUrl}
                       onChange={(e) => setFormData({...formData, videoUrl: e.target.value})}
                     />
                   </div>
                 </div>
-                <div className="p-8 border-2 border-dashed border-white/10 rounded-3xl flex flex-col items-center gap-4 text-white/20 hover:border-primary/40 hover:text-primary transition-all cursor-pointer">
-                  <ImageIcon size={40} />
-                  <span className="font-bold text-sm">कवर फोटो अपलोड करें</span>
+                <div className="p-12 border-4 border-dashed border-white/10 rounded-[3rem] flex flex-col items-center gap-6 text-white/20 hover:border-primary/40 hover:text-primary transition-all cursor-pointer group">
+                  <ImageIcon size={60} className="group-hover:scale-110 transition-transform" />
+                  <span className="font-black text-lg uppercase tracking-widest">कवर फोटो अपलोड करें</span>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-primary/5 border-2 border-primary/20 rounded-[3rem] p-10">
-              <div className="flex items-start gap-4 mb-8">
-                <Info className="text-primary w-6 h-6 mt-1" />
-                <p className="text-sm text-white/60 font-medium leading-relaxed italic">
-                  "आपका ब्लॉग पब्लिश होने के बाद सीधे लाइव एक्टिविटी फीड में दिखेगा।"
+            <Card className="bg-primary/5 border-4 border-primary/20 rounded-[4rem] p-12 shadow-[0_40px_100px_rgba(7,241,214,0.1)]">
+              <div className="flex items-start gap-6 mb-10">
+                <div className="bg-primary/10 p-3 rounded-2xl">
+                  <Info className="text-primary w-8 h-8 active-icon" />
+                </div>
+                <p className="text-lg text-white/60 font-black leading-relaxed italic">
+                  "आपका ब्लॉग पब्लिश होने के बाद सीधे लाइव एक्टिविटी फीड और आपके प्रोफाइल पर दिखेगा।"
                 </p>
               </div>
-              <Button type="submit" className="w-full h-20 bg-primary text-black font-black text-2xl gap-4 rounded-3xl shadow-[0_20px_50px_rgba(7,241,214,0.3)] hover:scale-105 transition-all">
-                <Send className="fill-current w-8 h-8" /> पब्लिश करें
+              <Button 
+                type="submit" 
+                disabled={publishing}
+                className="w-full h-24 bg-primary text-black font-black text-3xl gap-6 rounded-[2.5rem] shadow-[0_25px_60px_rgba(7,241,214,0.4)] hover:scale-105 active:scale-95 transition-all group"
+              >
+                {publishing ? <Loader2 className="animate-spin w-10 h-10" /> : <><Send className="fill-current w-10 h-10 group-hover:translate-x-2 transition-transform" /> पब्लिश करें</>}
               </Button>
             </Card>
           </div>
