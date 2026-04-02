@@ -42,7 +42,7 @@ export default function Home() {
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // Persistent Login Check: Redirect if NOT logged in
+    // Persistent Login Check
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn !== 'true') {
       router.push('/');
@@ -72,6 +72,8 @@ export default function Home() {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/contributors?q=${encodeURIComponent(searchQuery)}`);
+    } else {
+      router.push('/contributors');
     }
   };
 

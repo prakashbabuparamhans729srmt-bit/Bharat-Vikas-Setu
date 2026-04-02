@@ -30,9 +30,13 @@ export function Footer() {
               एक डिजिटल मंच जो राष्ट्र के नायकों को सशक्त बनाता है।
             </p>
             <div className="flex gap-5">
-              {['Facebook', 'Twitter', 'YouTube', 'Instagram'].map((social) => (
-                <Link key={social} href="#" className="w-14 h-14 rounded-2xl bg-accent/5 flex items-center justify-center text-accent/30 hover:bg-primary hover:text-white transition-all transform hover:-translate-y-2 shadow-sm border border-accent/5 group">
-                  <Globe className="w-6 h-6 active-icon" />
+              {[
+                { icon: <Globe />, label: 'Web', href: '/home' },
+                { icon: <Award />, label: 'Achievements', href: '/certificates' },
+                { icon: <ShieldCheck />, label: 'Security', href: '/settings' },
+              ].map((social, i) => (
+                <Link key={i} href={social.href} className="w-14 h-14 rounded-2xl bg-accent/5 flex items-center justify-center text-accent/30 hover:bg-primary hover:text-white transition-all transform hover:-translate-y-2 shadow-sm border border-accent/5 group">
+                  <span className="active-icon">{social.icon}</span>
                 </Link>
               ))}
             </div>
@@ -47,6 +51,7 @@ export function Footer() {
               <li><Link href="/gallery" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-accent/10"></span> डिजिटल गैलरी</Link></li>
               <li><Link href="/contributors" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary/40"></span> योगदानकर्ता</Link></li>
               <li><Link href="/join" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary"></span> अपना योगदान जोड़ें</Link></li>
+              <li><Link href="/schemes" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-orange-400"></span> सरकारी योजनाएं</Link></li>
             </ul>
           </div>
 
@@ -83,7 +88,11 @@ export function Footer() {
         </div>
         
         <div className="border-t border-accent/5 pt-12 flex flex-col md:flex-row items-center justify-between gap-10 text-accent/30 text-sm font-black uppercase tracking-widest">
-          <p>© {new Date().getFullYear()} भारत विकास सेतु. सर्वाधिकार सुरक्षित।</p>
+          <div className="flex flex-wrap gap-8">
+            <p>© {new Date().getFullYear()} भारत विकास सेतु. सर्वाधिकार सुरक्षित।</p>
+            <Link href="/admin" className="hover:text-primary transition-colors">एडमिन कंट्रोल</Link>
+            <Link href="/settings" className="hover:text-primary transition-colors">सेटिंग्स</Link>
+          </div>
           <p className="flex items-center gap-3 font-black text-accent/40 bg-accent/5 px-8 py-3 rounded-2xl border border-border">
             डिजिटल इंडिया के लिए <Heart className="h-5 w-5 text-primary fill-current animate-pulse" /> के साथ निर्मित
           </p>

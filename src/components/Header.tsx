@@ -180,9 +180,39 @@ export function Header() {
             </Link>
           </Button>
 
-          <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">
-            <Menu className="h-10 w-10" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">
+                <Menu className="h-10 w-10" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white w-screen max-w-[300px] rounded-[2rem] shadow-2xl p-6">
+               <ScrollArea className="h-[70vh]">
+                 <div className="space-y-4">
+                    <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-4">नेविगेशन</p>
+                    {primaryLinks.map((link) => (
+                      <DropdownMenuItem key={link.href} asChild className="p-0">
+                         <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
+                           {link.icon} {link.label}
+                         </Link>
+                      </DropdownMenuItem>
+                    ))}
+                    <div className="h-px bg-white/5 my-4"></div>
+                    {moreLinks.map((link) => (
+                      <DropdownMenuItem key={link.href} asChild className="p-0">
+                         <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
+                           {link.icon} {link.label}
+                         </Link>
+                      </DropdownMenuItem>
+                    ))}
+                    <div className="h-px bg-white/5 my-4"></div>
+                    <Button onClick={handleLogout} variant="destructive" className="w-full h-14 rounded-xl font-black gap-2">
+                       <LogOut size={18} /> लॉगआउट
+                    </Button>
+                 </div>
+               </ScrollArea>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>
