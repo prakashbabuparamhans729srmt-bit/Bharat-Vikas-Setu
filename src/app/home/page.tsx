@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -80,7 +81,7 @@ export default function Home() {
               {t('hero_title')} <br />
               <span className="text-primary italic">{t('hero_subtitle')}</span>
             </h1>
-            <p className="text-3xl text-white/50 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold italic border-l-8 border-secondary pl-8">
+            <p className="text-3xl text-white/50 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold italic border-l-8 border-secondary pl-8 mb-16 leading-relaxed">
               {t('hero_desc')}
             </p>
             <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start pt-8">
