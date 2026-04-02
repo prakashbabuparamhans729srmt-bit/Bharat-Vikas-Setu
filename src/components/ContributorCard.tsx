@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,7 +31,7 @@ export function ContributorCard({ id, name, role, category, imageUrl, socials, f
           className="object-cover transition-transform duration-1000 group-hover:scale-125 group-hover:rotate-2"
           data-ai-hint="portrait"
         />
-        <div className={`absolute inset-0 bg-gradient-to-t ${featured ? 'from-accent/70 via-accent/20' : 'from-accent/70 via-accent/20'} to-transparent`}></div>
+        <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent`}></div>
         <div className="absolute top-6 right-6 flex flex-col gap-2">
           {featured && (
             <div className="bg-muted p-2 rounded-xl shadow-lg animate-pulse">
@@ -55,18 +56,16 @@ export function ContributorCard({ id, name, role, category, imageUrl, socials, f
         {socials.twitter && <Link href={socials.twitter} className="group/icon p-3 bg-accent/5 rounded-2xl hover:bg-sky-500/10 transition-all"><Twitter size={28} className="text-accent/30 group-hover/icon:text-sky-500 active-icon" /></Link>}
       </CardContent>
       <CardFooter className="p-8 pt-0 mt-auto flex flex-col gap-4">
-        <Link 
-          href={`/contributors/${id}`} 
-          className="w-full h-14 flex items-center justify-center gap-3 bg-accent/5 hover:bg-accent hover:text-white text-accent font-black rounded-2xl transition-all text-base border-2 border-accent/10 group/link shadow-sm"
-        >
-          पूरा प्रोफाइल देखें <ExternalLink size={20} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-        </Link>
-        <Link 
-          href={`/contributors/${id}#blog`} 
-          className="w-full h-14 flex items-center justify-center gap-3 bg-secondary/5 hover:bg-secondary hover:text-white text-secondary font-black rounded-2xl transition-all text-base border-2 border-secondary/20 shadow-sm"
-        >
-          <BookOpen size={20} className="active-icon" /> वर्किंग ब्लॉग
-        </Link>
+        <Button asChild variant="outline" className="w-full h-14 flex items-center justify-center gap-3 bg-accent/5 hover:bg-accent hover:text-white text-accent font-black rounded-2xl transition-all text-base border-2 border-accent/10 group/link shadow-sm">
+          <Link href={`/contributors/${id}`}>
+            पूरा प्रोफाइल देखें <ExternalLink size={20} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
+          </Link>
+        </Button>
+        <Button asChild variant="secondary" className="w-full h-14 flex items-center justify-center gap-3 bg-secondary/5 hover:bg-secondary hover:text-white text-secondary font-black rounded-2xl transition-all text-base border-2 border-secondary/20 shadow-sm">
+          <Link href={`/contributors/${id}#blog`}>
+            <BookOpen size={20} className="active-icon" /> वर्किंग ब्लॉग
+          </Link>
+        </Button>
       </CardFooter>
     </Card>
   );

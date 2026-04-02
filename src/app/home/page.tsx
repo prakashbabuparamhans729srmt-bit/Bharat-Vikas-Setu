@@ -84,8 +84,10 @@ export default function Home() {
                   <Mic size={24} className="active-icon" />
                 </button>
               </div>
-              <Button size="lg" className="rounded-3xl bg-primary text-black hover:bg-primary/90 font-black h-16 px-12 shadow-2xl flex items-center gap-3">
-                <Filter className="h-6 w-6 active-icon text-black" /> {t('filter_btn')}
+              <Button asChild size="lg" className="rounded-3xl bg-primary text-black hover:bg-primary/90 font-black h-16 px-12 shadow-2xl flex items-center gap-3">
+                <Link href="/contributors">
+                  <Filter className="h-6 w-6 active-icon text-black" /> {t('filter_btn')}
+                </Link>
               </Button>
             </div>
           </div>
@@ -192,7 +194,7 @@ export default function Home() {
              <h2 className="text-5xl font-bold font-headline text-white flex items-center gap-5 glow-text">
                <Share2 className="h-12 w-12 text-secondary active-icon" /> 📸 {t('social_feed_title')}
              </h2>
-             <Link href="#" className="bg-secondary/10 text-secondary px-6 py-2 rounded-xl font-black hover:bg-secondary hover:text-white transition-all flex items-center gap-2 text-sm uppercase tracking-widest">
+             <Link href="/gallery" className="bg-secondary/10 text-secondary px-6 py-2 rounded-xl font-black hover:bg-secondary hover:text-white transition-all flex items-center gap-2 text-sm uppercase tracking-widest">
                EXPLORE <Globe className="h-4 w-4" />
              </Link>
           </div>
@@ -230,8 +232,10 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="pt-4">
-                  <Button className="w-full h-20 rounded-[2rem] bg-secondary text-white font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(19,136,8,0.3)] hover:bg-secondary/90 transition-all hover:scale-105">
-                     <Send className="h-8 w-8 fill-current" /> ✅ {t('submit_btn')}
+                  <Button asChild className="w-full h-20 rounded-[2rem] bg-secondary text-white font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(19,136,8,0.3)] hover:bg-secondary/90 transition-all hover:scale-105">
+                     <Link href="/join">
+                        <Send className="h-8 w-8 fill-current" /> ✅ {t('submit_btn')}
+                     </Link>
                   </Button>
                 </div>
                 <p className="text-xs text-center text-white/20 italic font-bold">* जानकारी सबमिट करके आप राष्ट्र-निर्माण की नीतियों से सहमत होते हैं।</p>
@@ -266,8 +270,10 @@ export default function Home() {
           <p className="text-white/40 max-w-3xl mx-auto mb-16 text-2xl font-semibold leading-relaxed">
             5,234 से अधिक उत्साही भारतीय पहले से ही इस सेतु का उपयोग कर रहे हैं। <br /> क्या आप अगला नाम होंगे?
           </p>
-          <Button size="lg" className="bg-primary text-black font-black px-16 h-20 rounded-[2rem] text-2xl hover:scale-110 transition-all shadow-[0_20px_60px_rgba(7,241,214,0.4)]">
-            शामिल हों <ArrowRight className="ml-4 w-8 h-8" />
+          <Button asChild size="lg" className="bg-primary text-black font-black px-16 h-20 rounded-[2rem] text-2xl hover:scale-110 transition-all shadow-[0_20px_60px_rgba(7,241,214,0.4)]">
+            <Link href="/join">
+              शामिल हों <ArrowRight className="ml-4 w-8 h-8" />
+            </Link>
           </Button>
         </div>
       </section>

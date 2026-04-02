@@ -30,7 +30,8 @@ import {
   ShieldCheck,
   Lock,
   ChevronRight,
-  MoreHorizontal
+  MoreHorizontal,
+  Sparkles
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -57,10 +58,15 @@ export function Header() {
   ];
 
   const moreLinks = [
+    { href: "/gallery", label: t('gallery'), icon: <ImageIcon className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/contributors", label: t('contributors'), icon: <Users className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/forum", label: "कम्युनिटी फोरम", icon: <MessageSquare className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/success-stories", label: t('success_stories'), icon: <Sparkles className="w-4 h-4 text-primary active-icon" /> },
     { href: "/impact", label: t('impact'), icon: <TrendingUp className="w-4 h-4 text-primary active-icon" /> },
     { href: "/certificates", label: t('certificates'), icon: <Award className="w-4 h-4 text-primary active-icon" /> },
     { href: "/consultation", label: t('consultation'), icon: <Video className="w-4 h-4 text-primary active-icon" /> },
     { href: "/analytics", label: t('analytics'), icon: <BarChart3 className="w-4 h-4 text-primary active-icon" /> },
+    { href: "/settings", label: "सेटिंग्स", icon: <Settings className="w-4 h-4 text-primary active-icon" /> },
     { href: "/admin", label: t('admin'), icon: <Lock className="w-4 h-4 text-red-500 active-icon" /> },
   ];
 
@@ -101,14 +107,16 @@ export function Header() {
                       <MoreHorizontal className="w-3 h-3 text-primary" /> और देखें
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-56 rounded-2xl shadow-2xl p-2">
-                    {moreLinks.map((link) => (
-                      <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl m-1 cursor-pointer">
-                        <Link href={link.href} className="flex items-center gap-3 w-full p-2 font-black uppercase text-[10px] tracking-widest">
-                          {link.icon} {link.label}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
+                  <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-64 rounded-2xl shadow-2xl p-2">
+                    <ScrollArea className="h-[400px]">
+                      {moreLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl m-1 cursor-pointer">
+                          <Link href={link.href} className="flex items-center gap-3 w-full p-2 font-black uppercase text-[10px] tracking-widest">
+                            {link.icon} {link.label}
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </ScrollArea>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -119,7 +127,7 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <div className="hidden lg:flex items-center gap-4 mr-4">
-             <Link href="/dashboard" className="text-white/40 hover:text-primary transition-all">
+             <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all">
                 <LayoutDashboard className="h-6 w-6 active-icon" />
              </Link>
           </div>
