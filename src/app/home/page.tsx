@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/tabs';
 import { ContributorCard } from '@/components/ContributorCard';
 import { SocialFeed } from '@/components/SocialFeed';
 import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, BookOpen, Share2, Mic, Activity, ArrowRight, Zap, Target, MapPin } from 'lucide-react';
