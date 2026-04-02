@@ -127,16 +127,16 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             {[
-              { label: t('stats_contributors'), val: "5,234", icon: <Users className="text-primary" /> },
-              { label: t('stats_videos'), val: "12,890", icon: <Activity className="text-secondary" /> },
-              { label: t('stats_fields'), val: "45", icon: <Zap className="text-yellow-400" /> },
-              { label: "जिलें", val: "712", icon: <Globe className="text-blue-400" /> },
+              { label: t('stats_contributors'), val: "5,234", icon: <Users className="text-primary" />, href: "/contributors" },
+              { label: t('stats_videos'), val: "12,890", icon: <Activity className="text-secondary" />, href: "/gallery" },
+              { label: t('stats_fields'), val: "45", icon: <Zap className="text-yellow-400" />, href: "/analytics" },
+              { label: "जिलें", val: "712", icon: <Globe className="text-blue-400" />, href: "/map" },
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center p-10 cyber-glow-box rounded-[3rem] group hover:border-primary/40 transition-all cursor-default">
+              <Link key={i} href={stat.href} className="flex flex-col items-center p-10 cyber-glow-box rounded-[3rem] group hover:border-primary/40 transition-all cursor-pointer">
                 <div className="p-5 bg-white/5 rounded-[1.5rem] mb-6 active-icon group-hover:scale-125 group-hover:rotate-6 transition-all">{stat.icon}</div>
                 <div className="text-5xl font-black text-white mb-2 tracking-tighter group-hover:text-primary transition-colors">{stat.val}</div>
                 <div className="text-[11px] font-black text-white/30 uppercase tracking-[0.3em] text-center">{stat.label}</div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
