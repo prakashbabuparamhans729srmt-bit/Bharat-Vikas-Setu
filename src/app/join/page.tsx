@@ -1,6 +1,8 @@
+
 "use client"
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -14,7 +16,9 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function JoinPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     category: '',
@@ -61,10 +65,18 @@ export default function JoinPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "सफलता!",
-      description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है। हम जल्द ही आपसे संपर्क करेंगे।",
-    });
+    setSubmitting(true);
+    
+    // Simulate API registration flow
+    setTimeout(() => {
+      toast({
+        title: "सफलता!",
+        description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है। आप अब एक प्रमाणित योगदानकर्ता हैं।",
+      });
+      setSubmitting(false);
+      // Flow Completion: Go to Dashboard
+      router.push('/dashboard');
+    }, 2000);
   };
 
   return (
@@ -208,32 +220,36 @@ export default function JoinPage() {
                 </div>
               </CardContent>
               <CardFooter className="p-8 pt-0">
-                <Button type="submit" className="w-full h-16 bg-primary text-black hover:bg-primary/90 rounded-2xl font-black text-lg gap-3 shadow-[0_0_25px_rgba(7,241,214,0.3)] transition-all transform hover:scale-105">
-                  <Send className="h-5 w-5 fill-current" /> सबमिट करें
+                <Button 
+                  type="submit" 
+                  disabled={submitting}
+                  className="w-full h-16 bg-primary text-black hover:bg-primary/90 rounded-2xl font-black text-lg gap-3 shadow-[0_0_25px_rgba(7,241,214,0.3)] transition-all transform hover:scale-105"
+                >
+                  {submitting ? <Loader2 className="animate-spin" /> : <><Send className="h-5 w-5 fill-current" /> सबमिट करें</>}
                 </Button>
               </CardFooter>
-            </Card>
 
-            <div className="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 shadow-2xl space-y-6">
-              <h4 className="font-bold text-xl flex items-center gap-3 text-white glow-text leading-tight">
-                <Save className="h-6 w-6 text-primary active-icon" /> प्रमुख लाभ
-              </h4>
-              <ul className="space-y-5">
-                {[
-                  "राष्ट्रीय मंच पर विशेष पहचान",
-                  "क्षेत्रीय विशेषज्ञों के साथ नेटवर्किंग",
-                  "सरकारी योजनाओं का सीधा लाभ",
-                  "प्रभावी 'वर्किंग ब्लॉग' की सुविधा"
-                ].map((item, idx) => (
-                  <li key={idx} className="flex gap-4 items-center group text-white/60">
-                    <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary transition-all">
-                      <span className="text-primary text-xs group-hover:text-black">✓</span>
-                    </div>
-                    <span className="font-bold text-sm">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <div className="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 shadow-2xl space-y-6">
+                <h4 className="font-bold text-xl flex items-center gap-3 text-white glow-text leading-tight">
+                  <Save className="h-6 w-6 text-primary active-icon" /> प्रमुख लाभ
+                </h4>
+                <ul className="space-y-5">
+                  {[
+                    "राष्ट्रीय मंच पर विशेष पहचान",
+                    "क्षेत्रीय विशेषज्ञों के साथ नेटवर्किंग",
+                    "सरकारी योजनाओं का सीधा लाभ",
+                    "प्रभावी 'वर्किंग ब्लॉग' की सुविधा"
+                  ].map((item, idx) => (
+                    <li key={idx} className="flex gap-4 items-center group text-white/60">
+                      <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary transition-all">
+                        <span className="text-primary text-xs group-hover:text-black">✓</span>
+                      </div>
+                      <span className="font-bold text-sm">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Card>
           </div>
         </form>
       </div>

@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -84,8 +85,10 @@ export default function OpportunitiesPage() {
                     </div>
                     <div className="text-right w-full md:w-auto flex md:flex-col items-center md:items-end justify-between gap-4">
                       <p className="text-2xl font-black text-primary">{job.salary}</p>
-                      <Button className="bg-white text-black font-black px-8 h-12 rounded-xl group-hover:bg-primary transition-all gap-2">
-                        अभी अप्लाई करें <ArrowUpRight size={18} />
+                      <Button asChild className="bg-white text-black font-black px-8 h-12 rounded-xl group-hover:bg-primary transition-all gap-2">
+                        <Link href="/join">
+                          अभी अप्लाई करें <ArrowUpRight size={18} />
+                        </Link>
                       </Button>
                     </div>
                   </div>
@@ -104,8 +107,8 @@ export default function OpportunitiesPage() {
               <p className="text-white/60 font-bold italic leading-relaxed mb-8">
                 "क्या आप देश के लिए अपना समय देना चाहते हैं? हमारे वालंटियर प्रोग्राम से जुड़ें।"
               </p>
-              <Button className="w-full h-16 bg-primary text-black font-black rounded-2xl hover:scale-105 transition-all shadow-xl">
-                रजिस्टर करें
+              <Button asChild className="w-full h-16 bg-primary text-black font-black rounded-2xl hover:scale-105 transition-all shadow-xl">
+                <Link href="/join">रजिस्टर करें</Link>
               </Button>
             </Card>
 

@@ -2,8 +2,10 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { 
   Map as MapIcon, 
   MapPin, 
@@ -134,9 +136,11 @@ export default function MapPage() {
               <p className="text-white/50 text-sm italic font-medium leading-relaxed">
                 "क्या आपका जिला इस लिस्ट में नहीं है? अपने जिले का विकास डेटा यहाँ सबमिट करें।"
               </p>
-              <button className="w-full h-16 bg-secondary text-white font-black rounded-2xl hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
-                डेटा जोड़ें <ArrowRight />
-              </button>
+              <Button asChild className="w-full h-16 bg-secondary text-white font-black rounded-2xl hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
+                <Link href="/impact">
+                  डेटा जोड़ें <ArrowRight />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

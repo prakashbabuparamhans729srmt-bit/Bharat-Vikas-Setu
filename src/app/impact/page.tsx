@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { useToast } from '@/hooks/use-toast';
 import { 
   Heart, 
   MessageSquare, 
@@ -16,7 +17,8 @@ import {
   ThumbsUp,
   Smile,
   ShieldCheck,
-  Megaphone
+  Megaphone,
+  ArrowRight
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -43,6 +45,15 @@ const FEEDBACKS = [
 ];
 
 export default function ImpactPage() {
+  const { toast } = useToast();
+
+  const handleFeedback = () => {
+    toast({
+      title: "आपका फीडबैक प्राप्त हुआ!",
+      description: "राष्ट्र-निर्माण में आपकी भागीदारी के लिए धन्यवाद। हम इसे जल्द ही समीक्षा करेंगे।",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>
@@ -158,7 +169,7 @@ export default function ImpactPage() {
                 <div className="text-8xl font-black tracking-tighter text-white">9.2</div>
                 <p className="text-sm font-bold text-white/40 uppercase tracking-widest italic">राष्ट्रीय औसत रेटिंग</p>
               </div>
-              <Button className="w-full h-16 bg-primary text-black font-black rounded-2xl shadow-xl hover:scale-105 transition-all gap-3">
+              <Button onClick={handleFeedback} className="w-full h-16 bg-primary text-black font-black rounded-2xl shadow-xl hover:scale-105 transition-all gap-3">
                 <ThumbsUp className="fill-current" /> अपना फीडबैक दें
               </Button>
             </Card>

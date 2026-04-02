@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -59,8 +60,8 @@ export default function EventsPage() {
               <p className="text-white/50 text-sm italic font-medium leading-relaxed">
                 "क्या आप भी कोई विकास वेबिनार या मीटअप आयोजित कर रहे हैं? यहाँ लिस्ट करें।"
               </p>
-              <Button className="w-full h-14 bg-primary text-black font-black rounded-2xl shadow-xl hover:scale-105 transition-all">
-                लिस्टिंग शुरू करें
+              <Button asChild className="w-full h-14 bg-primary text-black font-black rounded-2xl shadow-xl hover:scale-105 transition-all">
+                <Link href="/join">लिस्टिंग शुरू करें</Link>
               </Button>
             </Card>
           </div>
@@ -91,8 +92,10 @@ export default function EventsPage() {
                         </div>
                       </div>
                     </div>
-                    <Button className="bg-white text-black font-black px-10 h-14 rounded-2xl group-hover:bg-primary transition-all flex items-center gap-3">
-                      रजिस्टर करें <ArrowRight />
+                    <Button asChild className="bg-white text-black font-black px-10 h-14 rounded-2xl group-hover:bg-primary transition-all flex items-center gap-3">
+                      <Link href="/join">
+                        रजिस्टर करें <ArrowRight />
+                      </Link>
                     </Button>
                   </div>
                 </Card>

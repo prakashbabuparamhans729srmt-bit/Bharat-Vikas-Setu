@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import Link from 'next/link';
 import { 
   Box, 
   Database, 
@@ -44,8 +45,10 @@ export default function InventoryPage() {
               "राष्ट्र निर्माण के लिए आवश्यक संसाधनों की उपलब्धता और वितरण का लाइव डेटा।"
             </p>
           </div>
-          <Button className="h-20 px-10 bg-primary text-black font-black text-2xl gap-4 rounded-3xl shadow-2xl hover:scale-105 transition-all">
-            <Truck className="w-8 h-8 active-icon text-black" /> सप्लाई ट्रैक करें
+          <Button asChild className="h-20 px-10 bg-primary text-black font-black text-2xl gap-4 rounded-3xl shadow-2xl hover:scale-105 transition-all">
+            <Link href="/impact">
+              <Truck className="w-8 h-8 active-icon text-black" /> सप्लाई ट्रैक करें
+            </Link>
           </Button>
         </header>
 
@@ -127,9 +130,11 @@ export default function InventoryPage() {
               <p className="text-white/50 text-sm italic font-medium leading-relaxed">
                 "क्या आप राष्ट्र निर्माण के लिए संसाधन दान या उपलब्ध कराना चाहते हैं?"
               </p>
-              <button className="w-full h-16 bg-secondary text-white font-black rounded-2xl hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
-                पार्टनर रजिस्टर <ArrowRight />
-              </button>
+              <Button asChild className="w-full h-16 bg-secondary text-white font-black rounded-2xl hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3">
+                <Link href="/join">
+                  पार्टनर रजिस्टर <ArrowRight />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
