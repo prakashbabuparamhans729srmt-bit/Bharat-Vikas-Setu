@@ -1,8 +1,9 @@
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Youtube, Facebook, Instagram, Twitter, MapPin, Calendar, Award, BookOpen, MessageSquare, UserCheck, Star } from 'lucide-react';
+import { Youtube, Facebook, Instagram, Twitter, MapPin, Calendar, Award, BookOpen, MessageSquare, UserCheck, Star, Zap } from 'lucide-react';
 import Link from 'next/link';
 
 // In a real app, this would be fetched from a DB
@@ -128,7 +129,7 @@ export default async function ContributorProfile({ params }: { params: { id: str
                   ))}
                 </ul>
               </div>
-              <div className="space-y-8 glass-card p-10 rounded-[3rem] flex flex-col">
+              <div id="blog" className="space-y-8 glass-card p-10 rounded-[3rem] flex flex-col scroll-mt-32">
                 <h2 className="text-2xl font-bold font-headline text-white flex items-center gap-3">
                   <BookOpen className="text-primary active-icon w-8 h-8" /> वर्किंग ब्लॉग
                 </h2>
@@ -136,8 +137,10 @@ export default async function ContributorProfile({ params }: { params: { id: str
                   हालिया गतिविधियां, अनुसंधान की प्रगति और विकास कार्य का लाइव अपडेट यहाँ देखें।
                 </p>
                 <div className="mt-auto pt-6">
-                  <Button className="w-full h-16 rounded-2xl bg-white text-black hover:bg-primary transition-all font-black text-lg gap-3">
-                    ब्लॉग देखें <BookOpen className="h-5 w-5" />
+                  <Button asChild className="w-full h-16 rounded-2xl bg-white text-black hover:bg-primary transition-all font-black text-lg gap-3">
+                    <Link href="/gallery">
+                      ब्लॉग देखें <BookOpen className="h-5 w-5" />
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -153,8 +156,10 @@ export default async function ContributorProfile({ params }: { params: { id: str
                  <Button className="bg-primary text-black hover:bg-primary/90 px-12 h-16 rounded-2xl font-extrabold text-lg flex items-center gap-3 shadow-2xl">
                    <UserCheck className="h-6 w-6 fill-current" /> फॉलो करें
                  </Button>
-                 <Button variant="outline" className="border-white/20 text-white hover:bg-white/5 px-12 h-16 rounded-2xl font-extrabold text-lg flex items-center gap-3">
-                   <MessageSquare className="h-6 w-6 active-icon" /> मैसेज भेजें
+                 <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/5 px-12 h-16 rounded-2xl font-extrabold text-lg flex items-center gap-3">
+                   <Link href="/consultation">
+                     <MessageSquare className="h-6 w-6 active-icon" /> मैसेज भेजें
+                   </Link>
                  </Button>
               </div>
             </section>
