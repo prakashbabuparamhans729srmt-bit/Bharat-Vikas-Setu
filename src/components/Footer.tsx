@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Globe, Heart, Phone, Mail, MapPin, Award, ShieldCheck, HelpCircle } from 'lucide-react';
@@ -36,7 +37,7 @@ export function Footer() {
               <Award className="h-6 w-6 active-icon" /> त्वरित नेविगेशन
             </h3>
             <ul className="space-y-6 text-accent/50 font-black text-sm uppercase tracking-widest">
-              <li><Link href="/" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-primary animate-pulse"></span> होम</Link></li>
+              <li><Link href="/home" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-primary animate-pulse"></span> होम</Link></li>
               <li><Link href="/gallery" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-accent/10"></span> डिजिटल गैलरी</Link></li>
               <li><Link href="/contributors" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary/40"></span> योगदानकर्ता</Link></li>
               <li><Link href="/join" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary"></span> अपना योगदान जोड़ें</Link></li>
@@ -69,8 +70,8 @@ export function Footer() {
              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl group-hover:bg-secondary/20 transition-all"></div>
              <h3 className="text-2xl font-black font-headline mb-6 flex items-center gap-3 text-accent"><HelpCircle className="h-6 w-6 text-primary active-icon" /> क्या सुझाव है?</h3>
              <p className="text-sm text-accent/40 mb-8 italic font-bold">हम आपके विचारों का स्वागत करते हैं ताकि हम इस सेतु को और बेहतर बना सकें।</p>
-             <Button className="w-full bg-accent text-white hover:bg-primary transition-all font-black h-14 rounded-2xl shadow-xl">
-                फीडबैक दें
+             <Button asChild className="w-full bg-accent text-white hover:bg-primary transition-all font-black h-14 rounded-2xl shadow-xl">
+                <Link href="/impact">फीडबैक दें</Link>
              </Button>
           </div>
         </div>

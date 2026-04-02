@@ -178,7 +178,9 @@ export default function Home() {
                       value={cat}
                       className="rounded-2xl px-10 py-5 data-[state=active]:bg-primary data-[state=active]:text-black transition-all capitalize font-black text-white/40 hover:text-white shadow-xl text-sm tracking-widest active:scale-95"
                     >
-                      {cat === 'all' ? 'सभी क्षेत्र' : cat}
+                      <Link href="/contributors" className="w-full h-full">
+                        {cat === 'all' ? 'सभी क्षेत्र' : cat}
+                      </Link>
                     </TabsTrigger>
                   ))}
                 </TabsList>
