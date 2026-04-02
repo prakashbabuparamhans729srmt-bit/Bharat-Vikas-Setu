@@ -1,11 +1,11 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Sparkles, Mail, Lock, LogIn, UserPlus, UserCircle, ArrowRight } from 'lucide-react';
+import { Sparkles, Mail, Lock, LogIn, UserPlus, UserCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
@@ -15,33 +15,47 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
 
+  // Auto-redirect if already logged in (simulated)
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn === 'true') {
+      // router.push('/home'); // Uncomment for production flow
+    }
+  }, [router]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulation of secure authentication flow
+    
+    // Advanced Authentication Simulation
     setTimeout(() => {
       localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userRole', isLogin ? 'Expert' : 'New Contributor');
+      
       toast({
-        title: isLogin ? "स्वागत है!" : "खाता बनाया गया!",
-        description: "भारत विकास सेतु में आपका सफलतापूर्वक प्रवेश हो चुका है।",
+        title: isLogin ? "स्वागत है!" : "खाता सफलतापूर्वक बनाया गया!",
+        description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
       });
+      setLoading(false);
       router.push('/home');
     }, 1500);
   };
 
   const handleGuestMode = () => {
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('userRole', 'Guest');
     toast({
-      title: "गेस्ट मोड चालू",
-      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं।",
+      title: "गेस्ट मोड सक्रिय",
+      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं। कुछ फीचर्स सीमित हो सकते हैं।",
     });
     router.push('/home');
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative selection:bg-primary selection:text-black">
       {/* Dynamic Background Effects */}
-      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64"></div>
-      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64"></div>
+      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64 animate-pulse"></div>
+      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64 animate-pulse"></div>
 
       {/* Branding Section */}
       <div className="lg:w-1/2 p-12 flex flex-col justify-center items-center lg:items-start z-10">
@@ -57,11 +71,11 @@ export default function LoginPage() {
         </p>
         
         <div className="grid grid-cols-2 gap-10 w-full max-w-lg">
-          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-primary/40 transition-all">
+          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-primary/40 transition-all cursor-default">
             <div className="text-5xl font-black text-primary mb-2 group-hover:scale-110 transition-transform">5,234+</div>
             <div className="text-xs uppercase text-white/30 font-black tracking-widest">प्रमाणित कंट्रीब्यूटर्स</div>
           </div>
-          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-secondary/40 transition-all">
+          <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 text-center backdrop-blur-xl group hover:border-secondary/40 transition-all cursor-default">
             <div className="text-5xl font-black text-secondary mb-2 group-hover:scale-110 transition-transform">12,890+</div>
             <div className="text-xs uppercase text-white/30 font-black tracking-widest">सफल प्रोजेक्ट्स</div>
           </div>
@@ -73,10 +87,13 @@ export default function LoginPage() {
         <Card className="w-full max-w-xl border-white/10 bg-white/5 backdrop-blur-3xl rounded-[4rem] shadow-[0_80px_150px_rgba(0,0,0,0.7)] overflow-hidden border-t-primary/20">
           <div className="h-3 tiranga-gradient w-full"></div>
           <CardHeader className="p-12 space-y-4">
-            <CardTitle className="text-5xl font-headline text-white flex items-center gap-6">
-              {isLogin ? <LogIn className="text-primary active-icon w-12 h-12" /> : <UserPlus className="text-primary active-icon w-12 h-12" />}
-              {isLogin ? "लॉगिन" : "नया खाता"}
-            </CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-5xl font-headline text-white flex items-center gap-6">
+                {isLogin ? <LogIn className="text-primary active-icon w-12 h-12" /> : <UserPlus className="text-primary active-icon w-12 h-12" />}
+                {isLogin ? "लॉगिन" : "नया खाता"}
+              </CardTitle>
+              <ShieldCheck className="text-secondary w-8 h-8 opacity-50" />
+            </div>
             <CardDescription className="text-white/40 text-xl font-bold italic">
               {isLogin ? "अपनी राष्ट्र निर्माण यात्रा जारी रखने के लिए प्रवेश करें।" : "भारत विकास सेतु के गौरवशाली अभियान का हिस्सा बनें।"}
             </CardDescription>
@@ -107,9 +124,9 @@ export default function LoginPage() {
                 </div>
               </div>
               
-              <Button type="submit" disabled={loading} className="w-full h-20 bg-primary text-black hover:bg-primary/90 rounded-[2rem] font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(7,241,214,0.3)] transition-all hover:scale-[1.02] active:scale-95">
+              <Button type="submit" disabled={loading} className="w-full h-20 bg-primary text-black hover:bg-primary/90 rounded-[2rem] font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(7,241,214,0.3)] transition-all hover:scale-[1.02] active:scale-95 group">
                 {loading ? "प्रोसेसिंग..." : (isLogin ? "प्रवेश करें" : "खाता बनाएं")}
-                {!loading && <ArrowRight className="w-8 h-8" />}
+                {!loading && <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" />}
               </Button>
             </form>
 
@@ -125,7 +142,7 @@ export default function LoginPage() {
               </div>
 
               <Button variant="outline" onClick={handleGuestMode} className="w-full h-16 border-white/10 bg-white/5 text-white/60 hover:bg-white/10 rounded-[1.5rem] font-black text-lg flex items-center justify-center gap-4 group transition-all">
-                <Sparkles className="h-6 w-6 text-primary active-icon group-hover:rotate-12" /> गेस्ट मोड में खोजें
+                <Sparkles className="h-6 w-6 text-primary active-icon group-hover:rotate-12 transition-transform" /> गेस्ट मोड में खोजें
               </Button>
             </div>
           </CardContent>

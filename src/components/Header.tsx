@@ -28,7 +28,8 @@ import {
   TrendingUp,
   Lock,
   MoreHorizontal,
-  Sparkles
+  Sparkles,
+  LogOut
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -38,9 +39,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { useRouter } from 'next/navigation';
 
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    localStorage.removeItem('isLoggedIn');
+    router.push('/');
+  };
 
   const primaryLinks = [
     { href: "/home", label: t('home'), icon: <Zap className="w-3 h-3 text-primary active-icon" /> },
@@ -128,9 +136,9 @@ export function Header() {
              <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
                 <LayoutDashboard className="h-7 w-7 active-icon" />
              </Link>
-             <Link href="/settings" title="Settings" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
-                <Settings className="h-7 w-7 active-icon" />
-             </Link>
+             <button onClick={handleLogout} title="Logout" className="text-white/40 hover:text-red-500 transition-all p-2 rounded-xl hover:bg-white/5">
+                <LogOut className="h-7 w-7 active-icon text-red-500" />
+             </button>
           </div>
 
           <DropdownMenu>

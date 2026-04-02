@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ContributorCard } from '@/components/ContributorCard';
 import { SocialFeed } from '@/components/SocialFeed';
-import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, BookOpen, Share2, Mic, Activity, ArrowRight, Zap } from 'lucide-react';
+import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, BookOpen, Share2, Mic, Activity, ArrowRight, Zap, Target, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/context/LanguageContext';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const FEATURED = [
   { id: "1", name: "डॉ. राजेश कुमार", role: "वरिष्ठ वैज्ञानिक", category: "विज्ञान", imageUrl: "https://picsum.photos/seed/dr-rajesh/400/400", socials: { youtube: "#", twitter: "#", facebook: "#" } },
@@ -31,6 +32,7 @@ const GRID_CONTRIBUTORS = [
 export default function Home() {
   const { t } = useLanguage();
   const { toast } = useToast();
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
 
@@ -53,6 +55,13 @@ export default function Home() {
     recognition.onerror = () => setIsListening(false);
   };
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/contributors?q=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+
   return (
     <div className="flex flex-col gap-0 pb-12 bg-[#070707] selection:bg-primary selection:text-black">
       {/* Hero & Universal Search Section */}
@@ -70,7 +79,7 @@ export default function Home() {
             <p className="text-3xl text-white/50 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold italic border-l-8 border-secondary pl-8">
               {t('hero_desc')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start pt-8">
+            <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start pt-8">
               <div className="relative flex-1 max-w-xl group">
                 <Search className="absolute left-6 top-6 h-8 w-8 text-primary active-icon" />
                 <input 
@@ -80,16 +89,14 @@ export default function Home() {
                   placeholder={t('search_placeholder')} 
                   className="w-full h-20 pl-16 pr-20 rounded-[2rem] border-2 border-white/10 bg-white/5 shadow-2xl focus:border-primary focus:ring-8 focus:ring-primary/5 focus:outline-none transition-all text-white placeholder:text-white/20 text-xl font-black"
                 />
-                <button onClick={startVoiceSearch} className={`absolute right-6 top-5 p-2 rounded-full transition-all ${isListening ? 'bg-red-500 animate-pulse text-white' : 'text-primary hover:bg-primary/10'}`}>
+                <button type="button" onClick={startVoiceSearch} className={`absolute right-6 top-5 p-2 rounded-full transition-all ${isListening ? 'bg-red-500 animate-pulse text-white' : 'text-primary hover:bg-primary/10'}`}>
                   <Mic size={32} className="active-icon" />
                 </button>
               </div>
-              <Button asChild size="lg" className="rounded-[2rem] bg-primary text-black hover:bg-primary/90 font-black h-20 px-16 shadow-[0_20px_60px_rgba(7,241,214,0.4)] flex items-center gap-4 text-xl active:scale-95 transition-all">
-                <Link href="/contributors">
+              <Button type="submit" size="lg" className="rounded-[2rem] bg-primary text-black hover:bg-primary/90 font-black h-20 px-16 shadow-[0_20px_60px_rgba(7,241,214,0.4)] flex items-center gap-4 text-xl active:scale-95 transition-all">
                   <Filter className="h-8 w-8 active-icon text-black" /> {t('filter_btn')}
-                </Link>
               </Button>
-            </div>
+            </form>
           </div>
           
           <div className="relative hidden lg:block h-[650px]">
@@ -122,7 +129,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* National Pulse Stats */}
+      {/* National Pulse Stats - Fully Connected */}
       <section className="bg-[#070707] py-16 border-b-2 border-white/5">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
@@ -177,10 +184,9 @@ export default function Home() {
                       key={cat} 
                       value={cat}
                       className="rounded-2xl px-10 py-5 data-[state=active]:bg-primary data-[state=active]:text-black transition-all capitalize font-black text-white/40 hover:text-white shadow-xl text-sm tracking-widest active:scale-95"
+                      onClick={() => router.push(`/contributors?cat=${cat}`)}
                     >
-                      <Link href="/contributors" className="w-full h-full">
                         {cat === 'all' ? 'सभी क्षेत्र' : cat}
-                      </Link>
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -221,33 +227,33 @@ export default function Home() {
                 </CardDescription>
              </CardHeader>
              <CardContent className="p-12 pt-0 space-y-10">
-                <div className="grid grid-cols-1 gap-8">
-                  <div className="space-y-4">
-                    <Label className="font-black text-white flex items-center gap-3 text-lg uppercase tracking-widest"><Users className="h-5 w-5 text-primary" /> आपका नाम</Label>
-                    <Input placeholder="जैसे: डॉ. राजेश कुमार" className="rounded-[1.5rem] bg-white/5 border-2 border-white/10 h-20 text-xl font-black placeholder:text-white/10 text-white focus:border-primary transition-all px-8" />
+                <form className="space-y-10" onSubmit={(e) => { e.preventDefault(); router.push('/join'); }}>
+                  <div className="grid grid-cols-1 gap-8">
+                    <div className="space-y-4">
+                      <Label className="font-black text-white flex items-center gap-3 text-lg uppercase tracking-widest"><Users className="h-5 w-5 text-primary" /> आपका नाम</Label>
+                      <Input placeholder="जैसे: डॉ. राजेश कुमार" className="rounded-[1.5rem] bg-white/5 border-2 border-white/10 h-20 text-xl font-black placeholder:text-white/10 text-white focus:border-primary transition-all px-8" />
+                    </div>
+                    <div className="space-y-4">
+                      <Label className="font-black text-white flex items-center gap-3 text-lg uppercase tracking-widest"><Filter className="h-5 w-5 text-primary" /> क्षेत्र / श्रेणी</Label>
+                      <Input placeholder="जैसे: कृषि, विज्ञान, प्रौद्योगिकी" className="rounded-[1.5rem] bg-white/5 border-2 border-white/10 h-20 text-xl font-black placeholder:text-white/10 text-white focus:border-primary transition-all px-8" />
+                    </div>
                   </div>
-                  <div className="space-y-4">
-                    <Label className="font-black text-white flex items-center gap-3 text-lg uppercase tracking-widest"><Filter className="h-5 w-5 text-primary" /> क्षेत्र / श्रेणी</Label>
-                    <Input placeholder="जैसे: कृषि, विज्ञान, प्रौद्योगिकी" className="rounded-[1.5rem] bg-white/5 border-2 border-white/10 h-20 text-xl font-black placeholder:text-white/10 text-white focus:border-primary transition-all px-8" />
+                  <div className="grid grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase text-white/20 tracking-widest">यूट्यूब लिंक</Label>
+                      <Input placeholder="URL यहाँ डालें" className="rounded-2xl bg-white/5 border border-white/10 h-14 text-sm text-white focus:border-red-500 transition-all px-6" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase text-white/20 tracking-widest">फेसबुक लिंक</Label>
+                      <Input placeholder="URL यहाँ डालें" className="rounded-2xl bg-white/5 border border-white/10 h-14 text-sm text-white focus:border-blue-600 transition-all px-6" />
+                    </div>
                   </div>
-                </div>
-                <div className="grid grid-cols-2 gap-8">
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase text-white/20 tracking-widest">यूट्यूब लिंक</Label>
-                    <Input placeholder="URL यहाँ डालें" className="rounded-2xl bg-white/5 border border-white/10 h-14 text-sm text-white focus:border-red-500 transition-all px-6" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase text-white/20 tracking-widest">फेसबुक लिंक</Label>
-                    <Input placeholder="URL यहाँ डालें" className="rounded-2xl bg-white/5 border border-white/10 h-14 text-sm text-white focus:border-blue-600 transition-all px-6" />
-                  </div>
-                </div>
-                <div className="pt-6">
-                  <Button asChild className="w-full h-24 rounded-[2.5rem] bg-secondary text-white font-black text-3xl gap-6 shadow-[0_30px_60px_rgba(19,136,8,0.4)] hover:bg-secondary/90 transition-all hover:scale-105 active:scale-95 group">
-                     <Link href="/join">
+                  <div className="pt-6">
+                    <Button type="submit" className="w-full h-24 rounded-[2.5rem] bg-secondary text-white font-black text-3xl gap-6 shadow-[0_30px_60px_rgba(19,136,8,0.4)] hover:bg-secondary/90 transition-all hover:scale-105 active:scale-95 group">
                         <Send className="h-10 w-10 fill-current group-hover:translate-x-2 transition-transform" /> ✅ {t('submit_btn')}
-                     </Link>
-                  </Button>
-                </div>
+                    </Button>
+                  </div>
+                </form>
                 <p className="text-xs text-center text-white/20 font-black italic tracking-widest">* जानकारी सबमिट करके आप राष्ट्र-निर्माण की डिजिटल नीतियों से सहमत होते हैं।</p>
              </CardContent>
           </Card>
