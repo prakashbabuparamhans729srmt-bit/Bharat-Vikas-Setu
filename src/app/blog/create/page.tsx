@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -39,6 +39,14 @@ export default function CreateBlogPage() {
     content: '',
     videoUrl: '',
   });
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure only logged in users see the blog creator
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   const handleAiRefine = async () => {
     if (!formData.content || formData.content.length < 20) {

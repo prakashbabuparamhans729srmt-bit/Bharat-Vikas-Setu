@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { 
@@ -46,6 +48,16 @@ const DATA_GROWTH = [
 const COLORS = ['#FF9933', '#FFFFFF', '#138808', '#07F1D6'];
 
 export default function AnalyticsPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
+
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>
@@ -159,7 +171,7 @@ export default function AnalyticsPage() {
               <p className="text-white/50 text-sm italic font-medium leading-relaxed">
                 "अपने जिले के विकास कार्यों को यहाँ जोड़ें और इसे राष्ट्रीय रैंकिंग में ऊपर ले जाएँ।"
               </p>
-              <button className="w-full h-14 bg-secondary text-white font-black rounded-2xl hover:bg-secondary/90 transition-all shadow-xl">
+              <button onClick={() => router.push('/impact')} className="w-full h-14 bg-secondary text-white font-black rounded-2xl hover:bg-secondary/90 transition-all shadow-xl">
                 डेटा सबमिट करें
               </button>
             </Card>

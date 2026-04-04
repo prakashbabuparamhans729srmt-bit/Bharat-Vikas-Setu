@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,6 +29,17 @@ const PENDING_TASKS = [
 ];
 
 export default function AdminPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const userRole = localStorage.getItem('userRole');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
+
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>
@@ -48,7 +61,7 @@ export default function AdminPage() {
             <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-14 px-8 font-black gap-2 hover:bg-white/10">
               <Bell className="w-5 h-5 active-icon" /> 12 अलर्ट्स
             </Button>
-            <Button className="bg-primary text-black rounded-2xl h-14 px-8 font-black gap-2 hover:bg-primary/90">
+            <Button onClick={() => router.push('/settings')} className="bg-primary text-black rounded-2xl h-14 px-8 font-black gap-2 hover:bg-primary/90">
               <Settings className="w-5 h-5 active-icon text-black" /> सिस्टम सेटिंग्स
             </Button>
           </div>
