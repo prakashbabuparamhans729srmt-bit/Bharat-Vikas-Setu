@@ -50,7 +50,7 @@ export default function CreateBlogPage() {
       const result = await aiAssistedProfileCreation({
         rawText: formData.content,
         tone: 'professional and insightful',
-        keywords: [formData.title, 'Bharat Vikas'].filter(Boolean),
+        keywords: [formData.title, 'Bharat Vikas'].filter(Boolean) as string[],
       });
       setFormData(prev => ({ ...prev, content: result.generatedText }));
       toast({ title: "कंटेंट अपडेट किया गया!", description: "AI ने आपके लेख को और प्रभावशाली बना दिया है।" });
