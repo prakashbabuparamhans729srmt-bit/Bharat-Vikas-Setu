@@ -181,41 +181,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Category Navigation & Quick Filter - Link to Contributors */}
-      <section className="bg-white/5 py-32 border-y-4 border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] -mr-64 -mt-64"></div>
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center justify-between mb-24 gap-12">
-             <div className="space-y-4 text-center lg:text-left">
-                <h2 className="text-5xl font-bold font-headline text-white flex items-center justify-center lg:justify-start gap-6 leading-none">
-                  <Filter className="h-14 w-14 text-primary active-icon" /> {t('categories_title')}
-                </h2>
-                <p className="text-white/30 font-black ml-0 lg:ml-20 uppercase tracking-[0.4em] text-sm">{t('categories_desc')}</p>
-             </div>
-             <Tabs defaultValue="all" className="w-full max-w-6xl">
-                <TabsList className="flex flex-wrap h-auto bg-[#070707] p-4 gap-4 rounded-[2.5rem] border-2 border-white/5 shadow-2xl">
-                  {["all", "science", "tech", "art", "sports", "agriculture", "education"].map((cat) => (
-                    <TabsTrigger 
-                      key={cat} 
-                      value={cat}
-                      className="rounded-2xl px-10 py-5 data-[state=active]:bg-primary data-[state=active]:text-black transition-all capitalize font-black text-white/40 hover:text-white shadow-xl text-sm tracking-widest active:scale-95"
-                      onClick={() => router.push(`/contributors?cat=${cat}`)}
-                    >
-                        {cat === 'all' ? 'सभी क्षेत्र' : cat}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-             </Tabs>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-            {GRID_CONTRIBUTORS.map((item) => (
-              <ContributorCard key={item.id} {...item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Activity Feed & Submission Form Section */}
       <section className="container mx-auto px-4 py-36 grid grid-cols-1 lg:grid-cols-12 gap-24 items-start">
         <div className="lg:col-span-7 space-y-16">
@@ -272,42 +237,7 @@ export default function Home() {
                 <p className="text-xs text-center text-white/20 font-black italic tracking-widest">* जानकारी सबमिट करके आप राष्ट्र-निर्माण की डिजिटल नीतियों से सहमत होते हैं।</p>
              </CardContent>
           </Card>
-
-          <div className="bg-primary/5 p-16 rounded-[5rem] border-4 border-primary/10 relative overflow-hidden group shadow-[0_60px_120px_rgba(7,241,214,0.15)] backdrop-blur-xl">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-[80px] group-hover:bg-primary/40 transition-all duration-1000"></div>
-             <h3 className="text-4xl font-black font-headline mb-8 text-white relative z-10 leading-tight tracking-tighter uppercase glow-text">क्या आप 'वर्किंग ब्लॉग' शुरू करना चाहते हैं?</h3>
-             <p className="text-white/50 text-xl mb-12 leading-relaxed relative z-10 italic font-bold border-l-4 border-secondary pl-6">
-               अपने दैनिक शोध और विकास कार्यों को लाइव साझा करें और लाखों भारतीयों को प्रेरित करें।
-             </p>
-             <Button variant="default" className="w-full h-20 rounded-[2rem] font-black bg-white text-black hover:bg-primary transition-all shadow-2xl group/btn flex items-center justify-center gap-4 text-2xl active:scale-95" asChild>
-                <Link href="/blog/create">
-                  <BookOpen className="h-8 w-8 text-primary group-hover/btn:text-black transition-colors" /> अभी अपना ब्लॉग बनाएं
-                </Link>
-             </Button>
-          </div>
         </aside>
-      </section>
-
-      {/* Massive Call to Action Section - Completion of Home Hub Flow */}
-      <section className="relative py-40 bg-[#070707] overflow-hidden border-t-8 border-white/5">
-        <div className="absolute top-0 left-0 w-full h-3 tiranga-gradient"></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="flex justify-center mb-16">
-            <div className="p-12 bg-white/5 rounded-[4rem] border-4 border-primary/20 neon-border-primary shadow-[0_0_80px_rgba(7,241,214,0.3)] animate-float">
-              <Users className="h-24 w-24 text-primary active-icon" />
-            </div>
-          </div>
-          <h2 className="text-7xl md:text-9xl font-bold font-headline text-white mb-10 glow-text tracking-tighter uppercase leading-none">हमारी विशाल कम्युनिटी <br /> का हिस्सा बनें</h2>
-          <p className="text-white/40 max-w-4xl mx-auto mb-20 text-3xl font-black leading-relaxed italic">
-            5,234 से अधिक उत्साही भारतीय विशेषज्ञ पहले से ही इस सेतु का उपयोग कर रहे हैं। <br /> 
-            <span className="text-secondary">क्या आप अगला नाम होंगे?</span>
-          </p>
-          <Button asChild size="lg" className="bg-primary text-black font-black px-24 h-24 rounded-[3rem] text-4xl hover:scale-110 transition-all shadow-[0_30px_80px_rgba(7,241,214,0.5)] active:scale-90 group">
-            <Link href="/join">
-              अभी शामिल हों <ArrowRight className="ml-6 w-12 h-12 group-hover:translate-x-4 transition-transform" />
-            </Link>
-          </Button>
-        </div>
       </section>
     </div>
   );

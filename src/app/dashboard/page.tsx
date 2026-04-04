@@ -157,18 +157,6 @@ export default function DashboardPage() {
                 </li>
               </ul>
             </Card>
-
-            <div className="bg-secondary/10 border-2 border-secondary/20 p-10 rounded-[3rem] space-y-6">
-              <h2 className="text-2xl font-black font-headline flex items-center gap-3">
-                <MessageSquare className="text-secondary active-icon w-8 h-8" /> नया फीडबैक
-              </h2>
-              <p className="text-white/50 text-sm italic font-medium leading-relaxed">
-                "@kisan_bhai ने आपके सौर ऊर्जा अनुसंधान पर कमेंट किया है।"
-              </p>
-              <Button asChild className="w-full bg-secondary text-white font-black rounded-2xl h-14 hover:bg-secondary/90 shadow-xl">
-                <Link href="/impact">सभी कमेंट्स देखें</Link>
-              </Button>
-            </div>
           </div>
         </div>
       </div>
