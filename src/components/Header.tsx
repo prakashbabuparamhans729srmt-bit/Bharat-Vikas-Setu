@@ -29,7 +29,8 @@ import {
   Lock,
   MoreHorizontal,
   LogOut,
-  Sparkles
+  Sparkles,
+  UserPlus
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -68,6 +69,7 @@ export function Header() {
   ];
 
   const moreLinks = [
+    { href: "/join", label: "रजिस्ट्रेशन", icon: <UserPlus className="w-4 h-4 text-primary active-icon" /> },
     { href: "/gallery", label: t('gallery'), icon: <ImageIcon className="w-4 h-4 text-primary active-icon" /> },
     { href: "/contributors", label: t('contributors'), icon: <Users className="w-4 h-4 text-primary active-icon" /> },
     { href: "/forum", label: "कम्युनिटी फोरम", icon: <MessageSquare className="w-4 h-4 text-primary active-icon" /> },
