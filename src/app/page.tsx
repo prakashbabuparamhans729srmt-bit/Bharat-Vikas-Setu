@@ -21,7 +21,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Persistent Login Check: Redirect if already logged in
+    // Persistent Login Check: Redirect if already logged in to skip intro
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
       router.push('/home');

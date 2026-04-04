@@ -52,6 +52,7 @@ export function Header() {
   const router = useRouter();
 
   const handleLogout = () => {
+    // Session Clear for A to Z Flow Security
     localStorage.removeItem('isLoggedIn');
     localStorage.removeItem('userRole');
     router.push('/');
@@ -115,7 +116,7 @@ export function Header() {
                 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5">
+                    <button className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5 focus:outline-none">
                       <MoreHorizontal className="w-4 h-4 text-primary" /> और खोजें
                     </button>
                   </DropdownMenuTrigger>

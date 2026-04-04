@@ -71,7 +71,7 @@ export default function CreateBlogPage() {
         description: "आपका वर्किंग ब्लॉग अब लाइव है। आप इसे अपने डैशबोर्ड पर देख सकते हैं।" 
       });
       setPublishing(false);
-      // Flow Connection: Go to Dashboard after success to see the results
+      // Flow Connection: Go to Dashboard after success to see the live impact
       router.push('/dashboard');
     }, 2000);
   };

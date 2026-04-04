@@ -42,7 +42,7 @@ export default function Home() {
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // Persistent Login Check
+    // Persistent Login Check for A to Z Flow Continuity
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn !== 'true') {
       router.push('/');
@@ -144,7 +144,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* National Pulse Stats - Flow Connectivity */}
+      {/* National Pulse Stats - Universal Module Connectivity */}
       <section className="bg-[#070707] py-16 border-b-2 border-white/5">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
@@ -181,7 +181,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Category Navigation & Quick Filter */}
+      {/* Category Navigation & Quick Filter - Link to Contributors */}
       <section className="bg-white/5 py-32 border-y-4 border-white/5 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] -mr-64 -mt-64"></div>
         <div className="container mx-auto px-4">
@@ -288,7 +288,7 @@ export default function Home() {
         </aside>
       </section>
 
-      {/* Massive Call to Action Section */}
+      {/* Massive Call to Action Section - Completion of Home Hub Flow */}
       <section className="relative py-40 bg-[#070707] overflow-hidden border-t-8 border-white/5">
         <div className="absolute top-0 left-0 w-full h-3 tiranga-gradient"></div>
         <div className="container mx-auto px-4 text-center relative z-10">

@@ -16,7 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 
 /**
  * Contributor Flow: JoinPage
- * Connected: Redirects to /dashboard upon success to complete the contributor registration flow.
+ * Connected: Redirects to /dashboard upon success to complete the A to Z registration flow.
  */
 export default function JoinPage() {
   const { toast } = useToast();
@@ -71,14 +71,14 @@ export default function JoinPage() {
     e.preventDefault();
     setSubmitting(true);
     
-    // Contributor Success Flow: Connected directly to Dashboard
+    // Contributor Success Flow: Connected directly to Dashboard for session continuity
     setTimeout(() => {
       toast({
         title: "सफलता!",
         description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है। आप अब एक प्रमाणित योगदानकर्ता हैं।",
       });
       setSubmitting(false);
-      // Flow Completion: Go to Dashboard
+      // Flow Completion: Go to Dashboard to see results
       router.push('/dashboard');
     }, 2000);
   };
