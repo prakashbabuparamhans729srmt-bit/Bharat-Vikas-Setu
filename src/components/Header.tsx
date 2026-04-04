@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { 
   Zap, 
-  Menu, 
   Bell, 
   Globe, 
   Check, 
@@ -30,7 +29,8 @@ import {
   MoreHorizontal,
   LogOut,
   Sparkles,
-  UserPlus
+  UserPlus,
+  Menu
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
