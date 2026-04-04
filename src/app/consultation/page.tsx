@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -27,8 +28,17 @@ const EXPERTS = [
 ];
 
 export default function ConsultationPage() {
+  const router = useRouter();
   const { toast } = useToast();
   const [selectedExpert, setSelectedExpert] = useState<number | null>(null);
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   const handleBooking = (name: string) => {
     toast({

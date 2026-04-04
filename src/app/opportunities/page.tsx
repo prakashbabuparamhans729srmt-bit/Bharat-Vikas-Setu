@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -30,7 +31,16 @@ const JOBS = [
 ];
 
 export default function OpportunitiesPage() {
+  const router = useRouter();
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

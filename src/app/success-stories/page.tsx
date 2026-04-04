@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -38,6 +40,16 @@ const STORIES = [
 ];
 
 export default function SuccessStoriesPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
+
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>
