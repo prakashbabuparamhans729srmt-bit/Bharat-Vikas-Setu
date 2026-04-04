@@ -1,4 +1,8 @@
 
+"use client";
+
+import { useEffect, use } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -32,9 +36,18 @@ const CONTRIBUTORS_DATA: any = {
   }
 };
 
-export default async function ContributorProfile({ params }: { params: { id: string } }) {
-  const { id } = await params;
+export default function ContributorProfile({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const router = useRouter();
   const data = CONTRIBUTORS_DATA[id] || CONTRIBUTORS_DATA["1"];
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure session continuity
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   return (
     <div className="bg-background min-h-screen pb-24 relative overflow-hidden">

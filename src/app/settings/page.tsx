@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -12,6 +14,15 @@ import { Switch } from '@/components/ui/switch';
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure session continuity
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
