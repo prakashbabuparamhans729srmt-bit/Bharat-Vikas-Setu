@@ -44,7 +44,7 @@ import { useRouter, usePathname } from 'next/navigation';
 
 /**
  * Universal Navigation: Header
- * This ensures A to Z connectivity across all 21+ pages.
+ * This ensures A to Z connectivity across all 23+ routes.
  * Connectivity: Links all modules seamlessly and handles secure Logout.
  */
 export function Header() {
@@ -85,7 +85,7 @@ export function Header() {
     { href: "/dashboard", label: "डैशबोर्ड", icon: <LayoutDashboard className="w-4 h-4 text-primary active-icon" /> },
   ];
 
-  // Hide navigation elements if on login page for better A to Z flow focus
+  // Hide navigation elements if on login page for better focus on starting the flow
   const isAuthPage = pathname === '/';
 
   return (
@@ -114,7 +114,7 @@ export function Header() {
                     <Link 
                       key={link.href} 
                       href={link.href} 
-                      className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5"
+                      className={`text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5 ${pathname === link.href ? 'text-primary bg-white/10' : ''}`}
                     >
                       {link.icon} {link.label}
                     </Link>
@@ -150,7 +150,7 @@ export function Header() {
         <div className="flex items-center gap-6">
           {!isAuthPage && (
             <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
-               <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
+               <Link href="/dashboard" title="Dashboard" className={`text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5 ${pathname === '/dashboard' ? 'text-primary bg-white/10' : ''}`}>
                   <LayoutDashboard className="h-7 w-7 active-icon" />
                </Link>
                <button onClick={handleLogout} title="Logout" className="text-white/40 hover:text-red-500 transition-all p-2 rounded-xl hover:bg-white/5">
