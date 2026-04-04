@@ -82,6 +82,7 @@ export function Header() {
     { href: "/analytics", label: t('analytics'), icon: <BarChart3 className="w-4 h-4 text-primary active-icon" /> },
     { href: "/settings", label: "सेटिंग्स", icon: <Settings className="w-4 h-4 text-primary active-icon" /> },
     { href: "/admin", label: t('admin'), icon: <Lock className="w-4 h-4 text-red-500 active-icon" /> },
+    { href: "/dashboard", label: "डैशबोर्ड", icon: <LayoutDashboard className="w-4 h-4 text-primary active-icon" /> },
   ];
 
   // Hide navigation elements if on login page for better A to Z flow focus
