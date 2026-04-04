@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +27,16 @@ const FUNDING_PROJECTS = [
 ];
 
 export default function FundingPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
+
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-20"></div>

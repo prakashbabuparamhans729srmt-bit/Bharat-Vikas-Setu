@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,7 +31,16 @@ const DISTRICT_DATA = [
 ];
 
 export default function MapPage() {
+  const router = useRouter();
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure session continuity
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
