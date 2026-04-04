@@ -237,9 +237,9 @@ export default function Home() {
                 <CardTitle className="text-4xl font-headline text-white flex items-center gap-6 glow-text leading-tight">
                   <UserCheck className="h-12 w-12 text-primary active-icon" /> {t('add_contribution')}
                 </CardTitle>
-                <CardDescription className="text-white/40 font-black text-xl mt-4 italic border-l-4 border-primary pl-6">
+                <CardTitle className="text-white/40 font-black text-xl mt-4 italic border-l-4 border-primary pl-6">
                   "भारत के गौरव बनें, अपनी विशेषज्ञता आज ही साझा करें।"
-                </CardDescription>
+                </CardTitle>
              </CardHeader>
              <CardContent className="p-12 pt-0 space-y-10">
                 <form className="space-y-10" onSubmit={(e) => { e.preventDefault(); router.push('/join'); }}>
