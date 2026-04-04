@@ -5,9 +5,10 @@ import { ContributorCard } from '@/components/ContributorCard';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, Mic, Users, Filter, Sparkles, UserPlus } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const ALL_CONTRIBUTORS = [
   { id: "1", name: "डॉ. राजेश कुमार", role: "वरिष्ठ वैज्ञानिक", category: "science", imageUrl: "https://picsum.photos/seed/dr-rajesh/400/400", socials: { youtube: "#", twitter: "#" } },
@@ -20,10 +21,22 @@ const ALL_CONTRIBUTORS = [
   { id: "8", name: "विक्रम राठौड़", role: "स्पोर्ट्स कोच", category: "sports", imageUrl: "https://picsum.photos/seed/8/400/400", socials: { twitter: "#" } },
 ];
 
-export default function ContributorsPage() {
+function ContributorsContent() {
   const { toast } = useToast();
-  const [searchQuery, setSearchQuery] = useState('');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
+  
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isListening, setIsListening] = useState(false);
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure session continuity
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   const startVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -41,6 +54,11 @@ export default function ContributorsPage() {
     };
     recognition.onerror = () => setIsListening(false);
   };
+
+  const filteredContributors = ALL_CONTRIBUTORS.filter(c => 
+    c.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    c.role.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
@@ -80,7 +98,11 @@ export default function ContributorsPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 {["विज्ञान", "कृषि", "कला", "प्रौद्योगिकी", "शिक्षा", "खेल"].map((cat) => (
-                  <button key={cat} className="px-6 py-2 rounded-full bg-white/5 border border-white/10 hover:border-primary text-xs font-black uppercase transition-all hover:bg-primary/5">
+                  <button 
+                    key={cat} 
+                    onClick={() => setSearchQuery(cat)}
+                    className={`px-6 py-2 rounded-full border border-white/10 hover:border-primary text-xs font-black uppercase transition-all hover:bg-primary/5 ${searchQuery === cat ? 'bg-primary/20 border-primary text-primary' : 'bg-white/5'}`}
+                  >
                     {cat}
                   </button>
                 ))}
@@ -93,13 +115,13 @@ export default function ContributorsPage() {
       {/* Contributors Grid */}
       <section className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {ALL_CONTRIBUTORS.filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase())).map((item) => (
+          {filteredContributors.map((item) => (
             <ContributorCard key={item.id} {...item} />
           ))}
         </div>
 
         {/* Empty State */}
-        {ALL_CONTRIBUTORS.filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase())).length === 0 && (
+        {filteredContributors.length === 0 && (
           <div className="py-32 text-center">
             <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10 animate-float">
               <Search className="w-10 h-10 text-white/20" />
@@ -132,5 +154,13 @@ export default function ContributorsPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function ContributorsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black">लोड हो रहा है...</div>}>
+      <ContributorsContent />
+    </Suspense>
   );
 }
