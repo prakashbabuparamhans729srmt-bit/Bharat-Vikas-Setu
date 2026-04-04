@@ -40,7 +40,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 
 /**
  * Universal Navigation: Header
@@ -50,6 +50,7 @@ import { useRouter } from 'next/navigation';
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleLogout = () => {
     // Session Clear for A to Z Flow Security
@@ -83,11 +84,14 @@ export function Header() {
     { href: "/admin", label: t('admin'), icon: <Lock className="w-4 h-4 text-red-500 active-icon" /> },
   ];
 
+  // Hide navigation elements if on login page for better A to Z flow focus
+  const isAuthPage = pathname === '/';
+
   return (
     <header className="sticky top-0 z-[100] w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-2xl shadow-2xl transition-all">
       <div className="container mx-auto px-4 flex h-24 items-center justify-between">
         <div className="flex items-center gap-8 overflow-hidden">
-          <Link href="/home" className="flex items-center space-x-4 group shrink-0">
+          <Link href={isAuthPage ? "/" : "/home"} className="flex items-center space-x-4 group shrink-0">
             <div className="bg-primary/5 p-4 rounded-[1.5rem] group-hover:bg-primary/20 transition-all border-2 border-primary/20 shadow-[0_0_30px_rgba(7,241,214,0.1)]">
               <span className="text-4xl filter drop-shadow-lg scale-110">🇮🇳</span>
             </div>
@@ -101,54 +105,58 @@ export function Header() {
             </div>
           </Link>
 
-          <nav className="hidden xl:flex items-center space-x-2 ml-6 h-12 bg-white/5 px-4 rounded-2xl border border-white/5">
-            <ScrollArea className="w-full whitespace-nowrap">
-              <div className="flex w-max space-x-6 py-2">
-                {primaryLinks.map((link) => (
-                  <Link 
-                    key={link.href} 
-                    href={link.href} 
-                    className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5"
-                  >
-                    {link.icon} {link.label}
-                  </Link>
-                ))}
-                
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5 focus:outline-none">
-                      <MoreHorizontal className="w-4 h-4 text-primary" /> और खोजें
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-72 rounded-[2rem] shadow-[0_30px_100px_rgba(0,0,0,0.8)] p-4">
-                    <ScrollArea className="h-[450px]">
-                      <div className="space-y-2 p-2">
-                        {moreLinks.map((link) => (
-                          <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl cursor-pointer p-0 focus:bg-primary/10">
-                            <Link href={link.href} className="flex items-center gap-4 w-full p-4 font-black uppercase text-[11px] tracking-widest">
-                              {link.icon} {link.label}
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
-                      </div>
-                    </ScrollArea>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-              <ScrollBar orientation="horizontal" className="hidden" />
-            </ScrollArea>
-          </nav>
+          {!isAuthPage && (
+            <nav className="hidden xl:flex items-center space-x-2 ml-6 h-12 bg-white/5 px-4 rounded-2xl border border-white/5">
+              <ScrollArea className="w-full whitespace-nowrap">
+                <div className="flex w-max space-x-6 py-2">
+                  {primaryLinks.map((link) => (
+                    <Link 
+                      key={link.href} 
+                      href={link.href} 
+                      className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5"
+                    >
+                      {link.icon} {link.label}
+                    </Link>
+                  ))}
+                  
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button className="text-white/50 hover:text-primary transition-all flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-xl hover:bg-white/5 focus:outline-none">
+                        <MoreHorizontal className="w-4 h-4 text-primary" /> और खोजें
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="bg-[#161C21] border-primary/20 text-white w-72 rounded-[2rem] shadow-[0_30px_100px_rgba(0,0,0,0.8)] p-4">
+                      <ScrollArea className="h-[450px]">
+                        <div className="space-y-2 p-2">
+                          {moreLinks.map((link) => (
+                            <DropdownMenuItem key={link.href} asChild className="hover:bg-primary/10 rounded-xl cursor-pointer p-0 focus:bg-primary/10">
+                              <Link href={link.href} className="flex items-center gap-4 w-full p-4 font-black uppercase text-[11px] tracking-widest">
+                                {link.icon} {link.label}
+                              </Link>
+                            </DropdownMenuItem>
+                          ))}
+                        </div>
+                      </ScrollArea>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+                <ScrollBar orientation="horizontal" className="hidden" />
+              </ScrollArea>
+            </nav>
+          )}
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
-             <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
-                <LayoutDashboard className="h-7 w-7 active-icon" />
-             </Link>
-             <button onClick={handleLogout} title="Logout" className="text-white/40 hover:text-red-500 transition-all p-2 rounded-xl hover:bg-white/5">
-                <LogOut className="h-7 w-7 active-icon text-red-500" />
-             </button>
-          </div>
+          {!isAuthPage && (
+            <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
+               <Link href="/dashboard" title="Dashboard" className="text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5">
+                  <LayoutDashboard className="h-7 w-7 active-icon" />
+               </Link>
+               <button onClick={handleLogout} title="Logout" className="text-white/40 hover:text-red-500 transition-all p-2 rounded-xl hover:bg-white/5">
+                  <LogOut className="h-7 w-7 active-icon text-red-500" />
+               </button>
+            </div>
+          )}
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -172,50 +180,56 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="relative cursor-pointer hover:scale-110 transition-all p-2 rounded-xl hover:bg-white/5 group">
-             <Bell className="h-8 w-8 text-primary active-icon group-hover:rotate-12" />
-             <span className="absolute top-2 right-2 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
-          </div>
+          {!isAuthPage && (
+            <div className="relative cursor-pointer hover:scale-110 transition-all p-2 rounded-xl hover:bg-white/5 group">
+               <Bell className="h-8 w-8 text-primary active-icon group-hover:rotate-12" />
+               <span className="absolute top-2 right-2 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
+            </div>
+          )}
 
-          <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-16 rounded-[1.5rem] shadow-[0_15px_40px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex active:scale-95">
-            <Link href="/blog/create" className="flex items-center gap-3">
-              <FilePlus className="h-6 w-6 active-icon text-black" /> पोस्ट करें
-            </Link>
-          </Button>
+          {!isAuthPage && (
+            <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-16 rounded-[1.5rem] shadow-[0_15px_40px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex active:scale-95">
+              <Link href="/blog/create" className="flex items-center gap-3">
+                <FilePlus className="h-6 w-6 active-icon text-black" /> पोस्ट करें
+              </Link>
+            </Button>
+          )}
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">
-                <Menu className="h-10 w-10" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white w-screen max-w-[300px] rounded-[2rem] shadow-2xl p-6">
-               <ScrollArea className="h-[70vh]">
-                 <div className="space-y-4">
-                    <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-4">नेविगेशन</p>
-                    {primaryLinks.map((link) => (
-                      <DropdownMenuItem key={link.href} asChild className="p-0">
-                         <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
-                           {link.icon} {link.label}
-                         </Link>
-                      </DropdownMenuItem>
-                    ))}
-                    <div className="h-px bg-white/5 my-4"></div>
-                    {moreLinks.map((link) => (
-                      <DropdownMenuItem key={link.href} asChild className="p-0">
-                         <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
-                           {link.icon} {link.label}
-                         </Link>
-                      </DropdownMenuItem>
-                    ))}
-                    <div className="h-px bg-white/5 my-4"></div>
-                    <Button onClick={handleLogout} variant="destructive" className="w-full h-14 rounded-xl font-black gap-2">
-                       <LogOut size={18} /> लॉगआउट
-                    </Button>
-                 </div>
-               </ScrollArea>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {!isAuthPage && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">
+                  <Menu className="h-10 w-10" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white w-screen max-w-[300px] rounded-[2rem] shadow-2xl p-6">
+                 <ScrollArea className="h-[70vh]">
+                   <div className="space-y-4">
+                      <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-4">नेविगेशन</p>
+                      {primaryLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild className="p-0">
+                           <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
+                             {link.icon} {link.label}
+                           </Link>
+                        </DropdownMenuItem>
+                      ))}
+                      <div className="h-px bg-white/5 my-4"></div>
+                      {moreLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild className="p-0">
+                           <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
+                             {link.icon} {link.label}
+                           </Link>
+                        </DropdownMenuItem>
+                      ))}
+                      <div className="h-px bg-white/5 my-4"></div>
+                      <Button onClick={handleLogout} variant="destructive" className="w-full h-14 rounded-xl font-black gap-2">
+                         <LogOut size={18} /> लॉगआउट
+                      </Button>
+                   </div>
+                 </ScrollArea>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
     </header>

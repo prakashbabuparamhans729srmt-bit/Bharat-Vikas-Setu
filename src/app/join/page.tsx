@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,6 +32,14 @@ export default function JoinPage() {
     instagram: '',
     twitter: '',
   });
+
+  useEffect(() => {
+    // Flow Protection: Redirect to login if session lost during A to Z journey
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
 
   const handleAiAssist = async () => {
     if (!formData.bio || formData.bio.length < 10) {
@@ -73,6 +81,7 @@ export default function JoinPage() {
     
     // Contributor Success Flow: Connected directly to Dashboard for session continuity
     setTimeout(() => {
+      localStorage.setItem('userRole', 'Verified Contributor');
       toast({
         title: "सफलता!",
         description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है। आप अब एक प्रमाणित योगदानकर्ता हैं।",

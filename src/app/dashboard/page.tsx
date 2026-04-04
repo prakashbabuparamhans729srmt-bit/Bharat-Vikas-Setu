@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -21,7 +23,21 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 
+/**
+ * Dashboard: The Heart of Contributor Activity
+ * Connectivity: Redirects to Login if session is not active.
+ */
 export default function DashboardPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // A to Z Flow Security: Ensure only logged in users see the dashboard
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      router.push('/');
+    }
+  }, [router]);
+
   const stats = [
     { label: "कुल व्यूज", value: "45.2K", icon: <BarChart3 />, color: "text-primary" },
     { label: "फोलोअर्स", value: "1,280", icon: <Users />, color: "text-secondary" },
@@ -54,8 +70,10 @@ export default function DashboardPage() {
             <Button variant="outline" className="border-white/10 bg-white/5 rounded-2xl h-14 px-8 font-black gap-2 hover:bg-white/10">
               <Share2 className="w-5 h-5 active-icon" /> प्रोफाइल शेयर करें
             </Button>
-            <Button className="bg-primary text-black rounded-2xl h-14 px-8 font-black gap-2 hover:bg-primary/90 shadow-2xl">
-              <Settings className="w-5 h-5 active-icon text-black" /> सेटिंग्स
+            <Button asChild className="bg-primary text-black rounded-2xl h-14 px-8 font-black gap-2 hover:bg-primary/90 shadow-2xl">
+              <Link href="/settings">
+                <Settings className="w-5 h-5 active-icon text-black" /> सेटिंग्स
+              </Link>
             </Button>
           </div>
         </header>
@@ -147,8 +165,8 @@ export default function DashboardPage() {
               <p className="text-white/50 text-sm italic font-medium leading-relaxed">
                 "@kisan_bhai ने आपके सौर ऊर्जा अनुसंधान पर कमेंट किया है।"
               </p>
-              <Button className="w-full bg-secondary text-white font-black rounded-2xl h-14 hover:bg-secondary/90 shadow-xl">
-                सभी कमेंट्स देखें
+              <Button asChild className="w-full bg-secondary text-white font-black rounded-2xl h-14 hover:bg-secondary/90 shadow-xl">
+                <Link href="/impact">सभी कमेंट्स देखें</Link>
               </Button>
             </div>
           </div>
