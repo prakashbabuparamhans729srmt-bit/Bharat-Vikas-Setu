@@ -44,7 +44,7 @@ import { useRouter, usePathname } from 'next/navigation';
 
 /**
  * Universal Navigation: Header
- * This ensures A to Z connectivity across all 23+ routes.
+ * This ensures A to Z connectivity across all routes.
  * Connectivity: Links all modules seamlessly and handles secure Logout.
  */
 export function Header() {
@@ -85,7 +85,6 @@ export function Header() {
     { href: "/dashboard", label: "डैशबोर्ड", icon: <LayoutDashboard className="w-4 h-4 text-primary active-icon" /> },
   ];
 
-  // Hide navigation elements if on login page for better focus on starting the flow
   const isAuthPage = pathname === '/';
 
   return (
