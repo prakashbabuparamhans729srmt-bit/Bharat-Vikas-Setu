@@ -52,6 +52,7 @@ export function Footer() {
               <li><Link href="/contributors" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary/40"></span> योगदानकर्ता</Link></li>
               <li><Link href="/join" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-secondary"></span> अपना योगदान जोड़ें</Link></li>
               <li><Link href="/schemes" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-orange-400"></span> सरकारी योजनाएं</Link></li>
+              <li><Link href="/success-stories" className="hover:text-primary transition-all flex items-center gap-3 group"><span className="w-3 h-3 rounded-full bg-blue-400"></span> सफलता गाथा</Link></li>
             </ul>
           </div>
 
