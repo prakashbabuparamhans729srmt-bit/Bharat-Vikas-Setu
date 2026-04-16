@@ -3,10 +3,9 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ContributorCard } from '@/components/ContributorCard';
 import { SocialFeed } from '@/components/SocialFeed';
-import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, BookOpen, Share2, Mic, Activity, ArrowRight, Zap, Target } from 'lucide-react';
+import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, Share2, Mic, Activity, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -68,6 +67,10 @@ export default function Home() {
     } else {
       router.push('/contributors');
     }
+  };
+
+  const handleCategoryClick = (cat: string) => {
+    router.push(`/contributors?q=${encodeURIComponent(cat)}`);
   };
 
   return (
@@ -133,6 +136,23 @@ export default function Home() {
                   <div className="text-[10px] text-white/40 font-black uppercase tracking-[0.4em] mt-2">{t('stats_videos')}</div>
                 </div>
              </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Bar - A to Z Redirection */}
+      <section className="bg-white/5 py-8 border-b-2 border-white/5">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap justify-center gap-4">
+             {["विज्ञान", "कृषि", "प्रौद्योगिकी", "कला", "शिक्षा", "खेल"].map((cat) => (
+               <button 
+                 key={cat} 
+                 onClick={() => handleCategoryClick(cat)}
+                 className="px-10 py-4 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase text-xs tracking-widest hover:bg-primary hover:text-black transition-all hover:scale-105 active:scale-95"
+               >
+                 {cat}
+               </button>
+             ))}
           </div>
         </div>
       </section>
