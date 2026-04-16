@@ -118,10 +118,10 @@ export default function Home() {
                     data-ai-hint="India development"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-80"></div>
-                <div className="absolute top-10 right-10 bg-secondary/20 backdrop-blur-md p-6 rounded-[2.5rem] border border-secondary/30 flex items-center gap-4 animate-bounce-slow">
+                <Link href="/gallery" className="absolute top-10 right-10 bg-secondary/20 backdrop-blur-md p-6 rounded-[2.5rem] border border-secondary/30 flex items-center gap-4 animate-bounce-slow hover:bg-secondary/40 transition-all">
                    <Activity className="text-secondary w-8 h-8 animate-pulse" />
                    <span className="text-white font-black text-sm uppercase tracking-widest">Live Updates</span>
-                </div>
+                </Link>
              </div>
              
              <div className="absolute -bottom-12 -left-12 glass-card p-12 rounded-[4rem] shadow-2xl flex items-center gap-10 border-l-[15px] border-primary animate-float border-t border-r border-white/10">
