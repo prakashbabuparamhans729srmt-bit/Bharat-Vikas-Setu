@@ -156,8 +156,8 @@ export default function DashboardPage() {
                       <Badge className="bg-secondary/20 text-secondary uppercase font-black px-4 py-1">
                         पब्लिश हुआ
                       </Badge>
-                      <Button variant="ghost" size="icon" className="text-white/20 hover:text-primary transition-colors">
-                        <ChevronRight />
+                      <Button asChild variant="ghost" size="icon" className="text-white/20 hover:text-primary transition-colors">
+                         <Link href={`/contributors/${user?.uid}#blog`}><ChevronRight /></Link>
                       </Button>
                     </div>
                   </div>
