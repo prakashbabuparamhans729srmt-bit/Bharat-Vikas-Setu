@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { Chatbot } from '@/components/Chatbot';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'Bharat Vikas Setu | Sabka Saath, Sabka Vikas',
@@ -26,17 +27,19 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
-        <ThemeProvider>
-          <LanguageProvider>
-            <Header />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <Chatbot />
-            <Footer />
-            <Toaster />
-          </LanguageProvider>
-        </ThemeProvider>
+        <FirebaseClientProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <Header />
+              <main className="flex-grow">
+                {children}
+              </main>
+              <Chatbot />
+              <Footer />
+              <Toaster />
+            </LanguageProvider>
+          </ThemeProvider>
+        </FirebaseClientProvider>
       </body>
     </html>
   );

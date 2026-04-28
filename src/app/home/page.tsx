@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ContributorCard } from '@/components/ContributorCard';
 import { SocialFeed } from '@/components/SocialFeed';
-import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, Share2, Mic, Activity, Zap } from 'lucide-react';
+import { Search, Filter, TrendingUp, Award, Users, Sparkles, Globe, Send, UserCheck, Share2, Mic, Activity, Zap, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,32 +14,33 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-
-const FEATURED = [
-  { id: "1", name: "डॉ. राजेश कुमार", role: "वरिष्ठ वैज्ञानिक", category: "विज्ञान", imageUrl: "https://picsum.photos/seed/dr-rajesh/400/400", socials: { youtube: "#", twitter: "#", facebook: "#" } },
-  { id: "2", name: "नेहा शर्मा", role: "एयरोस्पेस इंजीनियर", category: "प्रौद्योगिकी", imageUrl: "https://picsum.photos/seed/neha-sharma/400/400", socials: { instagram: "#", youtube: "#", twitter: "#" } },
-  { id: "3", name: "राम सिंह", role: "आधुनिक कृषि क्रांति", category: "कृषि", imageUrl: "https://picsum.photos/seed/farmer-progressive/400/400", socials: { facebook: "#", youtube: "#", instagram: "#" } }
-];
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where, limit, orderBy } from 'firebase/firestore';
 
 /**
  * Home Hub: Centralized Flow Connector
- * This page links all major services of Bharat Vikas Setu.
- * Connectivity: Interconnects all modules (Map, Analytics, Join, Gallery).
+ * Connected: Fetches real-time featured contributors and social pulse.
  */
 export default function Home() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
   const [searchQuery, setSearchQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // Persistent Login Check for A to Z Flow Continuity
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  // Real-time Featured Contributors
+  const featuredQuery = useMemoFirebase(() => {
+    return query(collection(firestore, 'contributors'), where('isFeatured', '==', true), limit(3));
+  }, [firestore]);
+  const { data: featuredData, isLoading: isFeaturedLoading } = useCollection(featuredQuery);
 
   const startVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -72,6 +73,8 @@ export default function Home() {
   const handleCategoryClick = (cat: string) => {
     router.push(`/contributors?q=${encodeURIComponent(cat)}`);
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10" /></div>;
 
   return (
     <div className="flex flex-col gap-0 pb-12 bg-[#070707] selection:bg-primary selection:text-black">
@@ -140,7 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Categories Bar - A to Z Redirection */}
+      {/* Categories Bar */}
       <section className="bg-white/5 py-8 border-b-2 border-white/5">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-4">
@@ -157,7 +160,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* National Pulse Stats - Universal Module Connectivity */}
+      {/* Stats Bar */}
       <section className="bg-[#070707] py-16 border-b-2 border-white/5">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
@@ -187,11 +190,26 @@ export default function Home() {
           <h2 className="text-6xl md:text-9xl font-bold font-headline text-white tracking-tighter glow-text leading-none">{t('featured_title')}</h2>
           <div className="w-48 h-3 bg-primary/20 mx-auto rounded-full"></div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-          {FEATURED.map((item) => (
-            <ContributorCard key={item.id} {...item} featured />
-          ))}
-        </div>
+        
+        {isFeaturedLoading ? (
+           <div className="flex justify-center"><Loader2 className="animate-spin text-primary w-20 h-20" /></div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+            {featuredData?.map((item: any) => (
+              <ContributorCard 
+                key={item.id} 
+                id={item.id}
+                name={item.name}
+                role={item.bioSummary.substring(0, 30) + '...'}
+                category={item.categoryIds[0]}
+                imageUrl={item.profilePictureUrl}
+                socials={{ youtube: item.youtubeUrl }}
+                featured 
+              />
+            ))}
+            {!featuredData || featuredData.length === 0 && <p className="text-center text-white/40 col-span-3">अभी कोई फीचर कंट्रीब्यूटर नहीं है।</p>}
+          </div>
+        )}
       </section>
 
       {/* Activity Feed & Submission Form Section */}

@@ -23,14 +23,18 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creation';
+import { useFirestore, useUser, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 /**
  * Publishing Flow: CreateBlogPage
- * Connectivity: After publishing, redirect to dashboard to view the live activity.
+ * Integrated: Saves social activity to Firestore.
  */
 export default function CreateBlogPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
   const [loading, setLoading] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [formData, setFormData] = useState({
@@ -41,12 +45,10 @@ export default function CreateBlogPage() {
   });
 
   useEffect(() => {
-    // A to Z Flow Security: Ensure only logged in users see the blog creator
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleAiRefine = async () => {
     if (!formData.content || formData.content.length < 20) {
@@ -71,18 +73,34 @@ export default function CreateBlogPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+    
     setPublishing(true);
-    // Simulate API call and flow completion
+    
+    const activitiesRef = collection(firestore, 'social_activities');
+    const activityData = {
+      contributorId: user.uid,
+      activityType: formData.videoUrl ? 'video' : 'post',
+      title: formData.title,
+      contentLinkUrl: formData.videoUrl || '#',
+      platform: formData.videoUrl ? 'YouTube' : 'Blog',
+      createdAt: new Date().toISOString(),
+    };
+
+    addDocumentNonBlocking(activitiesRef, activityData);
+
+    toast({ 
+      title: "ब्लॉग पब्लिश हुआ!", 
+      description: "आपका वर्किंग ब्लॉग अब लाइव है।" 
+    });
+    
     setTimeout(() => {
-      toast({ 
-        title: "ब्लॉग पब्लिश हुआ!", 
-        description: "आपका वर्किंग ब्लॉग अब लाइव है। आप इसे अपने डैशबोर्ड पर देख सकते हैं।" 
-      });
       setPublishing(false);
-      // Flow Connection: Go to Dashboard after success to see the live impact
       router.push('/dashboard');
-    }, 2000);
+    }, 1500);
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24 selection:bg-primary selection:text-black">

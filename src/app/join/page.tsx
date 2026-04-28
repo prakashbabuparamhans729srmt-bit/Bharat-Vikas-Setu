@@ -13,14 +13,18 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { aiAssistedProfileCreation } from '@/ai/flows/ai-assisted-profile-creation';
 import { Sparkles, Loader2, Save, Send, UserCircle, Share2, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useFirestore, useUser, setDocumentNonBlocking } from '@/firebase';
+import { doc, serverTimestamp } from 'firebase/firestore';
 
 /**
  * Contributor Flow: JoinPage
- * Connected: Redirects to /dashboard upon success to complete the A to Z registration flow.
+ * Connected: Directly integrated with Firestore.
  */
 export default function JoinPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -34,12 +38,10 @@ export default function JoinPage() {
   });
 
   useEffect(() => {
-    // Flow Protection: Redirect to login if session lost during A to Z journey
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleAiAssist = async () => {
     if (!formData.bio || formData.bio.length < 10) {
@@ -77,20 +79,39 @@ export default function JoinPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+    
     setSubmitting(true);
     
-    // Contributor Success Flow: Connected directly to Dashboard for session continuity
+    const contributorRef = doc(firestore, 'contributors', user.uid);
+    const contributorData = {
+      id: user.uid,
+      name: formData.name,
+      bioSummary: formData.bio,
+      categoryIds: [formData.category],
+      profilePictureUrl: user.photoURL || `https://picsum.photos/seed/${user.uid}/400/400`,
+      youtubeUrl: formData.youtube,
+      facebookUrl: formData.facebook,
+      instagramUrl: formData.instagram,
+      twitterUrl: formData.twitter,
+      isFeatured: false,
+      createdAt: new Date().toISOString(), // Keeping format consistent with schema
+    };
+
+    setDocumentNonBlocking(contributorRef, contributorData, { merge: true });
+    
+    toast({
+      title: "सफलता!",
+      description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है।",
+    });
+    
     setTimeout(() => {
-      localStorage.setItem('userRole', 'Verified Contributor');
-      toast({
-        title: "सफलता!",
-        description: "आपका आवेदन सफलतापूर्वक सबमिट कर दिया गया है। आप अब एक प्रमाणित योगदानकर्ता हैं।",
-      });
       setSubmitting(false);
-      // Flow Completion: Go to Dashboard to see results
       router.push('/dashboard');
-    }, 2000);
+    }, 1500);
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] relative overflow-hidden text-white">

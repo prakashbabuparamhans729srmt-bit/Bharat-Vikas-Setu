@@ -30,7 +30,8 @@ import {
   LogOut,
   Sparkles,
   UserPlus,
-  Menu
+  Menu,
+  Loader2
 } from 'lucide-react';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import {
@@ -41,21 +42,22 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useRouter, usePathname } from 'next/navigation';
+import { useAuth, useUser } from '@/firebase';
+import { signOut } from 'firebase/auth';
 
 /**
  * Universal Navigation: Header
- * This ensures A to Z connectivity across all routes.
- * Connectivity: Links all modules seamlessly and handles secure Logout.
+ * Fully integrated with Firebase Auth and real session management.
  */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
 
-  const handleLogout = () => {
-    // Session Clear for A to Z Flow Security
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('userRole');
+  const handleLogout = async () => {
+    await signOut(auth);
     router.push('/');
   };
 
@@ -105,7 +107,7 @@ export function Header() {
             </div>
           </Link>
 
-          {!isAuthPage && (
+          {!isAuthPage && user && (
             <nav className="hidden xl:flex items-center space-x-2 ml-6 h-12 bg-white/5 px-4 rounded-2xl border border-white/5">
               <ScrollArea className="w-full whitespace-nowrap">
                 <div className="flex w-max space-x-6 py-2">
@@ -147,7 +149,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-6">
-          {!isAuthPage && (
+          {!isAuthPage && user && (
             <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
                <Link href="/dashboard" title="Dashboard" className={`text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5 ${pathname === '/dashboard' ? 'text-primary bg-white/10' : ''}`}>
                   <LayoutDashboard className="h-7 w-7 active-icon" />
@@ -180,14 +182,14 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {!isAuthPage && (
+          {!isAuthPage && user && (
             <div className="relative cursor-pointer hover:scale-110 transition-all p-2 rounded-xl hover:bg-white/5 group">
                <Bell className="h-8 w-8 text-primary active-icon group-hover:rotate-12" />
                <span className="absolute top-2 right-2 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
             </div>
           )}
 
-          {!isAuthPage && (
+          {!isAuthPage && user && (
             <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-16 rounded-[1.5rem] shadow-[0_15px_40px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex active:scale-95">
               <Link href="/blog/create" className="flex items-center gap-3">
                 <FilePlus className="h-6 w-6 active-icon text-black" /> पोस्ट करें
@@ -195,7 +197,9 @@ export function Header() {
             </Button>
           )}
 
-          {!isAuthPage && (
+          {isUserLoading && <Loader2 className="animate-spin text-primary" />}
+
+          {!isAuthPage && user && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="xl:hidden text-primary h-14 w-14 rounded-2xl hover:bg-white/5">

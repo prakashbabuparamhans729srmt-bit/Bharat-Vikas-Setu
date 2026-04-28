@@ -5,56 +5,60 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Sparkles, Mail, Lock, LogIn, UserPlus, UserCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Sparkles, Mail, Lock, LogIn, UserPlus, UserCircle, ArrowRight, ShieldCheck, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { useAuth, useUser, initiateEmailSignIn, initiateEmailSignUp, initiateAnonymousSignIn } from '@/firebase';
 
 /**
  * Entry Point: LoginPage
- * This is the A to Z starting point. It handles the initial authentication flow.
- * Connectivity: Leads directly to /home (Home Hub)
+ * Fully integrated with Firebase Auth.
  */
 export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
 
   useEffect(() => {
-    // Persistent Login Check: Redirect if already logged in to skip intro
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn === 'true') {
+    if (user && !isUserLoading) {
       router.push('/home');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
-    // Auth Simulation Flow: Connects to Home Hub
+    if (isLogin) {
+      initiateEmailSignIn(auth, email, password);
+    } else {
+      initiateEmailSignUp(auth, email, password);
+    }
+
+    // Success/Error is handled by useUser hook and toast in FirebaseProvider or locally via listeners if needed
+    // For now, we simulate the UX flow
     setTimeout(() => {
-      localStorage.setItem('isLoggedIn', 'true');
-      localStorage.setItem('userRole', isLogin ? 'Expert' : 'New Contributor');
-      
-      toast({
-        title: isLogin ? "स्वागत है!" : "खाता सफलतापूर्वक बनाया गया!",
-        description: "भारत विकास सेतु के सुरक्षित वातावरण में आपका स्वागत है।",
-      });
       setLoading(false);
-      router.push('/home');
-    }, 1500);
+    }, 2000);
   };
 
   const handleGuestMode = () => {
-    localStorage.setItem('isLoggedIn', 'true');
-    localStorage.setItem('userRole', 'Guest');
-    toast({
-      title: "गेस्ट मोड सक्रिय",
-      description: "आप भारत विकास सेतु को गेस्ट के रूप में देख रहे हैं।",
-    });
-    router.push('/home');
+    initiateAnonymousSignIn(auth);
   };
+
+  if (isUserLoading) {
+    return (
+      <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white">
+        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative selection:bg-primary selection:text-black">
@@ -108,7 +112,13 @@ export default function LoginPage() {
                   <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">आपका पूरा नाम</label>
                   <div className="relative group">
                     <UserCircle className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
-                    <Input placeholder="जैसे: डॉ. राजेश कुमार" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
+                    <Input 
+                      placeholder="जैसे: डॉ. राजेश कुमार" 
+                      className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" 
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required 
+                    />
                   </div>
                 </div>
               )}
@@ -116,19 +126,33 @@ export default function LoginPage() {
                 <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">ईमेल आईडी</label>
                 <div className="relative group">
                   <Mail className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
-                  <Input type="email" placeholder="example@vikassetu.in" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
+                  <Input 
+                    type="email" 
+                    placeholder="example@vikassetu.in" 
+                    className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required 
+                  />
                 </div>
               </div>
               <div className="space-y-3">
                 <label className="text-sm font-black text-white/60 ml-4 uppercase tracking-widest">पासवर्ड</label>
                 <div className="relative group">
                   <Lock className="absolute left-5 top-5 h-7 w-7 text-white/20 group-focus-within:text-primary transition-colors" />
-                  <Input type="password" placeholder="••••••••" className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" required />
+                  <Input 
+                    type="password" 
+                    placeholder="••••••••" 
+                    className="h-16 pl-16 bg-white/5 border-white/10 rounded-[1.5rem] text-xl text-white focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all" 
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required 
+                  />
                 </div>
               </div>
               
               <Button type="submit" disabled={loading} className="w-full h-20 bg-primary text-black hover:bg-primary/90 rounded-[2rem] font-black text-2xl gap-4 shadow-[0_20px_50px_rgba(7,241,214,0.3)] transition-all hover:scale-[1.02] active:scale-95 group">
-                {loading ? "प्रोसेसिंग..." : (isLogin ? "प्रवेश करें" : "खाता बनाएं")}
+                {loading ? <Loader2 className="animate-spin" /> : (isLogin ? "प्रवेश करें" : "खाता बनाएं")}
                 {!loading && <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" />}
               </Button>
             </form>
