@@ -7,47 +7,48 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Youtube, Facebook, Instagram, Twitter, MapPin, Calendar, Award, BookOpen, MessageSquare, UserCheck, Star, Zap } from 'lucide-react';
+import { Youtube, Facebook, Instagram, Twitter, MapPin, Calendar, Award, BookOpen, MessageSquare, UserCheck, Star, Zap, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-
-// In a real app, this would be fetched from a DB
-const CONTRIBUTORS_DATA: any = {
-  "1": {
-    name: "डॉ. राजेश कुमार",
-    role: "वरिष्ठ वैज्ञानिक एवं शोधकर्ता",
-    category: "विज्ञान",
-    location: "नई दिल्ली, भारत",
-    joined: "जनवरी 2023",
-    imageUrl: "https://picsum.photos/seed/dr-rajesh/600/600",
-    bio: "डॉ. राजेश कुमार ने पिछले 15 वर्षों से वैकल्पिक ऊर्जा के क्षेत्र में उल्लेखनीय कार्य किया है। उनके शोध ने ग्रामीण भारत में सस्ती सौर ऊर्जा तकनीकों को पहुँचाने में महत्वपूर्ण भूमिका निभाई है। वह वर्तमान में 'हर घर सौर' मिशन के सलाहकार हैं।",
-    achievements: ["पद्म श्री 2021", "राष्ट्रीय विज्ञान पुरस्कार", "100+ शोध पत्र प्रकाशित"],
-    socials: { youtube: "#", twitter: "#", facebook: "#", instagram: "#" }
-  },
-  "2": {
-    name: "नेहा शर्मा",
-    role: "एयरोस्पेस इंजीनियर",
-    category: "प्रौद्योगिकी",
-    location: "बैंगलोर, भारत",
-    joined: "मार्च 2024",
-    imageUrl: "https://picsum.photos/seed/neha-sharma/600/600",
-    bio: "नेहा शर्मा इसरो की 'गगनयान' टीम का हिस्सा रही हैं। उनकी विशेषज्ञता रॉकेट प्रपल्शन सिस्टम में है। वह युवा लड़कियों को STEM शिक्षा की ओर प्रोत्साहित करने के लिए कई वर्कशॉप्स आयोजित करती हैं।",
-    achievements: ["युवा वैज्ञानिक पुरस्कार", "Innovation Medal 2023"],
-    socials: { youtube: "#", twitter: "#", instagram: "#" }
-  }
-};
+import { useFirestore, useDoc, useMemoFirebase, useUser } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 export default function ContributorProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const data = CONTRIBUTORS_DATA[id] || CONTRIBUTORS_DATA["1"];
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
+
+  // Fetch dynamic profile from Firestore
+  const docRef = useMemoFirebase(() => {
+    return doc(firestore, 'contributors', id);
+  }, [firestore, id]);
+  
+  const { data: profile, isLoading } = useDoc(docRef);
 
   useEffect(() => {
-    // A to Z Flow Security: Ensure session continuity
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isLoading || isUserLoading) {
+    return (
+      <div className="min-h-screen bg-[#070707] flex flex-col items-center justify-center text-white">
+        <Loader2 className="w-16 h-16 text-primary animate-spin mb-6" />
+        <p className="text-2xl font-black italic animate-pulse">प्रोफाइल तैयार की जा रही है...</p>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="min-h-screen bg-[#070707] flex flex-col items-center justify-center text-white p-10 text-center">
+        <h1 className="text-6xl font-black mb-6">404</h1>
+        <p className="text-2xl font-bold italic text-white/40 mb-10">माफ़ करें, यह कंट्रीब्यूटर अभी उपलब्ध नहीं है।</p>
+        <Button onClick={() => router.push('/contributors')} className="bg-primary text-black h-16 px-10 rounded-2xl font-black">वापस जाएँ</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-background min-h-screen pb-24 relative overflow-hidden">
@@ -59,8 +60,8 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
           <div className="lg:col-span-4 space-y-10">
             <div className="relative aspect-square w-full overflow-hidden rounded-[3rem] border-4 border-white/5 shadow-[0_0_50px_rgba(7,241,214,0.1)] group">
               <Image 
-                src={data.imageUrl} 
-                alt={data.name} 
+                src={profile.profilePictureUrl || "https://picsum.photos/seed/default/600/600"} 
+                alt={profile.name} 
                 fill 
                 className="object-cover transition-transform duration-700 group-hover:scale-110" 
                 data-ai-hint="portrait"
@@ -79,23 +80,23 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
                   <div className="p-3 bg-white/5 rounded-xl group-hover:bg-primary/20 transition-all">
                     <MapPin size={20} className="text-primary active-icon" />
                   </div>
-                  <span className="font-bold">{data.location}</span>
+                  <span className="font-bold">भारत</span>
                 </div>
                 <div className="flex items-center gap-4 text-white/60 group">
                   <div className="p-3 bg-white/5 rounded-xl group-hover:bg-primary/20 transition-all">
                     <Calendar size={20} className="text-primary active-icon" />
                   </div>
-                  <span className="font-bold">सदस्यता: {data.joined}</span>
+                  <span className="font-bold">सदस्यता: {profile.createdAt ? new Date(profile.createdAt).getFullYear() : '2024'}</span>
                 </div>
                 <div className="pt-6 grid grid-cols-4 gap-4">
                   {[
-                    { icon: <Youtube />, link: data.socials.youtube },
-                    { icon: <Twitter />, link: data.socials.twitter },
-                    { icon: <Facebook />, link: data.socials.facebook },
-                    { icon: <Instagram />, link: data.socials.instagram }
+                    { icon: <Youtube />, link: profile.youtubeUrl },
+                    { icon: <Twitter />, link: profile.twitterUrl },
+                    { icon: <Facebook />, link: profile.facebookUrl },
+                    { icon: <Instagram />, link: profile.instagramUrl }
                   ].map((social, idx) => (
                     social.link && (
-                      <Link key={idx} href={social.link || "#"} className="w-full aspect-square flex items-center justify-center bg-white/5 border border-white/10 rounded-2xl hover:bg-primary hover:text-black hover:scale-110 transition-all active-icon">
+                      <Link key={idx} href={social.link} target="_blank" className="w-full aspect-square flex items-center justify-center bg-white/5 border border-white/10 rounded-2xl hover:bg-primary hover:text-black hover:scale-110 transition-all active-icon">
                         {social.icon}
                       </Link>
                     )
@@ -108,14 +109,14 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
           {/* Right: Content */}
           <div className="lg:col-span-8 space-y-16">
             <header className="space-y-6">
-              <Badge className="bg-primary text-black font-black px-6 py-2 rounded-xl text-sm border-none shadow-lg">
-                {data.category}
+              <Badge className="bg-primary text-black font-black px-6 py-2 rounded-xl text-sm border-none shadow-lg uppercase tracking-widest">
+                {profile.categoryIds ? profile.categoryIds[0] : 'योगदानकर्ता'}
               </Badge>
               <h1 className="text-6xl md:text-8xl font-bold font-headline text-white mb-4 tracking-tighter leading-none glow-text">
-                {data.name}
+                {profile.name}
               </h1>
               <p className="text-2xl text-primary font-bold tracking-tight glow-text flex items-center gap-3 uppercase">
-                <Zap className="h-6 w-6 active-icon" /> {data.role}
+                <Zap className="h-6 w-6 active-icon" /> प्रमाणित विशेषज्ञ
               </p>
             </header>
 
@@ -124,7 +125,7 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
                 परिचय
               </h2>
               <p className="text-xl leading-relaxed text-white/60 font-medium italic">
-                "{data.bio}"
+                "{profile.bioSummary}"
               </p>
             </section>
 
@@ -134,7 +135,7 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
                   <Award className="text-primary active-icon w-8 h-8" /> मुख्य उपलब्धियां
                 </h2>
                 <ul className="space-y-4">
-                  {data.achievements.map((item: string, idx: number) => (
+                  {["राष्ट्रीय योगदान सम्मान", "क्षेत्रीय विशेषज्ञता प्रमाण", "प्रभावशाली सक्रियता"].map((item, idx) => (
                     <li key={idx} className="flex items-center gap-4 p-5 bg-white/5 border border-white/5 rounded-[1.5rem] group hover:border-primary/40 transition-all">
                       <div className="w-2 h-2 rounded-full bg-primary group-hover:scale-150 transition-all glow-border shadow-primary"></div>
                       <span className="text-white/80 font-bold">{item}</span>
@@ -163,7 +164,7 @@ export default function ContributorProfile({ params }: { params: Promise<{ id: s
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -mr-32 -mt-32"></div>
               <h2 className="text-4xl font-bold font-headline text-white mb-6 glow-text">जुड़ें और प्रेरित हों</h2>
               <p className="text-white/50 text-xl mb-10 max-w-2xl leading-relaxed">
-                {data.name} जैसे अनुभवी योगदानकर्ताओं के साथ सीधे संवाद करें और भारत को आत्मनिर्भर बनाने में अपना सक्रिय योगदान दें।
+                {profile.name} जैसे अनुभवी योगदानकर्ताओं के साथ सीधे संवाद करें और भारत को आत्मनिर्भर बनाने में अपना सक्रिय योगदान दें।
               </p>
               <div className="flex flex-wrap gap-6">
                  <Button className="bg-primary text-black hover:bg-primary/90 px-12 h-16 rounded-2xl font-extrabold text-lg flex items-center gap-3 shadow-2xl">

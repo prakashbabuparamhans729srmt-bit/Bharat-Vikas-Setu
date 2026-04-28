@@ -4,39 +4,37 @@
 import { ContributorCard } from '@/components/ContributorCard';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Search, Mic, Users, Filter, Sparkles, UserPlus } from 'lucide-react';
+import { Search, Mic, Users, Filter, Sparkles, UserPlus, Loader2 } from 'lucide-react';
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, useSearchParams } from 'next/navigation';
-
-const ALL_CONTRIBUTORS = [
-  { id: "1", name: "डॉ. राजेश कुमार", role: "वरिष्ठ वैज्ञानिक", category: "science", imageUrl: "https://picsum.photos/seed/dr-rajesh/400/400", socials: { youtube: "#", twitter: "#" } },
-  { id: "2", name: "नेहा शर्मा", role: "एयरोस्पेस इंजीनियर", category: "tech", imageUrl: "https://picsum.photos/seed/neha-sharma/400/400", socials: { instagram: "#", youtube: "#" } },
-  { id: "3", name: "राम सिंह", role: "आधुनिक कृषि क्रांति", category: "agriculture", imageUrl: "https://picsum.photos/seed/farmer-progressive/400/400", socials: { facebook: "#", youtube: "#" } },
-  { id: "4", name: "अमित वर्मा", role: "सॉफ्टवेयर इंजीनियर", category: "tech", imageUrl: "https://picsum.photos/seed/4/400/400", socials: { twitter: "#" } },
-  { id: "5", name: "डॉ. मीना", role: "ग्रामीण स्वास्थ्य सेवा", category: "health", imageUrl: "https://picsum.photos/seed/5/400/400", socials: { facebook: "#" } },
-  { id: "6", name: "सुनील दत्त", role: "शिक्षा सुधारक", category: "education", imageUrl: "https://picsum.photos/seed/6/400/400", socials: { youtube: "#" } },
-  { id: "7", name: "प्रिया सेन", role: "लोक कलाकार", category: "art", imageUrl: "https://picsum.photos/seed/7/400/400", socials: { instagram: "#" } },
-  { id: "8", name: "विक्रम राठौड़", role: "स्पोर्ट्स कोच", category: "sports", imageUrl: "https://picsum.photos/seed/8/400/400", socials: { twitter: "#" } },
-];
+import { useFirestore, useCollection, useMemoFirebase, useUser } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
 
 function ContributorsContent() {
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
   
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // A to Z Flow Security: Ensure session continuity
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  // Real-time fetch from Firestore
+  const contributorsQuery = useMemoFirebase(() => {
+    return query(collection(firestore, 'contributors'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+  
+  const { data: contributors, isLoading } = useCollection(contributorsQuery);
 
   const startVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -55,14 +53,13 @@ function ContributorsContent() {
     recognition.onerror = () => setIsListening(false);
   };
 
-  const filteredContributors = ALL_CONTRIBUTORS.filter(c => 
+  const filteredContributors = (contributors || []).filter(c => 
     c.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-    c.role.toLowerCase().includes(searchQuery.toLowerCase())
+    (c.categoryIds && c.categoryIds[0]?.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
-      {/* Header Bar */}
       <div className="h-2 tiranga-gradient w-full sticky top-0 z-[60]"></div>
 
       <section className="pt-24 pb-20">
@@ -112,27 +109,41 @@ function ContributorsContent() {
         </div>
       </section>
 
-      {/* Contributors Grid */}
       <section className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {filteredContributors.map((item) => (
-            <ContributorCard key={item.id} {...item} />
-          ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredContributors.length === 0 && (
-          <div className="py-32 text-center">
-            <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10 animate-float">
-              <Search className="w-10 h-10 text-white/20" />
-            </div>
-            <h3 className="text-3xl font-black font-headline text-white mb-4">कोई परिणाम नहीं मिला</h3>
-            <p className="text-white/40 italic">कृपया कुछ और खोजें या स्पेलिंग चेक करें।</p>
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-32 space-y-6">
+            <Loader2 className="w-20 h-20 text-primary animate-spin" />
+            <p className="text-xl font-black italic text-white/20">राष्ट्र के रत्नों की खोज जारी है...</p>
           </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+              {filteredContributors.map((item) => (
+                <ContributorCard 
+                  key={item.id} 
+                  id={item.id}
+                  name={item.name}
+                  role={item.bioSummary?.substring(0, 40) + '...'}
+                  category={item.categoryIds ? item.categoryIds[0] : 'General'}
+                  imageUrl={item.profilePictureUrl || `https://picsum.photos/seed/${item.id}/400/400`}
+                  socials={{ youtube: item.youtubeUrl, facebook: item.facebookUrl, instagram: item.instagramUrl, twitter: item.twitterUrl }}
+                />
+              ))}
+            </div>
+
+            {filteredContributors.length === 0 && (
+              <div className="py-32 text-center">
+                <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10 animate-float">
+                  <Search className="w-10 h-10 text-white/20" />
+                </div>
+                <h3 className="text-3xl font-black font-headline text-white mb-4">कोई परिणाम नहीं मिला</h3>
+                <p className="text-white/40 italic">कृपया कुछ और खोजें या स्पेलिंग चेक करें।</p>
+              </div>
+            )}
+          </>
         )}
       </section>
 
-      {/* Call to Action Banner */}
       <section className="container mx-auto px-4 mt-24">
         <div className="bg-primary/5 border-2 border-primary/20 p-12 md:p-20 rounded-[4rem] relative overflow-hidden text-center group">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] -mr-64 -mt-64 group-hover:bg-primary/20 transition-all"></div>

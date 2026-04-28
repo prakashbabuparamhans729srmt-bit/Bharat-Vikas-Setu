@@ -42,8 +42,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useRouter, usePathname } from 'next/navigation';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
 
 /**
  * Universal Navigation: Header
@@ -54,7 +55,14 @@ export function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
+
+  // Fetch real-time user name if contributor doc exists
+  const profileRef = useMemoFirebase(() => {
+    return user ? doc(firestore, 'contributors', user.uid) : null;
+  }, [firestore, user]);
+  const { data: profile } = useDoc(profileRef);
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -88,6 +96,7 @@ export function Header() {
   ];
 
   const isAuthPage = pathname === '/';
+  const displayName = profile?.name || user?.displayName || 'सदस्य';
 
   return (
     <header className="sticky top-0 z-[100] w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-2xl shadow-2xl transition-all">
@@ -150,8 +159,12 @@ export function Header() {
 
         <div className="flex items-center gap-6">
           {!isAuthPage && user && (
-            <div className="hidden lg:flex items-center gap-6 mr-4 border-r border-white/10 pr-6">
-               <Link href="/dashboard" title="Dashboard" className={`text-white/40 hover:text-primary transition-all p-2 rounded-xl hover:bg-white/5 ${pathname === '/dashboard' ? 'text-primary bg-white/10' : ''}`}>
+            <div className="hidden lg:flex items-center gap-4 mr-4 border-r border-white/10 pr-6">
+               <Link href="/dashboard" className="flex items-center gap-4 hover:bg-white/5 p-2 rounded-2xl transition-all group">
+                  <div className="text-right hidden xl:block">
+                     <p className="text-[10px] font-black text-white/20 uppercase tracking-widest">स्वागत है,</p>
+                     <p className="text-sm font-black text-white group-hover:text-primary transition-colors">{displayName}</p>
+                  </div>
                   <LayoutDashboard className="h-7 w-7 active-icon" />
                </Link>
                <button onClick={handleLogout} title="Logout" className="text-white/40 hover:text-red-500 transition-all p-2 rounded-xl hover:bg-white/5">
