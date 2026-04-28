@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "Contributor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Contributor",
+      "type": "object",
+      "description": "Represents an individual or group contributing content, skills, or knowledge to the Bharat Vikas Setu platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Contributor entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name or display name of the contributor."
+        },
+        "bioSummary": {
+          "type": "string",
+          "description": "A brief biographical summary or description of the contributor's work and expertise, often assisted by AI for engaging content."
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL to the contributor's profile picture or avatar.",
+          "format": "uri"
+        },
+        "workingBlogUrl": {
+          "type": "string",
+          "description": "URL to the contributor's primary blog, personal website, or dedicated page for their detailed contributions.",
+          "format": "uri"
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to the unique identifiers of Categories this contributor is associated with. A contributor can belong to multiple categories. (Relationship: Contributor N:N Category)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "URL to the contributor's YouTube channel.",
+          "format": "uri"
+        },
+        "facebookUrl": {
+          "type": "string",
+          "description": "URL to the contributor's Facebook profile or page.",
+          "format": "uri"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "URL to the contributor's Instagram profile.",
+          "format": "uri"
+        },
+        "twitterUrl": {
+          "type": "string",
+          "description": "URL to the contributor's Twitter profile.",
+          "format": "uri"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "A boolean flag indicating if the contributor is highlighted as a featured contributor on the platform's homepage."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the contributor's profile was initially created or submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "bioSummary",
+        "profilePictureUrl",
+        "categoryIds",
+        "isFeatured",
+        "createdAt"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Defines a classification or area of contribution, used for organizing and filtering contributors (e.g., Science, Art, Agriculture).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The human-readable name of the category (e.g., 'विज्ञान', 'प्रौद्योगिकी', 'कला')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of what this category encompasses and the types of contributions it includes."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "SocialActivity": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SocialActivity",
+      "type": "object",
+      "description": "Represents a dynamic update, post, or notable activity shared by a contributor, appearing in the platform's live social feed.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SocialActivity entity."
+        },
+        "contributorId": {
+          "type": "string",
+          "description": "Reference to the unique identifier of the Contributor who posted this activity. (Relationship: Contributor 1:N SocialActivity)"
+        },
+        "activityType": {
+          "type": "string",
+          "description": "The type of activity being reported, e.g., 'video', 'post', 'research update', 'exhibition announcement'."
+        },
+        "title": {
+          "type": "string",
+          "description": "A concise title or summary of the social activity, often displayed in the feed."
+        },
+        "contentLinkUrl": {
+          "type": "string",
+          "description": "URL linking to the full content of the activity (e.g., a YouTube video, a blog post, an image gallery).",
+          "format": "uri"
+        },
+        "platform": {
+          "type": "string",
+          "description": "The original platform or source where the activity was published, e.g., 'YouTube', 'Twitter', 'Blog', 'Instagram'."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the social activity was created or detected.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "contributorId",
+        "activityType",
+        "title",
+        "contentLinkUrl",
+        "platform",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/contributors/{contributorId}",
+        "definition": {
+          "entityName": "Contributor",
+          "schema": {
+            "$ref": "#/backend/entities/Contributor"
+          },
+          "description": "Stores public profiles of contributors. The `contributorId` (document ID) matches the `request.auth.uid` of the owning user for write access. All documents are publicly readable."
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores global categories for organizing and filtering contributors. All documents are publicly readable. Write access is restricted to administrators.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/social_activities/{socialActivityId}",
+        "definition": {
+          "entityName": "SocialActivity",
+          "schema": {
+            "$ref": "#/backend/entities/SocialActivity"
+          },
+          "description": "Stores dynamic updates and posts from contributors for a live social feed. The `contributorId` field within each document must match `request.auth.uid` for write access, ensuring authorization independence. All documents are publicly readable.",
+          "params": [
+            {
+              "name": "socialActivityId",
+              "description": "The unique identifier for the social activity post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "UserRole",
+          "schema": {
+            "$ref": "#/backend/entities/UserRole"
+          },
+          "description": "A marker collection used for Database-Backed Access Control (DBAC). The existence of a document at `/roles_admin/{userId}` signifies that the `userId` has administrative privileges. Used by security rules for `exists()` checks.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (UID) of the user who is an administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure for 'Bharat Vikas Setu' is designed following the core principles of Authorization Independence, Structural Segregation, and consistent Access Modeling to ensure security, scalability, and debuggability. \n\n**Authorization Independence:**\n1.  **Contributors:** The `/contributors/{contributorId}` collection stores public profiles. For write operations (creating or updating a profile), the `contributorId` (which is the document ID) MUST match `request.auth.uid`. This ensures that a contributor can only modify their own profile without needing to fetch any parent document or user data. This makes write rules atomic and independent.\n2.  **Social Activities:** The `/social_activities/{socialActivityId}` collection stores public activity updates. Each `SocialActivity` document includes a `contributorId` field. For creation and update operations, this `contributorId` MUST match `request.auth.uid`. This denormalization (copying the `contributorId` into the activity document) ensures that authorization for modifying an activity is independent of the `Contributor` document itself. The security rule can simply check `request.auth.uid == request.resource.data.contributorId` or `resource.data.contributorId`.\n3.  **Categories:** The `/categories/{categoryId}` collection holds administrative data. Its write access is restricted to administrators. Admin status is determined by the existence of a document in the `/roles_admin/{userId}` collection, which is checked using `exists()` in security rules. This makes authorization for categories independent of category-specific data.\n\n**Structural Segregation & QAPs (Rules are not Filters):**\n1.  **`/contributors`:** All documents in this collection have a homogeneous security posture: public read. This means `list` operations are inherently secure as no sensitive data needs to be filtered by security rules.\n2.  **`/categories`:** Similar to contributors, all documents are public read. `list` operations are secure.\n3.  **`/social_activities`:** All documents are public read, making `list` operations secure for the dynamic feed. There is no mixing of public and private data in these core collections.\n4.  **`/roles_admin`:** This dedicated collection for administrative roles segregates authorization data, providing a clear and isolated mechanism for checking user permissions. This allows for simple `exists()` checks in security rules to grant elevated privileges, adhering to the DBAC principle and supporting QAPs across other collections by enabling secure, non-filtering admin checks.\n\nThis design prioritizes explicit ownership via `request.auth.uid` mapped directly to `contributorId` fields and document IDs where appropriate, and uses dedicated collections for roles, ensuring robust, simple, and easily debuggable security rules that support efficient queries without complex filtering logic."
+  }
+}

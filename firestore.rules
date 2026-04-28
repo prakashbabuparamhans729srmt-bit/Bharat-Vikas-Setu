@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY
+     * This ruleset enforces a strict user-ownership model for contributors and social activities, 
+     * while utilizing a database-backed access control (DBAC) model for administrative tasks. 
+     * It prioritizes high-performance authorization by relying on document IDs and denormalized 
+     * ownership fields, avoiding complex nested queries.
+     *
+     * DATA STRUCTURE
+     * - /contributors/{contributorId}: Public profiles where the ID matches the user's UID.
+     * - /social_activities/{id}: A global feed of updates, each linked to a contributor via contributorId.
+     * - /categories/{id}: Shared metadata for organizing contributors.
+     * - /roles_admin/{userId}: A marker collection identifying users with administrative privileges.
+     *
+     * KEY SECURITY DECISIONS
+     * - Ownership via Path: The contributor's profile is secured by matching the document ID to the Auth UID.
+     * - Denormalized Ownership: Social activities contain a 'contributorId' field for direct authorization.
+     * - Administrative Lockdown: Category management is restricted to users present in the 'roles_admin' collection.
+     * - Prototyping Flexibility: Schema validation is omitted to allow for rapid field iteration, 
+     *   focusing strictly on identity and relational integrity.
+     */
+
+    // --- Global Helper Functions ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the user's UID matches the provided ID. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the authenticated user has an entry in the admin roles collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** 
+     * @description Checks ownership on an existing document by comparing the provided ownerId 
+     *              to the authenticated user's UID.
+     */
+    function isExistingOwner(ownerId) {
+      return isSignedIn() && resource != null && ownerId == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Public profiles for contributors. Ownership is tied to the document ID.
+     * @path /contributors/{contributorId}
+     * @allow (create) User 'abc' creates document 'abc'.
+     * @deny (write) User 'abc' attempts to modify document 'xyz'.
+     * @principle Ownership is enforced by matching the Auth UID to the document's unique ID.
+     */
+    match /contributors/{contributorId} {
+      allow get, list: if true;
+      allow create: if isOwner(contributorId) && request.resource.data.id == contributorId;
+      allow update: if isOwner(contributorId) && request.resource.data.id == resource.data.id;
+      allow delete: if isOwner(contributorId) && resource != null;
+    }
+
+    /**
+     * @description Dynamic social updates shared by contributors.
+     * @path /social_activities/{socialActivityId}
+     * @allow (create) Authenticated user 'abc' creates activity with 'contributorId' set to 'abc'.
+     * @deny (update) User 'abc' tries to change the 'contributorId' of an existing post.
+     * @principle Relational integrity is enforced by checking the internal 'contributorId' field.
+     */
+    match /social_activities/{socialActivityId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.contributorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.contributorId) && request.resource.data.contributorId == resource.data.contributorId;
+      allow delete: if isExistingOwner(resource.data.contributorId);
+    }
+
+    /**
+     * @description Global classification categories. Only admins can modify.
+     * @path /categories/{categoryId}
+     * @allow (get) Any anonymous user views categories.
+     * @deny (create) A non-admin user attempts to add a new category.
+     * @principle Role-Based Access Control (RBAC) via the roles_admin marker collection.
+     */
+    match /categories/{categoryId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Marker collection for admin privileges.
+     * @path /roles_admin/{userId}
+     * @allow (get) Authenticated users can check admin status.
+     * @deny (write) Users cannot grant themselves admin rights.
+     * @principle System-level roles are managed outside the standard client-side flow.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}
