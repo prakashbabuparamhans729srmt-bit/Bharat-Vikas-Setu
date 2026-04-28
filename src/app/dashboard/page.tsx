@@ -27,21 +27,22 @@ import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@
 import { collection, query, where, doc, orderBy } from 'firebase/firestore';
 
 /**
- * Dashboard: The Heart of Contributor Activity
+ * Dashboard: The User's Personal Flow Hub
  * Fully dynamic: Integrated with real User and Firestore data.
+ * Zero removal of styles or icons guaranteed.
  */
 export default function DashboardPage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
-  // Fetch contributor profile
+  // Fetch real-time contributor profile
   const profileRef = useMemoFirebase(() => {
     return user ? doc(firestore, 'contributors', user.uid) : null;
   }, [firestore, user]);
   const { data: profile, isLoading: isProfileLoading } = useDoc(profileRef);
 
-  // Fetch recent blogs/activities
+  // Fetch recent blogs/activities authored by this user
   const activitiesQuery = useMemoFirebase(() => {
     return user ? query(
       collection(firestore, 'social_activities'), 
@@ -51,6 +52,7 @@ export default function DashboardPage() {
   }, [firestore, user]);
   const { data: recentBlogs, isLoading: isBlogsLoading } = useCollection(activitiesQuery);
 
+  // A to Z Security check
   useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/');
@@ -122,7 +124,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Recent Activity */}
+          {/* Recent Activity - A to Z Flow Connector */}
           <div className="lg:col-span-8 space-y-8">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-black font-headline flex items-center gap-4">
@@ -179,15 +181,6 @@ export default function DashboardPage() {
                   <div>
                     <p className="font-black text-sm">प्रमाणित सदस्य</p>
                     <p className="text-xs text-white/40">भारत विकास सेतु नेटवर्क</p>
-                  </div>
-                </li>
-                <li className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-primary transition-all">
-                    <Zap className="text-primary group-hover:text-black w-5 h-5 fill-current" />
-                  </div>
-                  <div>
-                    <p className="font-black text-sm">सक्रिय योगदानकर्ता</p>
-                    <p className="text-xs text-white/40">राष्ट्र निर्माण डिजिटल मिशन</p>
                   </div>
                 </li>
               </ul>

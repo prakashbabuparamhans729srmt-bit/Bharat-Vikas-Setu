@@ -13,6 +13,7 @@ import { useAuth, useUser, initiateEmailSignIn, initiateEmailSignUp, initiateAno
 /**
  * Entry Point: LoginPage
  * Fully integrated with Firebase Auth.
+ * Connects the A to Z flow starting from identity.
  */
 export default function LoginPage() {
   const { toast } = useToast();
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
 
+  // A to Z Flow: Redirect to Home Hub upon successful authentication
   useEffect(() => {
     if (user && !isUserLoading) {
       router.push('/home');
@@ -41,8 +43,7 @@ export default function LoginPage() {
       initiateEmailSignUp(auth, email, password);
     }
 
-    // Success/Error is handled by useUser hook and toast in FirebaseProvider or locally via listeners if needed
-    // For now, we simulate the UX flow
+    // UX Feedback: Simulate logic wait before auth state listener takes over
     setTimeout(() => {
       setLoading(false);
     }, 2000);
@@ -62,7 +63,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative selection:bg-primary selection:text-black">
-      {/* Background Neon Effects */}
+      {/* Background Neon Effects - Preserve visual style */}
       <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64 animate-pulse"></div>
 

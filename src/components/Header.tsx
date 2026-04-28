@@ -49,6 +49,7 @@ import { doc } from 'firebase/firestore';
 /**
  * Universal Navigation: Header
  * Fully integrated with Firebase Auth and real session management.
+ * Backbone of the A to Z Flow.
  */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
@@ -58,12 +59,13 @@ export function Header() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
-  // Fetch real-time user name if contributor doc exists
+  // Fetch real-time user name from Firestore if contributor doc exists
   const profileRef = useMemoFirebase(() => {
     return user ? doc(firestore, 'contributors', user.uid) : null;
   }, [firestore, user]);
   const { data: profile } = useDoc(profileRef);
 
+  // A to Z Flow: Safe Logout
   const handleLogout = async () => {
     await signOut(auth);
     router.push('/');
@@ -96,7 +98,7 @@ export function Header() {
   ];
 
   const isAuthPage = pathname === '/';
-  const displayName = profile?.name || user?.displayName || 'सदस्य';
+  const displayName = profile?.name || user?.displayName || 'कंट्रीब्यूटर';
 
   return (
     <header className="sticky top-0 z-[100] w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-2xl shadow-2xl transition-all">
@@ -196,13 +198,6 @@ export function Header() {
           </DropdownMenu>
 
           {!isAuthPage && user && (
-            <div className="relative cursor-pointer hover:scale-110 transition-all p-2 rounded-xl hover:bg-white/5 group">
-               <Bell className="h-8 w-8 text-primary active-icon group-hover:rotate-12" />
-               <span className="absolute top-2 right-2 h-4 w-4 bg-red-600 rounded-full border-2 border-[#070707] animate-pulse"></span>
-            </div>
-          )}
-
-          {!isAuthPage && user && (
             <Button asChild className="bg-primary text-black hover:bg-primary/90 font-black px-8 h-16 rounded-[1.5rem] shadow-[0_15px_40px_rgba(7,241,214,0.3)] hover:scale-105 transition-all hidden md:flex active:scale-95">
               <Link href="/blog/create" className="flex items-center gap-3">
                 <FilePlus className="h-6 w-6 active-icon text-black" /> पोस्ट करें
@@ -222,16 +217,7 @@ export function Header() {
               <DropdownMenuContent align="end" className="bg-[#161C21] border-primary/20 text-white w-screen max-w-[300px] rounded-[2rem] shadow-2xl p-6">
                  <ScrollArea className="h-[70vh]">
                    <div className="space-y-4">
-                      <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-4">नेविगेशन</p>
                       {primaryLinks.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild className="p-0">
-                           <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
-                             {link.icon} {link.label}
-                           </Link>
-                        </DropdownMenuItem>
-                      ))}
-                      <div className="h-px bg-white/5 my-4"></div>
-                      {moreLinks.map((link) => (
                         <DropdownMenuItem key={link.href} asChild className="p-0">
                            <Link href={link.href} className="flex items-center gap-4 w-full p-4 hover:bg-primary/10 rounded-xl transition-all font-black uppercase text-[11px]">
                              {link.icon} {link.label}
