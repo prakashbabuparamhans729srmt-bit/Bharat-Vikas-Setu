@@ -7,22 +7,24 @@ import { useTheme } from '@/context/ThemeContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Settings, Moon, Sun, Monitor, Bell, Shield, Languages, ShieldCheck, Globe, Zap } from 'lucide-react';
+import { Settings, Moon, Sun, Monitor, ShieldCheck, Zap, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Switch } from '@/components/ui/switch';
+import { useUser } from '@/firebase';
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security: Ensure session continuity
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

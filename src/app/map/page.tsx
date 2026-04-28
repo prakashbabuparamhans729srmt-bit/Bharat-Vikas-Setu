@@ -17,9 +17,11 @@ import {
   ArrowRight,
   Target,
   Sparkles,
-  Search
+  Search,
+  Loader2
 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { useUser } from '@/firebase';
 
 const DISTRICT_DATA = [
   { name: "बेंगलुरु अर्बन", state: "कर्नाटक", progress: 98, contributors: 450, color: "bg-primary" },
@@ -32,15 +34,16 @@ const DISTRICT_DATA = [
 
 export default function MapPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    // A to Z Flow Security: Ensure session continuity
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

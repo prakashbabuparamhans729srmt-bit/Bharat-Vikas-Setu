@@ -19,8 +19,10 @@ import {
   CheckCircle2,
   AlertCircle,
   Truck,
-  Activity
+  Activity,
+  Loader2
 } from 'lucide-react';
+import { useUser } from '@/firebase';
 
 const INVENTORY = [
   { id: 1, name: "सोलर पैनल यूनिट्स", category: "Energy", status: "Available", count: 1250, target: 5000, color: "bg-primary", icon: <Zap /> },
@@ -31,14 +33,15 @@ const INVENTORY = [
 
 export default function InventoryPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
@@ -51,7 +54,7 @@ export default function InventoryPage() {
               <Box className="w-4 h-4 mr-2 active-icon" /> नेशनल रिसोर्स डैशबोर्ड
             </Badge>
             <h1 className="text-6xl md:text-8xl font-black font-headline tracking-tighter glow-text">
-              विकास <span className="text-primary italic">इन्वेंटरी</span>
+              डिजिटल <span className="text-primary italic">इन्वेंटरी</span>
             </h1>
             <p className="text-2xl text-white/40 italic font-bold max-w-xl">
               "राष्ट्र निर्माण के लिए आवश्यक संसाधनों की उपलब्धता और वितरण का लाइव डेटा।"

@@ -28,8 +28,9 @@ import {
   Award, 
   Target,
   ArrowUpRight,
-  Filter
+  Loader2
 } from 'lucide-react';
+import { useUser } from '@/firebase';
 
 const DATA_DISTRICT = [
   { name: 'विज्ञान', value: 400 },
@@ -49,14 +50,15 @@ const COLORS = ['#FF9933', '#FFFFFF', '#138808', '#07F1D6'];
 
 export default function AnalyticsPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
