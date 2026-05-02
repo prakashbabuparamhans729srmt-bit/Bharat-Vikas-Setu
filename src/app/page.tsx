@@ -41,10 +41,8 @@ export default function LoginPage() {
       initiateEmailSignIn(auth, email, password);
     } else {
       initiateEmailSignUp(auth, email, password);
-      // Note: Full profile creation happens in /join flow
     }
 
-    // UX Feedback: Simulate logic wait before auth state listener takes over
     setTimeout(() => {
       setLoading(false);
     }, 2000);
@@ -56,15 +54,15 @@ export default function LoginPage() {
 
   if (isUserLoading) {
     return (
-      <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white">
-        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+      <div className="min-h-screen bg-[#070707] flex flex-col items-center justify-center text-white">
+        <Loader2 className="w-16 h-16 animate-spin text-primary mb-4" />
+        <p className="text-xl font-black italic animate-pulse">प्रवेश द्वार तैयार किया जा रहा है...</p>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#070707] overflow-hidden relative selection:bg-primary selection:text-black">
-      {/* Background Neon Effects - Preserve visual style */}
       <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -ml-64 -mt-64 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[150px] -mr-64 -mb-64 animate-pulse"></div>
 
@@ -160,7 +158,7 @@ export default function LoginPage() {
             </form>
 
             <div className="flex flex-col gap-6">
-              <button onClick={() => setIsLogin(!isLogin)} className="text-white/40 hover:text-white font-black uppercase text-xs tracking-[0.2em] transition-colors">
+              <button onClick={() => setIsLogin(!isLogin)} className="text-white/40 hover:text-white font-black uppercase text-xs tracking-[0.2em] transition-colors text-center">
                 {isLogin ? "नया खाता बनाना चाहते हैं? यहाँ क्लिक करें" : "पहले से खाता है? लॉगिन करें"}
               </button>
               

@@ -49,7 +49,7 @@ import { doc } from 'firebase/firestore';
 /**
  * Universal Navigation: Header
  * Fully integrated with Firebase Auth and real session management.
- * Backbone of the A to Z Flow.
+ * Backbone of the A to Z Flow and PWA Experience.
  */
 export function Header() {
   const { t, setLanguage, language } = useLanguage();
@@ -98,7 +98,7 @@ export function Header() {
   ];
 
   const isAuthPage = pathname === '/';
-  const displayName = profile?.name || user?.displayName || 'कंट्रीब्यूटर';
+  const displayName = profile?.name || user?.displayName || (user?.isAnonymous ? 'अतिथि' : 'कंट्रीब्यूटर');
 
   return (
     <header className="sticky top-0 z-[100] w-full border-b-4 border-primary/10 bg-[#070707]/95 backdrop-blur-2xl shadow-2xl transition-all">

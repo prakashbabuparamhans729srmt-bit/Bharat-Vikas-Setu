@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   icons: {
     apple: [
-      { url: 'https://picsum.photos/seed/bvs-icon-2/180/180', sizes: '180x180', type: 'image/png' },
+      { url: 'https://picsum.photos/seed/bvs-logo-192/192/192', sizes: '192x192', type: 'image/png' },
     ],
   },
 };
@@ -54,9 +54,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        {/* Apple PWA Native Icons */}
+        {/* PWA High-Fidelity Icons */}
         <link rel="apple-touch-icon" href="https://picsum.photos/seed/bvs-logo-192/192/192" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col bg-[#070707]">
