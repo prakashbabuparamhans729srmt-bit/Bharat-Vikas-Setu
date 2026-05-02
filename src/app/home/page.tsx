@@ -76,7 +76,7 @@ export default function Home() {
     router.push(`/contributors?q=${encodeURIComponent(cat)}`);
   };
 
-  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10" /></div>;
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="flex flex-col gap-0 pb-12 bg-[#070707] selection:bg-primary selection:text-black">
