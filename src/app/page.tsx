@@ -41,6 +41,7 @@ export default function LoginPage() {
       initiateEmailSignIn(auth, email, password);
     } else {
       initiateEmailSignUp(auth, email, password);
+      // Note: Full profile creation happens in /join flow
     }
 
     // UX Feedback: Simulate logic wait before auth state listener takes over
