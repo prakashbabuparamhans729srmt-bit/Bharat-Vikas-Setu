@@ -5,20 +5,21 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'भारत विकास सेतु',
     short_name: 'BVS',
-    description: 'A platform connecting contributors for national development and inclusivity.',
+    description: 'राष्ट्र निर्माण की कड़ी - एक डिजिटल मंच जो देश के नायकों को जोड़ता है।',
     start_url: '/',
     display: 'standalone',
     background_color: '#070707',
     theme_color: '#07F1D6',
+    orientation: 'portrait',
     icons: [
       {
-        src: 'https://picsum.photos/seed/bvs/192/192',
+        src: 'https://picsum.photos/seed/bvs-icon-1/192/192',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'maskable',
       },
       {
-        src: 'https://picsum.photos/seed/bvs/512/512',
+        src: 'https://picsum.photos/seed/bvs-icon-2/512/512',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
