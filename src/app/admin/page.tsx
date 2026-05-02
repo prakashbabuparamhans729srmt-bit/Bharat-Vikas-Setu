@@ -15,12 +15,13 @@ import {
   Activity, 
   Bell, 
   Lock,
-  ChevronRight,
   Eye,
   CheckCircle2,
   XCircle,
-  Database
+  Database,
+  Loader2
 } from 'lucide-react';
+import { useUser } from '@/firebase';
 
 const PENDING_TASKS = [
   { id: 1, type: "Blog Approval", title: "सौर ऊर्जा अनुसंधान", user: "@dr_rajesh", date: "10:30 AM" },
@@ -30,15 +31,16 @@ const PENDING_TASKS = [
 
 export default function AdminPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    const userRole = localStorage.getItem('userRole');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
