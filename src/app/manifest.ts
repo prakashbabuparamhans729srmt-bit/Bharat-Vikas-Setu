@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next'
 /**
  * Manifest configuration for Installable PWA
  * Defines how the app appears on mobile/desktop home screens with BVS Logo.
+ * Enhanced for high-fidelity native experience.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -17,13 +18,13 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: 'portrait',
     icons: [
       {
-        src: 'https://picsum.photos/seed/bvs-icon-1/192/192',
+        src: 'https://picsum.photos/seed/bvs-logo-192/192/192',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'maskable',
       },
       {
-        src: 'https://picsum.photos/seed/bvs-icon-2/512/512',
+        src: 'https://picsum.photos/seed/bvs-logo-512/512/512',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',

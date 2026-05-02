@@ -19,9 +19,11 @@ import {
   Zap,
   ArrowRight,
   Bookmark,
-  Video
+  Video,
+  Loader2
 } from 'lucide-react';
 import Image from 'next/image';
+import { useUser } from '@/firebase';
 
 const COURSES = [
   { id: 1, title: "आधुनिक सौर ऊर्जा तकनीक", instructor: "डॉ. राजेश कुमार", duration: "12 घंटे", rating: 4.9, students: "5K+", img: "https://picsum.photos/seed/solar-course/600/400", category: "Energy" },
@@ -31,15 +33,17 @@ const COURSES = [
 
 export default function ELearningPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

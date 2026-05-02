@@ -11,7 +11,7 @@ import { FirebaseClientProvider } from '@/firebase';
 
 /**
  * Metadata for PWA and SEO
- * Enhanced for native mobile installation experience.
+ * Enhanced for native mobile installation experience with high-fidelity branding.
  */
 export const metadata: Metadata = {
   title: 'भारत विकास सेतु | Sabka Saath, Sabka Vikas',
@@ -54,7 +54,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        {/* Apple PWA Support */}
+        {/* Apple PWA Native Icons */}
+        <link rel="apple-touch-icon" href="https://picsum.photos/seed/bvs-logo-192/192/192" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
