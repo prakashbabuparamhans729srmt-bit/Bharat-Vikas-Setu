@@ -9,17 +9,28 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { Chatbot } from '@/components/Chatbot';
 import { FirebaseClientProvider } from '@/firebase';
 
+/**
+ * Metadata for PWA and SEO
+ * Zero removal policy applied.
+ */
 export const metadata: Metadata = {
   title: 'भारत विकास सेतु | Sabka Saath, Sabka Vikas',
-  description: 'A platform connecting contributors for national development and inclusivity.',
+  description: 'राष्ट्र निर्माण की कड़ी - एक डिजिटल मंच जो देश के नायकों को जोड़ता है।',
   applicationName: 'भारत विकास सेतु',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'भारत विकास सेतु',
+    startupImage: '/icon-512x512.png',
   },
   formatDetection: {
     telephone: false,
+  },
+  manifest: '/manifest.json',
+  icons: {
+    apple: [
+      { url: 'https://picsum.photos/seed/bvs-icon-2/180/180', sizes: '180x180', type: 'image/png' },
+    ],
   },
 };
 
@@ -43,9 +54,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="manifest" href="/manifest.json" />
+        {/* Apple PWA Support */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col bg-[#070707]">
         <FirebaseClientProvider>

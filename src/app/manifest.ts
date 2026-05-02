@@ -1,6 +1,10 @@
 
 import type { MetadataRoute } from 'next'
 
+/**
+ * Manifest configuration for Installable PWA
+ * Defines how the app appears on mobile/desktop home screens.
+ */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'भारत विकास सेतु',
@@ -25,5 +29,8 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'any',
       },
     ],
+    categories: ['government', 'education', 'social'],
+    id: '/',
+    scope: '/',
   }
 }
