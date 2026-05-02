@@ -15,7 +15,8 @@ import {
   Globe, 
   Activity,
   CheckCircle2,
-  ArrowUpRight
+  ArrowUpRight,
+  Loader2
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -26,6 +27,7 @@ import {
   ResponsiveContainer, 
   Cell
 } from 'recharts';
+import { useUser } from '@/firebase';
 
 const IMPACT_DATA = [
   { name: 'डिजिटल शिक्षा', value: 85, color: '#07F1D6' },
@@ -41,14 +43,16 @@ const STORIES = [
 
 export default function SuccessStoriesPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

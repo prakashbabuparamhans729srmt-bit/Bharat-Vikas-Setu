@@ -20,9 +20,11 @@ import {
   Landmark,
   GraduationCap,
   Sprout,
-  Stethoscope
+  Stethoscope,
+  Loader2
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
 
 const SCHEMES = [
   { id: 1, title: "प्रधानमंत्री किसान सम्मान निधि", category: "कृषि", desc: "किसानों को प्रति वर्ष ₹6000 की आर्थिक सहायता।", benefit: "वित्तीय सहायता", icon: <Sprout /> },
@@ -35,16 +37,16 @@ const SCHEMES = [
 export default function SchemesPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
   const [searchQuery, setSearchQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const startVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -62,6 +64,8 @@ export default function SchemesPage() {
     };
     recognition.onerror = () => setIsListening(false);
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

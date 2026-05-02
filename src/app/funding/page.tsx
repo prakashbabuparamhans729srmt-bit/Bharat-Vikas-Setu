@@ -17,8 +17,10 @@ import {
   HandHeart,
   ArrowRight,
   Sparkles,
-  PieChart
+  PieChart,
+  Loader2
 } from 'lucide-react';
+import { useUser } from '@/firebase';
 
 const FUNDING_PROJECTS = [
   { id: 1, title: "गाँव में पहली डिजिटल लाइब्रेरी", location: "बस्तर, छत्तीसगढ़", raised: "₹1.5L", goal: "₹2.0L", supporters: 120, category: "Education" },
@@ -28,14 +30,16 @@ const FUNDING_PROJECTS = [
 
 export default function FundingPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

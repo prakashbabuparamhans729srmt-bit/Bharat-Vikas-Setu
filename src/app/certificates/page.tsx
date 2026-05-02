@@ -17,8 +17,10 @@ import {
   FileText, 
   Lock,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Loader2
 } from 'lucide-react';
+import { useUser } from '@/firebase';
 
 const CERTIFICATES = [
   { id: 1, title: "राष्ट्रीय योगदानकर्ता सम्मान", issueDate: "15 अगस्त 2024", issuer: "भारत विकास सेतु", type: "Platinum", code: "BVS-2024-XP01" },
@@ -27,14 +29,16 @@ const CERTIFICATES = [
 
 export default function CertificatesPage() {
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

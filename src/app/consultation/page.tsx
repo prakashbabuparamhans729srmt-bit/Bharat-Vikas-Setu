@@ -17,9 +17,11 @@ import {
   ShieldCheck, 
   MessageSquare,
   ArrowRight,
-  Camera
+  Camera,
+  Loader2
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
 
 const EXPERTS = [
   { id: 1, name: "डॉ. राजेश कुमार", role: "वरिष्ठ सौर ऊर्जा वैज्ञानिक", rating: 4.9, reviews: 120, availability: "कल, 10:00 AM", img: "https://picsum.photos/seed/dr-rajesh/200/200" },
@@ -30,15 +32,15 @@ const EXPERTS = [
 export default function ConsultationPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
   const [selectedExpert, setSelectedExpert] = useState<number | null>(null);
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleBooking = (name: string) => {
     toast({
@@ -46,6 +48,8 @@ export default function ConsultationPage() {
       description: `${name} के साथ आपकी मीटिंग का विवरण जल्द ही ईमेल पर भेजा जाएगा।`,
     });
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

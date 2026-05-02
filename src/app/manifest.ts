@@ -3,12 +3,12 @@ import type { MetadataRoute } from 'next'
 
 /**
  * Manifest configuration for Installable PWA
- * Defines how the app appears on mobile/desktop home screens.
+ * Defines how the app appears on mobile/desktop home screens with BVS Logo.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'भारत विकास सेतु',
-    short_name: 'BVS',
+    short_name: 'BVS सेतु',
     description: 'राष्ट्र निर्माण की कड़ी - एक डिजिटल मंच जो देश के नायकों को जोड़ता है।',
     start_url: '/',
     display: 'standalone',
@@ -29,7 +29,7 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'any',
       },
     ],
-    categories: ['government', 'education', 'social'],
+    categories: ['government', 'education', 'social', 'productivity'],
     id: '/',
     scope: '/',
   }

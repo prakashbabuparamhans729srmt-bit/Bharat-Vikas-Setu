@@ -7,8 +7,9 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Search, Mic, Image as ImageIcon, Video, Box, Sparkles, Filter, ArrowUpRight } from 'lucide-react';
+import { Search, Mic, Image as ImageIcon, Video, Box, Sparkles, Filter, ArrowUpRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
 
 const GALLERY_ITEMS = [
   { id: 1, title: "चंद्रयान मिशन - 3", category: "space", type: "image", url: "https://picsum.photos/seed/space1/800/600", desc: "भारत की अंतरिक्ष शक्ति का प्रतीक।" },
@@ -22,16 +23,16 @@ const GALLERY_ITEMS = [
 export default function GalleryPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
   const [searchQuery, setSearchQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const startVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -49,6 +50,8 @@ export default function GalleryPage() {
     };
     recognition.onerror = () => setIsListening(false);
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">

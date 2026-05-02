@@ -11,7 +11,7 @@ import { FirebaseClientProvider } from '@/firebase';
 
 /**
  * Metadata for PWA and SEO
- * Zero removal policy applied.
+ * Enhanced for native mobile installation experience.
  */
 export const metadata: Metadata = {
   title: 'भारत विकास सेतु | Sabka Saath, Sabka Vikas',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'भारत विकास सेतु',
-    startupImage: '/icon-512x512.png',
+    startupImage: 'https://picsum.photos/seed/bvs-splash/1024/1024',
   },
   formatDetection: {
     telephone: false,

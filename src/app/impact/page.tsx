@@ -20,7 +20,8 @@ import {
   Smile,
   ShieldCheck,
   Megaphone,
-  ArrowRight
+  ArrowRight,
+  Loader2
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -33,6 +34,7 @@ import {
   PieChart,
   Pie
 } from 'recharts';
+import { useUser } from '@/firebase';
 
 const SENTIMENT_DATA = [
   { name: 'सकारात्मक', value: 85, color: '#07F1D6' },
@@ -49,14 +51,14 @@ const FEEDBACKS = [
 export default function ImpactPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    // A to Z Flow Security
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    if (isLoggedIn !== 'true') {
+    // A to Z Flow Security: Connected to Firebase identity
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleFeedback = () => {
     toast({
@@ -64,6 +66,8 @@ export default function ImpactPage() {
       description: "राष्ट्र-निर्माण में आपकी भागीदारी के लिए धन्यवाद। हम इसे जल्द ही समीक्षा करेंगे।",
     });
   };
+
+  if (isUserLoading) return <div className="min-h-screen bg-[#070707] flex items-center justify-center text-white font-black"><Loader2 className="animate-spin w-10 h-10 text-primary" /></div>;
 
   return (
     <div className="min-h-screen bg-[#070707] text-white pb-24">
